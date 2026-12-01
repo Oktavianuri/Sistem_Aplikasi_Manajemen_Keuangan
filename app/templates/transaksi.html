@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Kelola Transaksi — KeuanganPrediktif{% endblock %}
+{% block content %}
+<div class="glass-card p-4">
+  <h4 class="fw-bold mb-2">Kelola Transaksi &amp; Auto-Kategorisasi NLP</h4>
+  <p class="small text-secondary mb-0">TODO [Muhyi &amp; Fiko]: Lengkapi form input transaksi, rekomendasi kategori otomatis, dan tabel riwayat (FR-02, FR-03).</p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transaksi_nlp.js') }}"></script>
+{% endblock %}
