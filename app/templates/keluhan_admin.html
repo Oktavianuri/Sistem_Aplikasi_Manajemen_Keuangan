@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+{% block title %}Layanan Keluhan &amp; Panel Admin — KeuanganPrediktif{% endblock %}
+
+{% block content %}
+<div class="topbar-context">
+  <div>
+    <h3 class="fw-bold mb-1" data-hero-words>
+      {% if mode == 'admin' %}
+        Panel System Administrator
+      {% elif mode == 'cs' %}
+        Antrean Tiket Keluhan (Customer Service)
+      {% else %}
+        Layanan Keluhan Internal
+      {% endif %}
+    </h3>
+    <p class="text-secondary small mb-0" data-hero-words>
+      {% if mode == 'admin' %}
+        Kelola akun pengguna/CS dan kategori bawaan sistem secara terpusat.
+      {% elif mode == 'cs' %}
+        Tinjau tiket laporan kendala pengguna, kirimkan solusi, dan perbarui status penyelesaian.
+      {% else %}
+        Laporkan kendala teknis atau ketidaksesuaian pencatatan langsung ke tim Customer Service.
+      {% endif %}
+    </p>
+  </div>
+</div>
+
+{% if mode == 'user' %}
+<div class="row g-4">
+  <div class="col-12 col-lg-5">
+    <div class="glass-card glass-card-interactive p-4" data-hero-card>
+      <h5 class="fw-bold mb-3">Kirim Tiket Keluhan Baru</h5>
+      <form method="POST" action="{{ url_for('tiket_laporan.buat_keluhan') }}" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="kategori_kendala" class="form-label small fw-semibold">Kategori / Subjek Kendala</label>
+          <select class="form-select" id="kategori_kendala" name="kategori_kendala" required>
+            <option value="Kendala Teknis Aplikasi">Kendala Teknis Aplikasi</option>
+            <option value="Pertanyaan Prediksi Kategori">Pertanyaan Prediksi Kategori (NLP)</option>
+            <option value="Evaluasi Deteksi Anomali">Evaluasi Deteksi Anomali</option>
+            <option value="Laporan Bulanan & Ekspor">Laporan Bulanan &amp; Ekspor</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label for="deskripsi_masalah" class="form-label small fw-semibold">Deskripsi Masalah</label>
+          <textarea class="form-control" id="deskripsi_masalah" name="deskripsi_masalah" rows="4" required
+                    placeholder="Jelaskan kendala atau saran perbaikan secara rinci..."></textarea>
+        </div>
+        <div class="mb-4">
+          <label for="file_lampiran" class="form-label small fw-semibold">Unggah Bukti Tangkapan Layar (Opsional)</label>
+          <input type="file" class="form-control" id="file_lampiran" name="file_lampiran" accept=".png,.jpg,.jpeg,.webp" />
+        </div>
+        <button type="submit" class="btn btn-ink w-100 py-2">Kirim Tiket</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-7">
+    <div class="glass-card p-4" data-hero-card>
+      <h5 class="fw-bold mb-3">Riwayat Tiket Keluhan Anda</h5>
+      {% if daftar_tiket %}
+      <div class="d-flex flex-column gap-3">
+        {% for t in daftar_tiket %}
+        <div class="glass-card-soft p-3">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+            <span class="fw-bold small">{{ t.no_tiket }} &bull; {{ t.kategori_kendala }}</span>
+            <span class="pill-status {% if t.status == 'Selesai' %}pill-aman{% elif t.status == 'Diproses' %}pill-waspada{% else %}pill-cold{% endif %} py-0 px-2">
+              {{ t.status }}
+            </span>
+          </div>
+          <p class="small text-secondary mb-2">{{ t.deskripsi_masalah }}</p>
+          {% if t.file_lampiran %}
+            <div class="mb-2">
+              <a href="{{ url_for('static', filename=t.file_lampiran) }}" target="_blank" class="small text-decoration-none">
+                <i class="bi bi-image me-1"></i>Lihat Bukti Lampiran
+              </a>
+            </div>
+          {% endif %}
+          {% if t.balasan_cs %}
+            <div class="p-2 rounded-3 bg-white border small">
+              <strong>Balasan CS:</strong> {{ t.balasan_cs }}
+            </div>
+          {% endif %}
+          <div class="text-muted mt-2" style="font-size:0.75rem;">
+            Dibuat: {{ t.tanggal_dibuat.strftime('%d %b %Y %H:%M') }}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+        <p class="text-muted small mb-0">Belum ada tiket keluhan yang diajukan.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% elif mode == 'cs' %}
+<section class="glass-card p-4" data-hero-card>
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h5 class="fw-bold mb-0">Daftar Tiket Masuk</h5>
+    <div class="btn-group btn-group-sm">
+      <a href="{{ url_for('tiket_laporan.keluhan') }}" class="btn btn-glass {% if not status_filter %}active fw-bold{% endif %}">Semua</a>
+      <a href="{{ url_for('tiket_laporan.keluhan', status='Menunggu Respons') }}" class="btn btn-glass {% if status_filter == 'Menunggu Respons' %}active fw-bold{% endif %}">Menunggu Respons</a>
+      <a href="{{ url_for('tiket_laporan.keluhan', status='Diproses') }}" class="btn btn-glass {% if status_filter == 'Diproses' %}active fw-bold{% endif %}">Diproses</a>
+      <a href="{{ url_for('tiket_laporan.keluhan', status='Selesai') }}" class="btn btn-glass {% if status_filter == 'Selesai' %}active fw-bold{% endif %}">Selesai</a>
+    </div>
+  </div>
+
+  {% if daftar_tiket %}
+  <div class="table-responsive">
+    <table class="table table-glass small">
+      <thead>
+        <tr class="text-muted">
+          <th>No. Tiket</th>
+          <th>Pelapor</th>
+          <th>Kategori Kendala</th>
+          <th>Tanggal</th>
+          <th>Status</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in daftar_tiket %}
+        <tr>
+          <td class="fw-bold text-nowrap">{{ t.no_tiket }}</td>
+          <td>{{ t.pelapor.nama_lengkap if t.pelapor else '-' }}</td>
+          <td>{{ t.kategori_kendala }}</td>
+          <td class="text-nowrap">{{ t.tanggal_dibuat.strftime('%d %b %Y') }}</td>
+          <td>
+            <span class="pill-status {% if t.status == 'Selesai' %}pill-aman{% elif t.status == 'Diproses' %}pill-waspada{% else %}pill-cold{% endif %} py-0 px-2">
+              {{ t.status }}
+            </span>
+          </td>
+          <td class="text-end">
+            <button type="button" class="btn btn-ink btn-sm py-1 px-2"
+                    data-bs-toggle="modal" data-bs-target="#csModal-{{ t.no_tiket }}">
+              Respons
+            </button>
+          </td>
+        </tr>
+
+        <div class="modal fade" id="csModal-{{ t.no_tiket }}" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card border-0 p-2">
+              <form method="POST" action="{{ url_for('tiket_laporan.respons_tiket', no_tiket=t.no_tiket) }}">
+                <div class="modal-header border-0">
+                  <h6 class="modal-title fw-bold">Tangani Tiket {{ t.no_tiket }}</h6>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="glass-card-soft p-3 mb-3 small">
+                    <div class="fw-semibold mb-1">{{ t.kategori_kendala }}</div>
+                    <div class="text-secondary">{{ t.deskripsi_masalah }}</div>
+                    {% if t.file_lampiran %}
+                      <div class="mt-2">
+                        <a href="{{ url_for('static', filename=t.file_lampiran) }}" target="_blank">Lihat Bukti Lampiran</a>
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Status Penyelesaian</label>
+                    <select class="form-select" name="status" required>
+                      <option value="Menunggu Respons" {% if t.status == 'Menunggu Respons' %}selected{% endif %}>Menunggu Respons</option>
+                      <option value="Diproses" {% if t.status == 'Diproses' %}selected{% endif %}>Diproses</option>
+                      <option value="Selesai" {% if t.status == 'Selesai' %}selected{% endif %}>Selesai</option>
+                    </select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Balasan / Solusi CS</label>
+                    <textarea class="form-control" name="balasan_cs" rows="3" placeholder="Tuliskan penjelasan atau penyelesaian...">{{ t.balasan_cs or '' }}</textarea>
+                  </div>
+                </div>
+                <div class="modal-footer border-0">
+                  <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Tutup</button>
+                  <button type="submit" class="btn btn-ink btn-sm">Simpan Tanggapan</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <p class="text-muted small mb-0">Tidak ada tiket keluhan pada filter ini.</p>
+  {% endif %}
+</section>
+
+{% elif mode == 'admin' %}
+<div class="row g-4">
+  <!-- Kelola Akun Pengguna & CS -->
+  <div class="col-12 col-xl-8">
+    <div class="glass-card p-4 mb-4" data-hero-card>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Kelola Akun Pengguna &amp; Customer Service</h5>
+        <button class="btn btn-ink btn-sm" data-bs-toggle="modal" data-bs-target="#tambahAkunModal">
+          + Tambah Akun
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-glass small mb-0">
+          <thead>
+            <tr class="text-muted">
+              <th>Nama &amp; Username</th>
+              <th>Email</th>
+              <th>Peran</th>
+              <th>Status</th>
+              <th class="text-end">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in daftar_pengguna %}
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ u.nama_lengkap }}</div>
+                <div class="text-muted" style="font-size:0.75rem;">@{{ u.username }}{% if u.pekerjaan %} &bull; {{ u.pekerjaan }}{% endif %}</div>
+              </td>
+              <td>{{ u.email }}</td>
+              <td><span class="badge bg-light text-dark border text-uppercase">{{ u.tipe_pengguna }}</span></td>
+              <td>
+                {% if u.is_aktif %}
+                  <span class="pill-status pill-aman py-0 px-2" style="font-size:0.72rem;">Aktif</span>
+                {% else %}
+                  <span class="pill-status pill-kritis py-0 px-2" style="font-size:0.72rem;">Nonaktif</span>
+                {% endif %}
+              </td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-glass btn-sm py-0 px-2" data-bs-toggle="modal" data-bs-target="#editUser-{{ u.id_pengguna }}">Edit</button>
+                {% if u.id_pengguna != current_user.id_pengguna %}
+                <form method="POST" action="{{ url_for('auth_kategori.admin_hapus_pengguna', id_pengguna=u.id_pengguna) }}" class="d-inline"
+                      onsubmit="return confirm('Hapus akun {{ u.username }} beserta seluruh datanya?');">
+                  <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Hapus</button>
+                </form>
+                {% endif %}
+              </td>
+            </tr>
+
+            <div class="modal fade" id="editUser-{{ u.id_pengguna }}" tabindex="-1">
+              <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content glass-card border-0 p-2">
+                  <form method="POST" action="{{ url_for('auth_kategori.admin_ubah_pengguna', id_pengguna=u.id_pengguna) }}">
+                    <div class="modal-header border-0">
+                      <h6 class="modal-title fw-bold">Edit Akun @{{ u.username }}</h6>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="mb-2">
+                        <label class="form-label small fw-semibold">Nama Lengkap</label>
+                        <input type="text" class="form-control" name="nama_lengkap" value="{{ u.nama_lengkap }}" required />
+                      </div>
+                      <div class="mb-2">
+                        <label class="form-label small fw-semibold">Pekerjaan</label>
+                        <input type="text" class="form-control" name="pekerjaan" value="{{ u.pekerjaan or '' }}" />
+                      </div>
+                      <div class="row g-2 mb-2">
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold">Peran</label>
+                          <select class="form-select" name="tipe_pengguna">
+                            <option value="user" {% if u.tipe_pengguna == 'user' %}selected{% endif %}>User</option>
+                            <option value="cs" {% if u.tipe_pengguna == 'cs' %}selected{% endif %}>Customer Service</option>
+                            <option value="admin" {% if u.tipe_pengguna == 'admin' %}selected{% endif %}>Admin</option>
+                          </select>
+                        </div>
+                        <div class="col-6">
+                          <label class="form-label small fw-semibold">Status Akun</label>
+                          <select class="form-select" name="is_aktif">
+                            <option value="1" {% if u.is_aktif %}selected{% endif %}>Aktif</option>
+                            <option value="0" {% if not u.is_aktif %}selected{% endif %}>Nonaktif</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="mb-2">
+                        <label class="form-label small fw-semibold">Reset Kata Sandi (Opsional)</label>
+                        <input type="password" class="form-control" name="password" placeholder="Kosongkan jika tidak diubah" />
+                      </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                      <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Batal</button>
+                      <button type="submit" class="btn btn-ink btn-sm">Simpan</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kelola Kategori Bawaan Sistem -->
+  <div class="col-12 col-xl-4">
+    <div class="glass-card p-4" data-hero-card>
+      <h5 class="fw-bold mb-3">Kategori Bawaan Sistem</h5>
+      <form method="POST" action="{{ url_for('auth_kategori.admin_tambah_kategori') }}" class="mb-3">
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" class="form-control" name="nama_kategori" placeholder="Nama kategori baru" required />
+          <select class="form-select" name="jenis_default" style="max-width:130px;">
+            <option value="pengeluaran">Pengeluaran</option>
+            <option value="pemasukan">Pemasukan</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-ink btn-sm w-100">+ Tambah Kategori Bawaan</button>
+      </form>
+
+      <div class="d-flex flex-column gap-2">
+        {% for k in kategori_bawaan %}
+        <div class="glass-card-soft px-3 py-2 d-flex justify-content-between align-items-center small">
+          <div>
+            <span class="fw-semibold">{{ k.nama_kategori }}</span>
+            <span class="text-muted">({{ k.jenis_default }})</span>
+          </div>
+          <form method="POST" action="{{ url_for('auth_kategori.admin_hapus_kategori', id_kategori=k.id_kategori) }}"
+                onsubmit="return confirm('Hapus kategori bawaan {{ k.nama_kategori }}?');">
+            <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Hapus</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Akun -->
+<div class="modal fade" id="tambahAkunModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card border-0 p-2">
+      <form method="POST" action="{{ url_for('auth_kategori.admin_pengguna') }}">
+        <div class="modal-header border-0">
+          <h6 class="modal-title fw-bold">Tambah Akun Baru</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Nama Lengkap</label>
+            <input type="text" class="form-control" name="nama_lengkap" required />
+          </div>
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Username</label>
+              <input type="text" class="form-control" name="username" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Peran</label>
+              <select class="form-select" name="tipe_pengguna" required>
+                <option value="user">User</option>
+                <option value="cs">Customer Service</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Email</label>
+            <input type="email" class="form-control" name="email" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Pekerjaan (Opsional)</label>
+            <input type="text" class="form-control" name="pekerjaan" />
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Kata Sandi</label>
+            <input type="password" class="form-control" name="password" minlength="6" required />
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-ink btn-sm">Buat Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

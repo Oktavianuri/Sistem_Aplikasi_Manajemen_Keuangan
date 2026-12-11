@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Masuk &amp; Daftar — KeuanganPrediktif{% endblock %}
+
+{% block auth_content %}
+<div class="row justify-content-center align-items-center" style="min-height: 88vh;">
+  <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+    <div class="glass-card p-4 p-md-5 glass-card-interactive" data-hero-card>
+      <div class="text-center mb-4">
+        <div class="brand-dot mx-auto mb-3" style="width:44px;height:44px;font-size:1.05rem;">KP</div>
+        <h4 class="fw-bold mb-1" data-hero-words>KeuanganPrediktif</h4>
+        <p class="text-secondary small mb-0">Manajemen Keuangan Pribadi Berbasis Analitik Prediktif</p>
+      </div>
+
+      <ul class="nav nav-pills nav-fill bg-light p-1 rounded-4 mb-4 border" id="authTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link rounded-4 {% if active_tab != 'register' %}active fw-semibold{% endif %}"
+                  data-bs-toggle="pill" data-bs-target="#pane-login" type="button">
+            Masuk
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link rounded-4 {% if active_tab == 'register' %}active fw-semibold{% endif %}"
+                  data-bs-toggle="pill" data-bs-target="#pane-register" type="button">
+            Daftar Akun Baru
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Tab Masuk -->
+        <div class="tab-pane fade {% if active_tab != 'register' %}show active{% endif %}" id="pane-login">
+          <form method="POST" action="{{ url_for('auth_kategori.login') }}">
+            <div class="mb-3">
+              <label for="identitas" class="form-label small fw-semibold">Username atau Email</label>
+              <input type="text" class="form-control" id="identitas" name="identitas" required placeholder="Contoh: daffa_user" />
+            </div>
+            <div class="mb-4">
+              <label for="login_password" class="form-label small fw-semibold">Kata Sandi</label>
+              <input type="password" class="form-control" id="login_password" name="password" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="btn btn-ink w-100 py-2">Masuk ke Sistem</button>
+          </form>
+
+          <div class="mt-4 pt-3 border-top">
+            <div class="text-muted small mb-2">Akun Demo Tersedia (Kata sandi: <code>password123</code>):</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-glass btn-sm quick-fill" data-user="daffa_user">User (Daffa)</button>
+              <button type="button" class="btn btn-glass btn-sm quick-fill" data-user="cs_bantuan">Customer Service</button>
+              <button type="button" class="btn btn-glass btn-sm quick-fill" data-user="admin_sistem">Admin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Daftar -->
+        <div class="tab-pane fade {% if active_tab == 'register' %}show active{% endif %}" id="pane-register">
+          <form method="POST" action="{{ url_for('auth_kategori.register') }}">
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" class="form-control" name="nama_lengkap" required placeholder="Nama lengkap Anda" />
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Username</label>
+                <input type="text" class="form-control" name="username" required placeholder="username_unik" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Pekerjaan (Opsional)</label>
+                <input type="text" class="form-control" name="pekerjaan" placeholder="Mahasiswa / Karyawan" />
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold">Email</label>
+              <input type="email" class="form-control" name="email" required placeholder="nama@email.com" />
+            </div>
+            <div class="row g-2 mb-4">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Kata Sandi</label>
+                <input type="password" class="form-control" name="password" required minlength="6" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Konfirmasi</label>
+                <input type="password" class="form-control" name="konfirmasi_password" required minlength="6" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-ink w-100 py-2">Buat Akun Pengguna Umum</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll(".quick-fill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("identitas").value = btn.dataset.user;
+      document.getElementById("login_password").value = "password123";
+    });
+  });
+</script>
+{% endblock %}
