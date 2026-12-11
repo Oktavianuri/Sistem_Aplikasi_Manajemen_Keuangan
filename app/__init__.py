@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import os
+import tempfile
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from flask import Flask
@@ -34,10 +35,20 @@ def load_user(user_id: str):
 def create_app(test_config: dict | None = None) -> Flask:
     """Application factory untuk backend KeuanganPrediktif."""
     root_dir = Path(__file__).resolve().parents[1]
-    instance_dir = root_dir / "instance"
+    is_vercel = bool(os.environ.get("VERCEL"))
+    if is_vercel:
+        tmp_root = Path(tempfile.gettempdir())
+        instance_dir = tmp_root / "keuangan_instance"
+        upload_dir = tmp_root / "keuangan_uploads"
+    else:
+        instance_dir = root_dir / "instance"
+        upload_dir = root_dir / "app" / "static" / "uploads"
     instance_dir.mkdir(parents=True, exist_ok=True)
-    upload_dir = root_dir / "app" / "static" / "uploads"
     upload_dir.mkdir(parents=True, exist_ok=True)
+
+    database_uri = os.environ.get("DATABASE_URL") or f"sqlite:///{instance_dir / 'keuangan.db'}"
+    if database_uri.startswith("postgres://"):
+        database_uri = database_uri.replace("postgres://", "postgresql://", 1)
 
     app = Flask(
         __name__,
@@ -46,11 +57,11 @@ def create_app(test_config: dict | None = None) -> Flask:
     )
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "dev-keuangan-prediktif-secret-2026"),
-        SQLALCHEMY_DATABASE_URI=f"sqlite:///{instance_dir / 'keuangan.db'}",
+        SQLALCHEMY_DATABASE_URI=database_uri,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         UPLOAD_FOLDER=str(upload_dir),
         MAX_CONTENT_LENGTH=4 * 1024 * 1024,
-        ENABLE_SCHEDULER=True,
+        ENABLE_SCHEDULER=not is_vercel,
     )
 
     if test_config:
