@@ -11,6 +11,4 @@ instance/
 .DS_Store
 .pytest_cache/
 .coverage
-daffa_nlp_laporan/
-perbaikan/
-perbaikan(usage).zip
+setup_projek.py

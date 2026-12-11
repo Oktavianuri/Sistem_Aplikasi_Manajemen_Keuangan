@@ -1,200 +1,188 @@
 {% extends "base.html" %}
-{% block title %}Input &amp; Daftar Transaksi — KeuanganPrediktif{% endblock %}
+{% block title %}Kelola Transaksi — KeuanganPrediktif{% endblock %}
 
 {% block content %}
-<div class="topbar-context">
-  <div>
-    <h3 class="fw-bold mb-1" data-hero-words>Input &amp; Daftar Transaksi</h3>
-    <p class="text-secondary small mb-0" data-hero-words>
-      Catat arus kas harian dengan rekomendasi kategori NLP otomatis dan pengawasan anomali langsung.
-    </p>
-  </div>
-</div>
-
 <div class="row g-4">
-  <!-- Form Input Transaksi Baru (Kiri) -->
-  <div class="col-12 col-lg-4">
-    <div class="glass-card glass-card-interactive p-4" data-hero-card>
-      <h5 class="fw-bold mb-3">Tambah Transaksi Baru</h5>
-      <form method="POST" action="{{ url_for('transaksi.tambah_transaksi') }}">
-        <div class="mb-3">
-          <label for="tanggal" class="form-label small fw-semibold">Tanggal</label>
-          <input type="date" class="form-control" id="tanggal" name="tanggal" value="{{ today_str }}" required />
-        </div>
+  <div class="col-lg-4">
+    <div class="glass-card p-4">
+      <h5 class="fw-bold mb-1">Catat Transaksi Baru</h5>
+      <p class="small text-secondary mb-3">Ketik deskripsi untuk mendapatkan rekomendasi kategori otomatis dari model NLP.</p>
 
+      <form method="POST" action="{{ url_for('transaksi.transaksi') }}">
         <div class="mb-3">
-          <label for="jenis_transaksi" class="form-label small fw-semibold">Jenis Transaksi</label>
-          <select class="form-select" id="jenis_transaksi" name="jenis_transaksi" required>
-            <option value="pengeluaran" selected>Pengeluaran</option>
+          <label class="form-label small fw-semibold">Jenis Transaksi</label>
+          <select name="jenis_transaksi" class="form-select glass-input" required>
+            <option value="pengeluaran">Pengeluaran</option>
             <option value="pemasukan">Pemasukan</option>
           </select>
         </div>
 
         <div class="mb-3">
-          <label for="deskripsi" class="form-label small fw-semibold">Keterangan / Deskripsi</label>
-          <input type="text" class="form-control" id="deskripsi" name="deskripsi" required
-                 placeholder="Misal: makan siang warteg / token listrik" autocomplete="off" />
-          <div id="nlp-feedback-pill" class="mt-2" style="font-size:0.78rem;">
-            <span class="text-muted">Ketik deskripsi transaksi untuk rekomendasi kategori otomatis (NLP).</span>
-          </div>
+          <label class="form-label small fw-semibold">Deskripsi Transaksi</label>
+          <input type="text" id="deskripsi" name="deskripsi" class="form-control glass-input" placeholder="Contoh: beli nasi padang dan es teh" required>
+          <div id="nlp-rekomendasi" class="small text-primary fw-semibold mt-1"></div>
         </div>
 
         <div class="mb-3">
-          <label for="id_kategori" class="form-label small fw-semibold">Kategori</label>
-          <select class="form-select" id="id_kategori" name="id_kategori" required>
-            {% for k in kategori_list %}
-              <option value="{{ k.id_kategori }}">{{ k.nama_kategori }} ({{ k.jenis_default }})</option>
+          <label class="form-label small fw-semibold">Kategori</label>
+          <select id="kategori" name="id_kategori" class="form-select glass-input" required>
+            <option value="">-- Pilih Kategori --</option>
+            {% for kat in daftar_kategori %}
+            <option value="{{ kat.id_kategori }}">{{ kat.nama_kategori }}</option>
             {% endfor %}
           </select>
         </div>
 
-        <div class="mb-4">
-          <label for="nominal" class="form-label small fw-semibold">Jumlah (Rp)</label>
-          <input type="number" class="form-control" id="nominal" name="nominal" min="1" step="any" required placeholder="25000" />
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Nominal (Rp)</label>
+            <input type="number" name="nominal" class="form-control glass-input" min="1" step="any" placeholder="50000" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Tanggal</label>
+            <input type="date" name="tanggal" class="form-control glass-input" value="{{ hari_ini }}" required>
+          </div>
         </div>
 
-        <button type="submit" class="btn btn-ink w-100 py-2">Simpan Transaksi</button>
+        <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 fw-semibold">
+          <i class="bi bi-plus-circle me-1"></i> Simpan Transaksi
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- Tabel Riwayat Transaksi Terbaru (Kanan) -->
-  <div class="col-12 col-lg-8">
-    <div class="glass-card p-4" data-hero-card>
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <h5 class="fw-bold mb-0">Riwayat Transaksi</h5>
-        <div class="btn-group btn-group-sm" role="group">
-          <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="btn btn-glass {% if not jenis_filter %}active fw-bold{% endif %}">Semua</a>
-          <a href="{{ url_for('transaksi.daftar_transaksi', jenis='pemasukan') }}" class="btn btn-glass {% if jenis_filter == 'pemasukan' %}active fw-bold{% endif %}">Pemasukan</a>
-          <a href="{{ url_for('transaksi.daftar_transaksi', jenis='pengeluaran') }}" class="btn btn-glass {% if jenis_filter == 'pengeluaran' %}active fw-bold{% endif %}">Pengeluaran</a>
-        </div>
+  <div class="col-lg-8">
+    <div class="glass-card p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="fw-bold m-0">Riwayat Transaksi</h5>
+        <span class="glass-pill small">Total: {{ riwayat|length }} transaksi</span>
       </div>
 
-      {% if transaksi_list %}
+      <form method="GET" action="{{ url_for('transaksi.transaksi') }}" class="row g-2 mb-3">
+        <div class="col-sm-4">
+          <input type="text" name="q" value="{{ kata_kunci }}" class="form-control glass-input" placeholder="Cari deskripsi...">
+        </div>
+        <div class="col-sm-3">
+          <select name="jenis" class="form-select glass-input">
+            <option value="">Semua Jenis</option>
+            <option value="pemasukan" {% if filter_jenis == 'pemasukan' %}selected{% endif %}>Pemasukan</option>
+            <option value="pengeluaran" {% if filter_jenis == 'pengeluaran' %}selected{% endif %}>Pengeluaran</option>
+          </select>
+        </div>
+        <div class="col-sm-3">
+          <select name="kategori" class="form-select glass-input">
+            <option value="">Semua Kategori</option>
+            {% for kat in daftar_kategori %}
+            <option value="{{ kat.id_kategori }}" {% if filter_kat == kat.id_kategori %}selected{% endif %}>{{ kat.nama_kategori }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-sm-2 d-grid">
+          <button type="submit" class="btn btn-primary rounded-pill fw-semibold">Filter</button>
+        </div>
+      </form>
+
       <div class="table-responsive">
-        <table class="table table-glass small">
+        <table class="table table-borderless align-middle mb-0 table-glass">
           <thead>
-            <tr class="text-muted">
+            <tr class="small text-secondary border-bottom">
               <th>Tanggal</th>
+              <th>Deskripsi</th>
               <th>Kategori</th>
-              <th>Jenis</th>
-              <th class="text-end">Jumlah (Rp)</th>
-              <th>Keterangan</th>
+              <th class="text-end">Nominal</th>
               <th class="text-end">Aksi</th>
             </tr>
           </thead>
           <tbody>
-            {% for t in transaksi_list %}
-            <tr>
-              <td class="text-nowrap">{{ t.tanggal.strftime('%d %b %Y') }}</td>
+            {% for t in riwayat %}
+            <tr class="border-bottom">
+              <td class="small">{{ t.tanggal.strftime('%d %b %Y') }}</td>
               <td>
-                <span class="badge bg-light text-dark border rounded-pill fw-normal">
-                  {{ t.kategori.nama_kategori if t.kategori else '-' }}
-                </span>
+                <div class="fw-semibold small">{{ t.deskripsi }}</div>
                 {% if t.is_anomali %}
-                  <span class="pill-status pill-kritis py-0 px-2 ms-1" style="font-size:0.70rem;">Anomali</span>
+                <span class="badge text-bg-danger rounded-pill">Anomali IQR</span>
                 {% endif %}
               </td>
-              <td class="text-capitalize">{{ t.jenis_transaksi }}</td>
-              <td class="text-end text-nowrap fw-semibold {% if t.jenis_transaksi == 'pemasukan' %}text-success{% else %}text-dark{% endif %}">
-                {{ t.nominal|rupiah }}
+              <td><span class="cat-pill-glass">{{ t.kategori.nama_kategori if t.kategori else 'Umum' }}</span></td>
+              <td class="text-end fw-bold small {% if t.jenis_transaksi == 'pemasukan' %}text-success{% else %}text-dark{% endif %}">
+                {% if t.jenis_transaksi == 'pemasukan' %}+{% else %}-{% endif %}Rp {{ "{:,.0f}".format(t.nominal).replace(",", ".") }}
               </td>
-              <td>
-                <div>{{ t.deskripsi }}</div>
-                {% if t.kategori_prediksi %}
-                  <div class="text-muted" style="font-size:0.72rem;">NLP: {{ t.kategori_prediksi }}</div>
-                {% endif %}
-              </td>
-              <td class="text-end text-nowrap">
-                <button type="button" class="btn btn-glass btn-sm py-0 px-2"
-                        data-bs-toggle="modal" data-bs-target="#editModal-{{ t.id_transaksi }}">
-                  Ubah
+              <td class="text-end">
+                <button type="button"
+                  class="btn btn-sm btn-outline-primary rounded-pill px-2 btn-edit-trx"
+                  data-id="{{ t.id_transaksi }}"
+                  data-tanggal="{{ t.tanggal.strftime('%Y-%m-%d') }}"
+                  data-jenis="{{ t.jenis_transaksi }}"
+                  data-kategori="{{ t.id_kategori }}"
+                  data-nominal="{{ t.nominal|int }}"
+                  data-deskripsi="{{ t.deskripsi }}"
+                  data-bs-toggle="modal"
+                  data-bs-target="#modalEditTransaksi">
+                  <i class="bi bi-pencil"></i>
                 </button>
-                <form method="POST" action="{{ url_for('transaksi.hapus_transaksi', id_transaksi=t.id_transaksi) }}" class="d-inline"
-                      onsubmit="return confirm('Hapus transaksi ini?');">
-                  <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2">Hapus</button>
+                <form method="POST" action="{{ url_for('transaksi.hapus_transaksi', id_transaksi=t.id_transaksi) }}" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="return confirm('Hapus transaksi ini?')">
+                    <i class="bi bi-trash"></i>
+                  </button>
                 </form>
               </td>
             </tr>
-
-            <!-- Modal Ubah Transaksi (FR-02 CRUD Lengkap) -->
-            <div class="modal fade" id="editModal-{{ t.id_transaksi }}" tabindex="-1">
-              <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content glass-card border-0 p-2">
-                  <form method="POST" action="{{ url_for('transaksi.ubah_transaksi', id_transaksi=t.id_transaksi) }}">
-                    <div class="modal-header border-0">
-                      <h6 class="modal-title fw-bold">Ubah Transaksi</h6>
-                      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                      <div class="mb-2">
-                        <label class="form-label small fw-semibold">Tanggal</label>
-                        <input type="date" class="form-control" name="tanggal" value="{{ t.tanggal.isoformat() }}" required />
-                      </div>
-                      <div class="mb-2">
-                        <label class="form-label small fw-semibold">Jenis</label>
-                        <select class="form-select" name="jenis_transaksi" required>
-                          <option value="pengeluaran" {% if t.jenis_transaksi == 'pengeluaran' %}selected{% endif %}>Pengeluaran</option>
-                          <option value="pemasukan" {% if t.jenis_transaksi == 'pemasukan' %}selected{% endif %}>Pemasukan</option>
-                        </select>
-                      </div>
-                      <div class="mb-2">
-                        <label class="form-label small fw-semibold">Kategori</label>
-                        <select class="form-select" name="id_kategori" required>
-                          {% for k in kategori_list %}
-                            <option value="{{ k.id_kategori }}" {% if k.id_kategori == t.id_kategori %}selected{% endif %}>
-                              {{ k.nama_kategori }}
-                            </option>
-                          {% endfor %}
-                        </select>
-                      </div>
-                      <div class="mb-2">
-                        <label class="form-label small fw-semibold">Jumlah (Rp)</label>
-                        <input type="number" class="form-control" name="nominal" min="1" step="any" value="{{ t.nominal|int }}" required />
-                      </div>
-                      <div class="mb-2">
-                        <label class="form-label small fw-semibold">Keterangan</label>
-                        <input type="text" class="form-control" name="deskripsi" value="{{ t.deskripsi }}" required />
-                      </div>
-                    </div>
-                    <div class="modal-footer border-0">
-                      <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Batal</button>
-                      <button type="submit" class="btn btn-ink btn-sm">Simpan Perubahan</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-            </div>
+            {% else %}
+            <tr>
+              <td colspan="5" class="text-center text-secondary small py-4">Belum ada data transaksi yang sesuai filter.</td>
+            </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+</div>
 
-      <!-- Kontrol Paginasi -->
-      {% if pagination.pages > 1 %}
-      <nav class="mt-3">
-        <ul class="pagination pagination-sm justify-content-center mb-0">
-          <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('transaksi.daftar_transaksi', page=pagination.prev_num, jenis=jenis_filter) }}">&lsaquo;</a>
-          </li>
-          {% for p in pagination.iter_pages() %}
-            {% if p %}
-              <li class="page-item {% if p == pagination.page %}active{% endif %}">
-                <a class="page-link" href="{{ url_for('transaksi.daftar_transaksi', page=p, jenis=jenis_filter) }}">{{ p }}</a>
-              </li>
-            {% endif %}
-          {% endfor %}
-          <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
-            <a class="page-link" href="{{ url_for('transaksi.daftar_transaksi', page=pagination.next_num, jenis=jenis_filter) }}">&rsaquo;</a>
-          </li>
-        </ul>
-      </nav>
-      {% endif %}
-      {% else %}
-        <div class="glass-card-soft p-4 text-center">
-          <p class="text-muted small mb-0">Belum ada catatan transaksi. Mulai catat transaksi pertama Anda di formulir sebelah kiri.</p>
+<div class="modal fade" id="modalEditTransaksi" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-card border-0 p-2">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Edit Transaksi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="formEditTransaksi" method="POST">
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Jenis</label>
+            <select id="edit-jenis" name="jenis_transaksi" class="form-select glass-input" required>
+              <option value="pengeluaran">Pengeluaran</option>
+              <option value="pemasukan">Pemasukan</option>
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Deskripsi</label>
+            <input type="text" id="edit-deskripsi" name="deskripsi" class="form-control glass-input" required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label small fw-semibold">Kategori</label>
+            <select id="edit-kategori" name="id_kategori" class="form-select glass-input" required>
+              {% for kat in daftar_kategori %}
+              <option value="{{ kat.id_kategori }}">{{ kat.nama_kategori }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Nominal (Rp)</label>
+              <input type="number" id="edit-nominal" name="nominal" class="form-control glass-input" min="1" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Tanggal</label>
+              <input type="date" id="edit-tanggal" name="tanggal" class="form-control glass-input" required>
+            </div>
+          </div>
         </div>
-      {% endif %}
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-dark rounded-pill px-4">Simpan Perubahan</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
@@ -202,4 +190,19 @@
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/transaksi_nlp.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const formEdit = document.getElementById("formEditTransaksi");
+    document.querySelectorAll(".btn-edit-trx").forEach((btn) => {
+      btn.addEventListener("click", function () {
+        formEdit.action = "/transaksi/edit/" + this.dataset.id;
+        document.getElementById("edit-jenis").value = this.dataset.jenis;
+        document.getElementById("edit-deskripsi").value = this.dataset.deskripsi;
+        document.getElementById("edit-kategori").value = this.dataset.kategori;
+        document.getElementById("edit-nominal").value = this.dataset.nominal;
+        document.getElementById("edit-tanggal").value = this.dataset.tanggal;
+      });
+    });
+  });
+</script>
 {% endblock %}

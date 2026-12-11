@@ -1,4 +1,83 @@
 deskripsi_transaksi,kategori
+makan,Makanan & Minuman
+makan siang,Makanan & Minuman
+makan malam,Makanan & Minuman
+sarapan,Makanan & Minuman
+ngopi,Makanan & Minuman
+kopi,Makanan & Minuman
+jajan,Makanan & Minuman
+warteg,Makanan & Minuman
+warmindo,Makanan & Minuman
+warkop,Makanan & Minuman
+bakso,Makanan & Minuman
+mie ayam,Makanan & Minuman
+nasi goreng,Makanan & Minuman
+nasi padang,Makanan & Minuman
+ayam geprek,Makanan & Minuman
+soto ayam,Makanan & Minuman
+sate ayam,Makanan & Minuman
+bubur ayam,Makanan & Minuman
+pecel lele,Makanan & Minuman
+seblak,Makanan & Minuman
+martabak,Makanan & Minuman
+gorengan,Makanan & Minuman
+es teh,Makanan & Minuman
+es jeruk,Makanan & Minuman
+es kopi,Makanan & Minuman
+kopi susu,Makanan & Minuman
+boba,Makanan & Minuman
+mixue,Makanan & Minuman
+indomie,Makanan & Minuman
+aqua,Makanan & Minuman
+air mineral,Makanan & Minuman
+galon aqua,Makanan & Minuman
+isi galon,Makanan & Minuman
+gofood,Makanan & Minuman
+grabfood,Makanan & Minuman
+shopeefood,Makanan & Minuman
+kfc,Makanan & Minuman
+mcd,Makanan & Minuman
+hokben,Makanan & Minuman
+solaria,Makanan & Minuman
+mie gacoan,Makanan & Minuman
+pizza hut,Makanan & Minuman
+starbucks,Makanan & Minuman
+kopi kenangan,Makanan & Minuman
+fore coffee,Makanan & Minuman
+janji jiwa,Makanan & Minuman
+tomoro coffee,Makanan & Minuman
+chatime,Makanan & Minuman
+sushi,Makanan & Minuman
+ramen,Makanan & Minuman
+dimsum,Makanan & Minuman
+katering,Makanan & Minuman
+katering harian,Makanan & Minuman
+roti bakar,Makanan & Minuman
+donat jco,Makanan & Minuman
+jus alpukat,Makanan & Minuman
+es kelapa,Makanan & Minuman
+gado gado,Makanan & Minuman
+ketoprak,Makanan & Minuman
+pempek,Makanan & Minuman
+lontong sayur,Makanan & Minuman
+nasi uduk,Makanan & Minuman
+nasi kuning,Makanan & Minuman
+rawon,Makanan & Minuman
+gudeg,Makanan & Minuman
+sop buntut,Makanan & Minuman
+tongseng,Makanan & Minuman
+kwetiau,Makanan & Minuman
+capcay,Makanan & Minuman
+bakmi jawa,Makanan & Minuman
+burger,Makanan & Minuman
+cilok,Makanan & Minuman
+siomay,Makanan & Minuman
+batagor,Makanan & Minuman
+pisang goreng,Makanan & Minuman
+susu kotak,Makanan & Minuman
+salad buah,Makanan & Minuman
+thai tea,Makanan & Minuman
+matcha latte,Makanan & Minuman
 beli nasi padang lauk rendang siang,Makanan & Minuman
 makan siang di warteg bahari,Makanan & Minuman
 beli ayam geprek sambal bawang,Makanan & Minuman
@@ -16,7 +95,7 @@ beli roti bakar coklat keju sore,Makanan & Minuman
 jajan gorengan tempe mendoan tahu,Makanan & Minuman
 beli air mineral galon isi ulang,Makanan & Minuman
 makan siang di kantin kampus,Makanan & Minuman
-pesan pizza promo bareng teman,Makanan & Minuman
+pesan pizza promo di restoran,Makanan & Minuman
 beli es jeruk peras dan siomay,Makanan & Minuman
 makan gado gado lontong bumbu kacang,Makanan & Minuman
 beli martabak manis coklat kacang,Makanan & Minuman
@@ -32,450 +111,2624 @@ beli buah potong mangga dan semangka,Makanan & Minuman
 makan tongseng kambing hangat,Makanan & Minuman
 beli seblak ceker pedas level tiga,Makanan & Minuman
 pesan burger dan kentang goreng,Makanan & Minuman
-beli kue basah jajanan pasar pagi,Makanan & Minuman
+beli kue basah jajanan pasar,Makanan & Minuman
 makan rawon daging telur asin,Makanan & Minuman
 beli kopi matcha latte dingin kedai,Makanan & Minuman
 makan gudeg jogja krecek siang,Makanan & Minuman
 beli dimsum ayam saus mentai,Makanan & Minuman
-beli susu coklat kotak indomaret,Makanan & Minuman
+beli susu coklat kotak di indomaret,Makanan & Minuman
 makan nasi campur bali pedas,Makanan & Minuman
 beli tahu gejrot dan es cendol,Makanan & Minuman
 makan kwetiau goreng seafood malam,Makanan & Minuman
 beli nasi kuning telur balado pagi,Makanan & Minuman
 pesan kopi hitam americano pagi,Makanan & Minuman
-beli pempek kapal selam cuko,Makanan & Minuman
+beli pempek lenjer kuah cuko,Makanan & Minuman
 makan sop buntut kuah bening,Makanan & Minuman
-beli donat kentang gula halus,Makanan & Minuman
+beli donat kentang coklat halus,Makanan & Minuman
 beli salad buah saus yogurt,Makanan & Minuman
 makan capcay kuah nasi putih,Makanan & Minuman
 jajan crepes coklat pisang sore,Makanan & Minuman
 pesan gofood nasi ayam bakar,Makanan & Minuman
+pesan grabfood mie gacoan dan udang keju,Makanan & Minuman
+pesan shopeefood seblak dan es teh,Makanan & Minuman
 jajan es kopi kenangan susu aren,Makanan & Minuman
 makan siang nasi rames warteg,Makanan & Minuman
 sarapan roti tawar selai kacang,Makanan & Minuman
-beli bakmi jawa goreng malam,Makanan & Minuman
-jajan thai tea dingin di outlet,Makanan & Minuman
-makan siang soto mie bogor,Makanan & Minuman
-pesan shopeefood seblak dan es teh,Makanan & Minuman
-beli es kelapa muda segar siang,Makanan & Minuman
-makan malam nasi pecel madiun,Makanan & Minuman
+bayar makan siang katering kantor,Makanan & Minuman
+bayar makanan di restoran richeese,Makanan & Minuman
+beli es krim mixue sundae boba,Makanan & Minuman
+beli paket ayam goreng kfc dan nasi,Makanan & Minuman
+makan steak daging sapi di cafe,Makanan & Minuman
+beli roti holland bakery untuk sarapan,Makanan & Minuman
+jajan tekwan kuah udang hangat,Makanan & Minuman
+makan bubur kacang hijau ketan hitam,Makanan & Minuman
+beli jus mangga dan alpukat segar,Makanan & Minuman
+bayar bill makan malam di resto jepang,Makanan & Minuman
+traktir makan bakso dan mie ayam,Makanan & Minuman
+beli minuman dingin le minerale botol,Makanan & Minuman
+jajan pentol kuah pedas pinggir jalan,Makanan & Minuman
+makan ayam penyet sambal terasi,Makanan & Minuman
+susu uht ultramilk,Makanan & Minuman
+beli susu uht di alfamart,Makanan & Minuman
+beli susu kotak di minimarket,Makanan & Minuman
+beli minuman dingin di indomaret,Makanan & Minuman
+beli es teh di alfamart,Makanan & Minuman
+jajan chatime boba pearl,Makanan & Minuman
+beli minuman chatime milk tea,Makanan & Minuman
+makan gado gado bumbu kacang,Makanan & Minuman
+beli gado gado siang,Makanan & Minuman
+beli buah potong segar,Makanan & Minuman
+beli mangga potong dan rujak,Makanan & Minuman
+beli roti dan susu di indomaret,Makanan & Minuman
+beli kopi botol di alfamart,Makanan & Minuman
+beli es krim walls di indomaret,Makanan & Minuman
+makan nasi ayam warteg,Makanan & Minuman
+pesan grabfood makan siang,Makanan & Minuman
+bensin,Transportasi
+isi bensin,Transportasi
+bensin motor,Transportasi
+bensin mobil,Transportasi
+pom bensin,Transportasi
+pertalite,Transportasi
+pertamax,Transportasi
+pertamax turbo,Transportasi
+solar,Transportasi
+dexlite,Transportasi
+pertamina dex,Transportasi
+spbu,Transportasi
+bbm,Transportasi
+shell super,Transportasi
+bp akr,Transportasi
+bensin eceran,Transportasi
+pertamini,Transportasi
+cas mobil listrik,Transportasi
+spklu,Transportasi
+parkir,Transportasi
+parkir motor,Transportasi
+parkir mobil,Transportasi
+parkir mall,Transportasi
+parkir stasiun,Transportasi
+tol,Transportasi
+etoll,Transportasi
+flazz,Transportasi
+brizzi,Transportasi
+emoney,Transportasi
+tapcash,Transportasi
+ojol,Transportasi
+gojek,Transportasi
+goride,Transportasi
+gocar,Transportasi
+grab,Transportasi
+grabbike,Transportasi
+grabcar,Transportasi
+maxim,Transportasi
+indrive,Transportasi
+taksi,Transportasi
+bluebird,Transportasi
+angkot,Transportasi
+ojek pangkalan,Transportasi
+becak,Transportasi
+bajaj,Transportasi
+transjakarta,Transportasi
+jaklingko,Transportasi
+krl,Transportasi
+commuter line,Transportasi
+mrt,Transportasi
+lrt,Transportasi
+kereta api,Transportasi
+whoosh,Transportasi
+damri,Transportasi
+bus akap,Transportasi
+travel bandung,Transportasi
+kapal feri,Transportasi
+tiket pesawat,Transportasi
+tiket kereta,Transportasi
+tiket bus,Transportasi
+servis motor,Transportasi
+servis mobil,Transportasi
+bengkel,Transportasi
+ganti oli,Transportasi
+oli motor,Transportasi
+tambal ban,Transportasi
+ban bocor,Transportasi
+isi nitrogen,Transportasi
+cuci motor,Transportasi
+cuci steam,Transportasi
+ganti aki,Transportasi
+ganti busi,Transportasi
+kampas rem,Transportasi
+ganti ban,Transportasi
+ganti rantai,Transportasi
+vanbelt motor,Transportasi
+helm sni,Transportasi
+jas hujan,Transportasi
+pajak motor,Transportasi
+pajak stnk,Transportasi
+perpanjang sim,Transportasi
+buat sim,Transportasi
+kirim paket,Transportasi
+ongkir,Transportasi
+jne,Transportasi
+jnt,Transportasi
+sicepat,Transportasi
+anteraja,Transportasi
+pos indonesia,Transportasi
+gosend,Transportasi
+grabexpress,Transportasi
+lalamove,Transportasi
+paxel,Transportasi
 isi bensin pertalite spbu motor,Transportasi
 isi bahan bakar pertamax full tank,Transportasi
+isi bensin shell super di spbu,Transportasi
+isi bbm solar kendaraan operasional,Transportasi
+beli bensin pertalite eceran pinggir jalan,Transportasi
+isi bensin motor di pom pertamina,Transportasi
 naik ojek online gojek pulang kerja,Transportasi
 pesan grab car ke stasiun kereta,Transportasi
+pesan goride berangkat kerja pagi,Transportasi
+pesan gocar pulang kantor hujan,Transportasi
+pesan grabbike berangkat kuliah kampus,Transportasi
+pesan maxim bike ke terminal,Transportasi
+naik indrive mobil ke bandara,Transportasi
 bayar tarif parkir motor mall,Transportasi
-isi saldo kartu etoll mandiri,Transportasi
-beli tiket kereta api lokal pagi,Transportasi
-naik bus transjakarta tap kartu,Transportasi
-beli tiket bus antar kota pulang,Transportasi
 bayar parkir mobil di rumah sakit,Transportasi
-ganti oli mesin motor matic bengkel,Transportasi
-tambal ban bocor motor pinggir jalan,Transportasi
-cuci steam motor bersih kilap,Transportasi
-pesan maxim bike berangkat kuliah,Transportasi
-beli karcis commuter line krl,Transportasi
-bayar tol dalam kota jakarta,Transportasi
-sewa motor harian perjalanan dinas,Transportasi
-isi angin nitrogen ban mobil,Transportasi
-servis rutin rem dan rantai motor,Transportasi
-naik angkot jurusan terminal kota,Transportasi
-pesan taksi bluebird menuju bandara,Transportasi
-beli tiket shuttle travel bandung,Transportasi
 bayar parkir inap stasiun gambir,Transportasi
-isi saldo kartu flazz transportasi,Transportasi
-naik ojol antar barang dokumen,Transportasi
-isi bbm solar kendaraan operasional,Transportasi
-beli tiket kapal feri penyeberangan,Transportasi
-ganti busi dan filter udara motor,Transportasi
-naik kereta cepat whoosh bandung,Transportasi
-bayar biaya penitipan sepeda motor,Transportasi
-pesan goride ojol hujan malam,Transportasi
-bayar retribusi parkir pasar pagi,Transportasi
-beli helm standar sni pengendara,Transportasi
-service aki motor soak bengkel,Transportasi
-naik ojek pangkalan depan gang,Transportasi
+bayar retribusi parkir pasar tradisional,Transportasi
+isi saldo kartu etoll mandiri,Transportasi
+isi saldo flazz bca untuk tol,Transportasi
+isi saldo brizzi kartu tol perjalanan,Transportasi
+bayar tol dalam kota jakarta,Transportasi
+bayar tarif tol trans jawa keluar kota,Transportasi
+beli tiket kereta api lokal pagi,Transportasi
+beli tiket kereta eksekutif kai,Transportasi
+naik kereta cepat whoosh ke bandung,Transportasi
+tap kartu krl commuter line stasiun,Transportasi
+naik mrt jakarta pulang kantor,Transportasi
+naik lrt jabodebek menuju stasiun,Transportasi
+naik bus transjakarta tap kartu,Transportasi
+isi kartu jaklingko halte busway,Transportasi
+beli tiket bus antar kota pulang kampung,Transportasi
+beli tiket shuttle travel bandung jakarta,Transportasi
+beli tiket pesawat garuda jakarta surabaya,Transportasi
+pesan tiket pesawat lion air pulang,Transportasi
+beli tiket pesawat citilink perjalanan dinas,Transportasi
+beli tiket kapal feri asdp merak,Transportasi
 naik damri menuju terminal bandara,Transportasi
-isi saldo brizzi kartu tol,Transportasi
-beli jas hujan pengendara motor,Transportasi
-cuci mobil salju akhir pekan,Transportasi
-bayar pajak stnk tahunan motor,Transportasi
-naik lrt pulang kantor sore,Transportasi
-beli rantai gir set sepeda motor,Transportasi
-pesan grab bike pagi ke kampus,Transportasi
-bayar biaya derek atau ban serep,Transportasi
-isi bensin shell super kendaraan,Transportasi
-naik becak motor ke pasar tradisional,Transportasi
-beli tiket kereta eksekutif malam,Transportasi
-ganti kampas rem depan bengkel,Transportasi
-bayar ongkos kirim ekspedisi paket,Transportasi
-isi kartu jaklingko halte bus,Transportasi
-isi bensin motor pertalite di pom,Transportasi
-pesan grabcar pulang kerja malam,Transportasi
-tap kartu krl commuter stasiun,Transportasi
-bayar parkir motor di stasiun,Transportasi
-ganti ban dalam motor di bengkel,Transportasi
-isi saldo etoll untuk tol perjalanan,Transportasi
-naik gojek berangkat kerja pagi,Transportasi
-beli tiket travel bus antar kota,Transportasi
-servis ganti oli kendaraan di bengkel,Transportasi
-bayar tarif tol perjalanan keluar kota,Transportasi
+naik taksi bluebird menuju bandara,Transportasi
+naik angkot jurusan terminal kota,Transportasi
+naik ojek pangkalan depan gang,Transportasi
+sewa motor harian perjalanan dinas,Transportasi
+ganti oli mesin motor matic bengkel,Transportasi
+servis berkala motor di bengkel ahass,Transportasi
+tambal ban tubeless bocor pinggir jalan,Transportasi
+ganti ban dalam dan luar motor di planet ban,Transportasi
+isi angin nitrogen ban mobil spbu,Transportasi
+servis rutin rem dan rantai motor,Transportasi
+ganti busi dan filter udara motor,Transportasi
+ganti kampas rem depan di bengkel,Transportasi
+servis aki motor soak di bengkel,Transportasi
+cuci steam motor bersih kilap,Transportasi
+cuci mobil salju hidrolik di bengkel,Transportasi
+beli helm standar sni pengendara motor,Transportasi
+beli jas hujan ponco pengendara motor,Transportasi
+beli rantai gir set dan oli gardan motor,Transportasi
+bayar pajak stnk tahunan motor samsat,Transportasi
+bayar biaya perpanjang sim c di satpas,Transportasi
+bayar biaya derek mobil mogok tol,Transportasi
+bayar biaya penitipan sepeda motor stasiun,Transportasi
+bayar ongkos kirim ekspedisi paket jne,Transportasi
+kirim paket dokumen via j&t express,Transportasi
+kirim barang instan pakai gosend sameday,Transportasi
+bayar ongkir pengiriman paket sicepat,Transportasi
+kirim barang pakai lalamove pick up,Transportasi
+naik bajaj ke pasar,Transportasi
+bayar ongkos bajaj,Transportasi
+cas mobil listrik di spklu,Transportasi
+isi daya mobil listrik spklu,Transportasi
+charge motor listrik spklu,Transportasi
+perpanjang sim c satpas,Transportasi
+perpanjang sim a di samsat,Transportasi
+buat sim baru di polres,Transportasi
+kirim paket reguler jne,Transportasi
+bayar ongkir kirim paket,Transportasi
+isi bensin pertalite 20k,Transportasi
+beli bensin pertamax spbu,Transportasi
+naik gojek ke kantor,Transportasi
+bayar tol gerbang keluar,Transportasi
+tambal ban bocor motor,Transportasi
+listrik,Tagihan & Utilitas
+token listrik,Tagihan & Utilitas
+token pln,Tagihan & Utilitas
+pln,Tagihan & Utilitas
+pulsa listrik,Tagihan & Utilitas
+pdam,Tagihan & Utilitas
+air pdam,Tagihan & Utilitas
+tagihan air,Tagihan & Utilitas
+wifi,Tagihan & Utilitas
+internet,Tagihan & Utilitas
+indihome,Tagihan & Utilitas
+biznet,Tagihan & Utilitas
+myrepublic,Tagihan & Utilitas
+first media,Tagihan & Utilitas
+iconnet,Tagihan & Utilitas
+starlink,Tagihan & Utilitas
+pulsa,Tagihan & Utilitas
+isi pulsa,Tagihan & Utilitas
+kuota,Tagihan & Utilitas
+paket data,Tagihan & Utilitas
+kuota internet,Tagihan & Utilitas
+telkomsel,Tagihan & Utilitas
+kartu halo,Tagihan & Utilitas
+by.u,Tagihan & Utilitas
+xl axiata,Tagihan & Utilitas
+indosat im3,Tagihan & Utilitas
+tri kuota,Tagihan & Utilitas
+smartfren,Tagihan & Utilitas
+kos,Tagihan & Utilitas
+bayar kos,Tagihan & Utilitas
+sewa kos,Tagihan & Utilitas
+kontrakan,Tagihan & Utilitas
+sewa rumah,Tagihan & Utilitas
+sewa apartemen,Tagihan & Utilitas
+ipl,Tagihan & Utilitas
+iuran rt,Tagihan & Utilitas
+kas warga,Tagihan & Utilitas
+bpjs,Tagihan & Utilitas
+bpjs kesehatan,Tagihan & Utilitas
+bpjs ketenagakerjaan,Tagihan & Utilitas
+asuransi jiwa,Tagihan & Utilitas
+asuransi kesehatan,Tagihan & Utilitas
+asuransi mobil,Tagihan & Utilitas
+pajak pbb,Tagihan & Utilitas
+pbb,Tagihan & Utilitas
+gas pgn,Tagihan & Utilitas
+tv kabel,Tagihan & Utilitas
+telepon rumah,Tagihan & Utilitas
+icloud,Tagihan & Utilitas
+google one,Tagihan & Utilitas
+dropbox,Tagihan & Utilitas
+domain hosting,Tagihan & Utilitas
+langganan vpn,Tagihan & Utilitas
+roaming data,Tagihan & Utilitas
+sewa kios,Tagihan & Utilitas
+sewa gudang,Tagihan & Utilitas
 bayar token listrik pln prabayar,Tagihan & Utilitas
-bayar tagihan air pdam bulanan,Tagihan & Utilitas
-bayar langganan internet wifi indihome,Tagihan & Utilitas
-beli paket data kuota telkomsel,Tagihan & Utilitas
-bayar sewa kamar kos bulanan,Tagihan & Utilitas
-bayar iuran kebersihan dan keamanan,Tagihan & Utilitas
-bayar cicilan tagihan kartu kredit,Tagihan & Utilitas
-bayar listrik pascabayar rumah bulan ini,Tagihan & Utilitas
-isi pulsa reguler kartu xl axiata,Tagihan & Utilitas
-bayar iuran bpjs kesehatan mandiri,Tagihan & Utilitas
-bayar tagihan gas alam rumah tangga,Tagihan & Utilitas
-bayar biaya sewa kontrakan rumah,Tagihan & Utilitas
-bayar langganan wifi biznet home,Tagihan & Utilitas
-perpanjang paket data internet axis,Tagihan & Utilitas
-bayar cicilan motor leasing bulanan,Tagihan & Utilitas
-bayar iuran sampah rt bulanan,Tagihan & Utilitas
-bayar tagihan telepon rumah telkom,Tagihan & Utilitas
-bayar biaya admin bulanan bank,Tagihan & Utilitas
-isi ulang kuota data tri bulanan,Tagihan & Utilitas
-bayar iuran kas warga komplek,Tagihan & Utilitas
-bayar pajak bumi dan bangunan pbb,Tagihan & Utilitas
-bayar tagihan air bersih apartemen,Tagihan & Utilitas
-bayar asuransi jiwa premi bulanan,Tagihan & Utilitas
-perpanjang paket data indosat im3,Tagihan & Utilitas
-bayar biaya pemeliharaan ipl perumahan,Tagihan & Utilitas
-beli voucher pulsa smartfren paket,Tagihan & Utilitas
-bayar cicilan kredit perumahan kpr,Tagihan & Utilitas
-bayar tagihan cloud storage bulanan,Tagihan & Utilitas
-bayar tagihan listrik kamar kos,Tagihan & Utilitas
-bayar sewa tempat usaha kios bulanan,Tagihan & Utilitas
-isi kuota data roaming perjalanan,Tagihan & Utilitas
-bayar premi asuransi kendaraan tahunan,Tagihan & Utilitas
-bayar tagihan tv kabel berlangganan,Tagihan & Utilitas
-bayar tagihan air pdam rumah,Tagihan & Utilitas
-bayar cicilan paylater jatuh tempo,Tagihan & Utilitas
-bayar tagihan kartu pascabayar halo,Tagihan & Utilitas
-bayar iuran bulanan air sumur warga,Tagihan & Utilitas
-isi pulsa darurat nomor utama,Tagihan & Utilitas
-bayar tagihan token listrik pln,Tagihan & Utilitas
-bayar biaya administrasi transfer bank,Tagihan & Utilitas
-perpanjang tagihan domain dan hosting,Tagihan & Utilitas
-bayar tagihan wifi biznet kamar,Tagihan & Utilitas
-bayar iuran bulanan keamanan komplek,Tagihan & Utilitas
-bayar cicilan tagihan bulanan rutin,Tagihan & Utilitas
-bayar tagihan air minum pdam,Tagihan & Utilitas
-isi paket data pulsa bulanan,Tagihan & Utilitas
-bayar sewa gudang penyimpanan bulanan,Tagihan & Utilitas
-bayar tagihan meteran listrik pln,Tagihan & Utilitas
-bayar premi asuransi kesehatan keluarga,Tagihan & Utilitas
-bayar iuran rutin layanan kebersihan,Tagihan & Utilitas
-token listrik pln prabayar seratus ribu,Tagihan & Utilitas
-tagihan wifi internet rumah indihome,Tagihan & Utilitas
-sewa kamar kos dan listrik bulanan,Tagihan & Utilitas
-paket kuota data internet telkomsel,Tagihan & Utilitas
-tagihan iuran bpjs kesehatan kelas satu,Tagihan & Utilitas
-cicilan kartu kredit dan paylater bulan ini,Tagihan & Utilitas
+beli token listrik pln meteran rumah,Tagihan & Utilitas
 isi pulsa listrik meteran kamar kos,Tagihan & Utilitas
+bayar listrik pascabayar rumah bulan ini,Tagihan & Utilitas
+bayar tagihan meteran listrik pln bulanan,Tagihan & Utilitas
+bayar tagihan air pdam bulanan,Tagihan & Utilitas
+bayar tagihan air bersih apartemen,Tagihan & Utilitas
+bayar iuran bulanan air sumur warga,Tagihan & Utilitas
+bayar langganan internet wifi indihome,Tagihan & Utilitas
+bayar tagihan wifi biznet home bulanan,Tagihan & Utilitas
+bayar langganan internet myrepublic rumah,Tagihan & Utilitas
+bayar tagihan internet kabel first media,Tagihan & Utilitas
+bayar langganan wifi iconnet pln,Tagihan & Utilitas
+beli paket data kuota telkomsel,Tagihan & Utilitas
+isi pulsa reguler kartu xl axiata,Tagihan & Utilitas
+perpanjang paket data internet axis,Tagihan & Utilitas
+isi ulang kuota data tri bulanan,Tagihan & Utilitas
+perpanjang paket data indosat im3,Tagihan & Utilitas
+beli voucher pulsa smartfren paket data,Tagihan & Utilitas
+beli paket kuota internet kartu by.u,Tagihan & Utilitas
+bayar tagihan kartu pascabayar telkomsel halo,Tagihan & Utilitas
+isi pulsa darurat nomor telepon utama,Tagihan & Utilitas
+isi kuota data roaming perjalanan luar negeri,Tagihan & Utilitas
+bayar tagihan telepon rumah telkom,Tagihan & Utilitas
+bayar sewa kamar kos bulanan,Tagihan & Utilitas
+bayar uang sewa kontrakan rumah tahunan,Tagihan & Utilitas
+bayar sewa unit apartemen bulanan,Tagihan & Utilitas
+bayar sewa tempat usaha kios bulanan,Tagihan & Utilitas
+bayar sewa gudang penyimpanan bulanan,Tagihan & Utilitas
+sewa kamar kos dan listrik bulanan,Tagihan & Utilitas
+bayar iuran kebersihan dan keamanan komplek,Tagihan & Utilitas
+bayar iuran sampah rt bulanan,Tagihan & Utilitas
+bayar iuran kas warga komplek perumahan,Tagihan & Utilitas
+bayar biaya pemeliharaan ipl perumahan,Tagihan & Utilitas
+bayar service charge dan sinking fund apartemen,Tagihan & Utilitas
+bayar iuran bpjs kesehatan mandiri kelas satu,Tagihan & Utilitas
+bayar tagihan bpjs kesehatan keluarga,Tagihan & Utilitas
+bayar iuran bpjs ketenagakerjaan mandiri,Tagihan & Utilitas
+bayar premi asuransi jiwa bulanan,Tagihan & Utilitas
+bayar premi asuransi kesehatan keluarga,Tagihan & Utilitas
+bayar premi asuransi kendaraan tahunan,Tagihan & Utilitas
+bayar pajak bumi dan bangunan pbb rumah,Tagihan & Utilitas
+bayar tagihan gas alam pgn rumah tangga,Tagihan & Utilitas
+bayar tagihan tv kabel berlangganan mnc vision,Tagihan & Utilitas
+bayar tagihan cloud storage icloud bulanan,Tagihan & Utilitas
+perpanjang langganan penyimpanan google one,Tagihan & Utilitas
+perpanjang tagihan domain dan hosting web,Tagihan & Utilitas
+bayar langganan server vps dan domain,Tagihan & Utilitas
+bayar iuran rutin layanan kebersihan lingkungan,Tagihan & Utilitas
 tagihan air pdam dan iuran sampah rt,Tagihan & Utilitas
-bayar langganan internet myrepublic bulanan,Tagihan & Utilitas
-tagihan pascabayar telepon dan internet,Tagihan & Utilitas
+tagihan pascabayar telepon dan internet rumah,Tagihan & Utilitas
+beli kuota internet bulanan buat hp,Tagihan & Utilitas
+bayar tagihan listrik dan air kontrakan,Tagihan & Utilitas
+bayar iuran satpam keamanan perumahan,Tagihan & Utilitas
+bayar langganan wifi kamar kos bulan ini,Tagihan & Utilitas
+isi token listrik seratus ribu pln,Tagihan & Utilitas
+bayar pajak penghasilan tahunan pph,Tagihan & Utilitas
+bayar iuran lingkungan rw bulanan,Tagihan & Utilitas
+perpanjang paket telepon dan sms operator,Tagihan & Utilitas
+bayar tagihan internet fiber optik rumah,Tagihan & Utilitas
+bayar sewa lapak dagang bulanan,Tagihan & Utilitas
+bayar iuran pengelolaan lingkungan ipl klaster,Tagihan & Utilitas
+bayar tagihan air pam jaya bulan ini,Tagihan & Utilitas
+beli paket internet kuota besar indosat,Tagihan & Utilitas
+bayar langganan dropbox cloud backup,Tagihan & Utilitas
+bayar internet iconnet bulanan,Tagihan & Utilitas
+tagihan wifi iconnet pln,Tagihan & Utilitas
+tagihan pascabayar kartu halo,Tagihan & Utilitas
+bayar tagihan telkomsel halo,Tagihan & Utilitas
+bayar iuran kas warga rt,Tagihan & Utilitas
+iuran bulanan kas warga komplek,Tagihan & Utilitas
+beli token pln rumah,Tagihan & Utilitas
+bayar tagihan pdam bulanan,Tagihan & Utilitas
+bayar kos bulanan kamar,Tagihan & Utilitas
+bayar iuran bpjs mandiri,Tagihan & Utilitas
+bayar langganan wifi rumah,Tagihan & Utilitas
+beli pulsa telkomsel 50rb,Tagihan & Utilitas
+isi kuota data xl bulanan,Tagihan & Utilitas
+perpanjang paket internet tri,Tagihan & Utilitas
+bayar tagihan listrik bulanan,Tagihan & Utilitas
+belanja bulanan,Belanja Kebutuhan
+belanja mingguan,Belanja Kebutuhan
+sembako,Belanja Kebutuhan
+beras,Belanja Kebutuhan
+minyak goreng,Belanja Kebutuhan
+gula pasir,Belanja Kebutuhan
+tepung terigu,Belanja Kebutuhan
+sayur pasar,Belanja Kebutuhan
+bumbu dapur,Belanja Kebutuhan
+sabun mandi,Belanja Kebutuhan
+shampo,Belanja Kebutuhan
+pasta gigi,Belanja Kebutuhan
+sikat gigi,Belanja Kebutuhan
+deterjen,Belanja Kebutuhan
+rinso,Belanja Kebutuhan
+pewangi pakaian,Belanja Kebutuhan
+sabun cuci piring,Belanja Kebutuhan
+sunlight,Belanja Kebutuhan
+karbol,Belanja Kebutuhan
+pembersih lantai,Belanja Kebutuhan
+tisu,Belanja Kebutuhan
+tisu toilet,Belanja Kebutuhan
+obat nyamuk,Belanja Kebutuhan
+baygon,Belanja Kebutuhan
+gas 3kg,Belanja Kebutuhan
+gas elpiji,Belanja Kebutuhan
+lpg,Belanja Kebutuhan
+bright gas,Belanja Kebutuhan
+laundry,Belanja Kebutuhan
+cuci baju,Belanja Kebutuhan
+setrika baju,Belanja Kebutuhan
+indomaret,Belanja Kebutuhan
+alfamart,Belanja Kebutuhan
+alfamidi,Belanja Kebutuhan
+superindo,Belanja Kebutuhan
+hypermart,Belanja Kebutuhan
+transmart,Belanja Kebutuhan
+pasar tradisional,Belanja Kebutuhan
+popok bayi,Belanja Kebutuhan
+pampers,Belanja Kebutuhan
+susu bayi,Belanja Kebutuhan
+susu formula,Belanja Kebutuhan
+tisu basah,Belanja Kebutuhan
+minyak telon,Belanja Kebutuhan
+pakan kucing,Belanja Kebutuhan
+whiskas,Belanja Kebutuhan
+pasir kucing,Belanja Kebutuhan
+makanan anjing,Belanja Kebutuhan
+grooming kucing,Belanja Kebutuhan
+sapu lantai,Belanja Kebutuhan
+kain pel,Belanja Kebutuhan
+ember plastik,Belanja Kebutuhan
+bohlam led,Belanja Kebutuhan
+lampu kamar,Belanja Kebutuhan
+baterai,Belanja Kebutuhan
+gembok pagar,Belanja Kebutuhan
+sprei kasur,Belanja Kebutuhan
+bantal tidur,Belanja Kebutuhan
+selimut,Belanja Kebutuhan
+handuk mandi,Belanja Kebutuhan
+payung lipat,Belanja Kebutuhan
+kotak bekal,Belanja Kebutuhan
+botol minum,Belanja Kebutuhan
+pisau dapur,Belanja Kebutuhan
+wajan teflon,Belanja Kebutuhan
+cuci ac,Belanja Kebutuhan
+servis ac,Belanja Kebutuhan
+servis mesin cuci,Belanja Kebutuhan
+servis kulkas,Belanja Kebutuhan
+servis hp,Belanja Kebutuhan
+ganti lcd hp,Belanja Kebutuhan
+casing hp,Belanja Kebutuhan
+tempered glass,Belanja Kebutuhan
+kabel charger,Belanja Kebutuhan
+powerbank,Belanja Kebutuhan
+stop kontak,Belanja Kebutuhan
+tukang bangunan,Belanja Kebutuhan
+perbaikan atap,Belanja Kebutuhan
+cat tembok,Belanja Kebutuhan
+tokopedia rumah,Belanja Kebutuhan
+shopee kebutuhan,Belanja Kebutuhan
 beli sabun mandi dan pasta gigi,Belanja Kebutuhan
-beli beras lima kilo supermarket,Belanja Kebutuhan
-beli deterjen cair cuci baju,Belanja Kebutuhan
-belanja sayur bayam dan tempe pasar,Belanja Kebutuhan
-beli minyak goreng dan gula pasir,Belanja Kebutuhan
+beli beras lima kilo di supermarket,Belanja Kebutuhan
+beli deterjen cair rinso cuci baju,Belanja Kebutuhan
+belanja sayur bayam dan tempe di pasar,Belanja Kebutuhan
+beli minyak goreng kemasan dan beras,Belanja Kebutuhan
 beli tisu wajah dan pembersih lantai,Belanja Kebutuhan
-beli shampo anti ketombe botol,Belanja Kebutuhan
-belanja bumbu dapur bawang merah,Belanja Kebutuhan
+beli shampo anti ketombe botol besar,Belanja Kebutuhan
+belanja bumbu dapur bawang merah putih cabai,Belanja Kebutuhan
 beli tabung gas elpiji tiga kilo,Belanja Kebutuhan
-beli pewangi pakaian dan sikat gigi,Belanja Kebutuhan
+isi ulang gas lpg bright gas 12kg,Belanja Kebutuhan
+beli pewangi pakaian molto dan sikat gigi,Belanja Kebutuhan
 belanja keperluan dapur mingguan alfamart,Belanja Kebutuhan
-beli kaos polos harian di toko,Belanja Kebutuhan
-beli sandal jepit karet rumah,Belanja Kebutuhan
-beli pisau dapur dan talenan plastik,Belanja Kebutuhan
-belanja susu bayi dan popok anak,Belanja Kebutuhan
-beli pembalut dan kapas kecantikan,Belanja Kebutuhan
-beli lampu bohlam led kamar tidur,Belanja Kebutuhan
-beli ember plastik dan kain pel,Belanja Kebutuhan
-belanja bahan sayur segar pasar pagi,Belanja Kebutuhan
-beli kecap manis saus sambal garam,Belanja Kebutuhan
-beli celana katun harian di pasar,Belanja Kebutuhan
-beli baterai jam dinding remot,Belanja Kebutuhan
-beli sabun cuci piring mama lemon,Belanja Kebutuhan
-belanja bahan dapur kulkas mingguan,Belanja Kebutuhan
-beli handuk mandi katun lembut,Belanja Kebutuhan
-beli sprei kasur ukuran single,Belanja Kebutuhan
-beli deodorant roll on dan parfum,Belanja Kebutuhan
-beli sepatu kets harian baru,Belanja Kebutuhan
-beli pakan peliharaan kemasan kiloan,Belanja Kebutuhan
-beli payung lipat anti hujan,Belanja Kebutuhan
-belanja ikan segar dan bumbu dapur,Belanja Kebutuhan
-beli sikat cuci baju dan hanger,Belanja Kebutuhan
-beli masker wajah dan sunscreen harian,Belanja Kebutuhan
-beli kotak bekal dan botol minum,Belanja Kebutuhan
-beli kemeja putih polos harian,Belanja Kebutuhan
-beli sapu lantai dan pengki plastik,Belanja Kebutuhan
-belanja kebutuhan rumah tangga bulanan,Belanja Kebutuhan
-beli obat nyamuk semprot kamar,Belanja Kebutuhan
-beli kaus kaki harian tiga pasang,Belanja Kebutuhan
-beli gembok pagar dan kunci cadangan,Belanja Kebutuhan
-beli tepung terigu dan mentega masak,Belanja Kebutuhan
-beli karbol pembersih kamar mandi,Belanja Kebutuhan
-beli rak plastik susun serbaguna,Belanja Kebutuhan
-beli bantal tidur empuk baru,Belanja Kebutuhan
-belanja di supermarket bahan pokok,Belanja Kebutuhan
-beli kantong sampah plastik hitam,Belanja Kebutuhan
-beli jaket parasut tahan angin,Belanja Kebutuhan
-beli kabel charger cadangan rumah,Belanja Kebutuhan
-beli sisir rambut dan cermin saku,Belanja Kebutuhan
-beli selimut tipis kamar tidur,Belanja Kebutuhan
 belanja bulanan indomaret sabun deterjen,Belanja Kebutuhan
-belanja sembako beras minyak dan gula,Belanja Kebutuhan
-beli perlengkapan mandi shampo sikat gigi,Belanja Kebutuhan
+belanja sembako beras minyak dan gula pasir,Belanja Kebutuhan
+beli perlengkapan mandi shampo dan odol,Belanja Kebutuhan
 belanja keperluan dapur di superindo,Belanja Kebutuhan
 beli tisu toilet dan cairan pel lantai,Belanja Kebutuhan
-belanja kebutuhan sehari hari minimarket,Belanja Kebutuhan
-beli galon gas elpiji dan sabun cuci,Belanja Kebutuhan
-belanja stok bahan masak mingguan pasar,Belanja Kebutuhan
-beli pakaian dalam dan baju harian,Belanja Kebutuhan
-beli perlengkapan rumah tangga sapu pel,Belanja Kebutuhan
+belanja kebutuhan sehari hari di minimarket,Belanja Kebutuhan
+beli tabung gas elpiji dan sabun cuci piring,Belanja Kebutuhan
+belanja stok bahan masak mingguan di pasar,Belanja Kebutuhan
+beli perlengkapan rumah tangga sapu dan pel,Belanja Kebutuhan
+beli pisau dapur talenan dan panci masak,Belanja Kebutuhan
+belanja susu formula bayi dan popok pampers,Belanja Kebutuhan
+beli tisu basah bayi dan minyak telon,Belanja Kebutuhan
+beli lampu bohlam led untuk kamar tidur,Belanja Kebutuhan
+beli ember plastik gayung dan kain pel,Belanja Kebutuhan
+belanja bahan sayur segar dan daging mentah pasar,Belanja Kebutuhan
+beli bahan dapur kecap saus garam mentega,Belanja Kebutuhan
+beli telur mentah satu kilo untuk masak rumah,Belanja Kebutuhan
+beli baterai jam dinding dan remot tv,Belanja Kebutuhan
+beli sabun cuci piring mama lemon sunlight,Belanja Kebutuhan
+belanja bahan dapur kulkas mingguan di lotte mart,Belanja Kebutuhan
+beli handuk mandi katun lembut baru,Belanja Kebutuhan
+beli sprei kasur dan sarung bantal,Belanja Kebutuhan
+beli pakan kucing whiskas kemasan kiloan,Belanja Kebutuhan
+beli pasir gumpal wangi untuk kucing peliharaan,Belanja Kebutuhan
+bayar jasa grooming mandi kucing di petshop,Belanja Kebutuhan
+beli payung lipat anti hujan harian,Belanja Kebutuhan
+belanja ikan mentah segar dan bumbu dapur pasar,Belanja Kebutuhan
+beli sikat cuci baju jepitan dan hanger,Belanja Kebutuhan
+beli kotak bekal makan dan botol minum tumbler,Belanja Kebutuhan
+beli sapu lantai pengki plastik dan kemoceng,Belanja Kebutuhan
+belanja kebutuhan rumah tangga bulanan lengkap,Belanja Kebutuhan
+beli obat nyamuk semprot baygon dan isi ulang,Belanja Kebutuhan
+beli gembok pagar besi dan kunci cadangan,Belanja Kebutuhan
+beli tepung terigu mentega dan bahan kue dapur,Belanja Kebutuhan
+beli karbol wipol pembersih kamar mandi,Belanja Kebutuhan
+beli rak plastik susun serbaguna kamar,Belanja Kebutuhan
+beli bantal tidur guling dan selimut tipis,Belanja Kebutuhan
+belanja di supermarket bahan pokok rumah tangga,Belanja Kebutuhan
+beli kantong sampah plastik hitam tebal,Belanja Kebutuhan
+beli kabel charger type c cadangan rumah,Belanja Kebutuhan
+beli powerbank dan kepala charger hp,Belanja Kebutuhan
+beli casing hp dan tempered glass di konter,Belanja Kebutuhan
+bayar jasa servis hp ganti baterai dan lcd,Belanja Kebutuhan
+bayar laundry kiloan cuci setrika baju kos,Belanja Kebutuhan
+bayar jasa cuci baju bedcover di laundry,Belanja Kebutuhan
+bayar jasa cuci ac kamar dan isi freon,Belanja Kebutuhan
+bayar servis ac rusak dan perbaikan pipa,Belanja Kebutuhan
+bayar jasa servis mesin cuci dan kulkas rumah,Belanja Kebutuhan
+bayar upah tukang perbaikan atap bocor rumah,Belanja Kebutuhan
+beli cat tembok kuas dan perlengkapan renovasi,Belanja Kebutuhan
+beli stop kontak colokan listrik kabel panjang,Belanja Kebutuhan
+beli keran air wastafel dan selang shower,Belanja Kebutuhan
+beli pembalut wanita dan kapas wajah harian,Belanja Kebutuhan
+belanja kebutuhan harian rumah di tokopedia,Belanja Kebutuhan
+belanja perlengkapan dapur di shopee,Belanja Kebutuhan
+beli kipas angin meja dan peralatan kamar kos,Belanja Kebutuhan
+beli kantong plastik sampah dapur,Belanja Kebutuhan
+beli plastik sampah gulung hitam,Belanja Kebutuhan
+beli keran air wastafel dapur,Belanja Kebutuhan
+ganti selang shower kamar mandi,Belanja Kebutuhan
+beli tisu basah non alkohol,Belanja Kebutuhan
+beli tisu basah untuk rumah,Belanja Kebutuhan
+belanja sayur di pasar tradisional,Belanja Kebutuhan
+belanja bahan dapur di pasar,Belanja Kebutuhan
+bayar cuci baju laundry,Belanja Kebutuhan
+laundry setrika kiloan kos,Belanja Kebutuhan
+beli gas elpiji 3kg warung,Belanja Kebutuhan
+beli sabun cuci dan rinso,Belanja Kebutuhan
+beli pakan kucing bolt kiloan,Belanja Kebutuhan
+servis ac dan isi freon,Belanja Kebutuhan
+ganti baterai dan casing hp,Belanja Kebutuhan
+potong rambut,Perawatan Diri & Fashion
+cukur rambut,Perawatan Diri & Fashion
+barbershop,Perawatan Diri & Fashion
+pangkas rambut,Perawatan Diri & Fashion
+salon,Perawatan Diri & Fashion
+creambath,Perawatan Diri & Fashion
+smoothing rambut,Perawatan Diri & Fashion
+cat rambut,Perawatan Diri & Fashion
+facial,Perawatan Diri & Fashion
+klinik kecantikan,Perawatan Diri & Fashion
+pijat refleksi,Perawatan Diri & Fashion
+spa,Perawatan Diri & Fashion
+massage,Perawatan Diri & Fashion
+manicure,Perawatan Diri & Fashion
+pedicure,Perawatan Diri & Fashion
+potong kuku,Perawatan Diri & Fashion
+skincare,Perawatan Diri & Fashion
+sunscreen,Perawatan Diri & Fashion
+facial wash,Perawatan Diri & Fashion
+sabun muka,Perawatan Diri & Fashion
+moisturizer,Perawatan Diri & Fashion
+serum wajah,Perawatan Diri & Fashion
+toner wajah,Perawatan Diri & Fashion
+micellar water,Perawatan Diri & Fashion
+sheet mask,Perawatan Diri & Fashion
+masker wajah,Perawatan Diri & Fashion
+lip balm,Perawatan Diri & Fashion
+body lotion,Perawatan Diri & Fashion
+lulur badan,Perawatan Diri & Fashion
+makeup,Perawatan Diri & Fashion
+kosmetik,Perawatan Diri & Fashion
+bedak,Perawatan Diri & Fashion
+cushion,Perawatan Diri & Fashion
+foundation,Perawatan Diri & Fashion
+lipstik,Perawatan Diri & Fashion
+lip tint,Perawatan Diri & Fashion
+maskara,Perawatan Diri & Fashion
+eyeliner,Perawatan Diri & Fashion
+pensil alis,Perawatan Diri & Fashion
+blush on,Perawatan Diri & Fashion
+parfum,Perawatan Diri & Fashion
+deodorant,Perawatan Diri & Fashion
+pomade,Perawatan Diri & Fashion
+hair tonic,Perawatan Diri & Fashion
+baju,Perawatan Diri & Fashion
+kaos,Perawatan Diri & Fashion
+kemeja,Perawatan Diri & Fashion
+celana,Perawatan Diri & Fashion
+celana jeans,Perawatan Diri & Fashion
+jaket,Perawatan Diri & Fashion
+hoodie,Perawatan Diri & Fashion
+sweater,Perawatan Diri & Fashion
+dress,Perawatan Diri & Fashion
+gamis,Perawatan Diri & Fashion
+baju batik,Perawatan Diri & Fashion
+rok wanita,Perawatan Diri & Fashion
+hijab,Perawatan Diri & Fashion
+kerudung,Perawatan Diri & Fashion
+pashmina,Perawatan Diri & Fashion
+mukena,Perawatan Diri & Fashion
+sarung,Perawatan Diri & Fashion
+pakaian dalam,Perawatan Diri & Fashion
+kaus kaki,Perawatan Diri & Fashion
+sepatu,Perawatan Diri & Fashion
+sneakers,Perawatan Diri & Fashion
+sandal,Perawatan Diri & Fashion
+tas selempang,Perawatan Diri & Fashion
+dompet kulit,Perawatan Diri & Fashion
+ikat pinggang,Perawatan Diri & Fashion
+jam tangan,Perawatan Diri & Fashion
+kacamata hitam,Perawatan Diri & Fashion
+permak baju,Perawatan Diri & Fashion
+jahit baju,Perawatan Diri & Fashion
+uniqlo,Perawatan Diri & Fashion
+h&m,Perawatan Diri & Fashion
+sociolla,Perawatan Diri & Fashion
+sisir rambut,Perawatan Diri & Fashion
+potong rambut rapi di barbershop,Perawatan Diri & Fashion
+cukur rambut dan jenggot di pangkas rambut,Perawatan Diri & Fashion
+perawatan creambath dan potong rambut di salon,Perawatan Diri & Fashion
+bayar smoothing dan cat rambut salon wanita,Perawatan Diri & Fashion
+facial perawatan jerawat di klinik kecantikan,Perawatan Diri & Fashion
+bayar pijat refleksi badan pegal di spa,Perawatan Diri & Fashion
+perawatan manicure pedicure kuku di salon,Perawatan Diri & Fashion
+beli skincare facial wash dan moisturizer,Perawatan Diri & Fashion
+beli sunscreen harian dan serum vitamin wajah,Perawatan Diri & Fashion
+beli toner micellar water dan kapas kecantikan,Perawatan Diri & Fashion
+beli masker wajah sheet mask dan scrub,Perawatan Diri & Fashion
+beli lipstik bedak cushion dan makeup sociolla,Perawatan Diri & Fashion
+beli foundation maskara dan pensil alis kosmetik,Perawatan Diri & Fashion
+beli parfum eau de parfum wangi tahan lama,Perawatan Diri & Fashion
+beli deodorant roll on dan body lotion,Perawatan Diri & Fashion
+beli pomade rambut dan hair tonic pria,Perawatan Diri & Fashion
+beli sisir rambut cermin dan gunting kuku,Perawatan Diri & Fashion
+beli kaos polos katun harian di toko baju,Perawatan Diri & Fashion
+beli kemeja putih polos kerja di uniqlo,Perawatan Diri & Fashion
+beli celana jeans dan celana chino baru,Perawatan Diri & Fashion
+beli jaket parasut dan hoodie hangat,Perawatan Diri & Fashion
+beli baju gamis dan dress untuk acara,Perawatan Diri & Fashion
+beli kemeja batik lengan panjang kondangan,Perawatan Diri & Fashion
+beli hijab pashmina dan kerudung segi empat,Perawatan Diri & Fashion
+beli mukena travel dan sarung sholat baru,Perawatan Diri & Fashion
+beli pakaian dalam dan baju tidur harian,Perawatan Diri & Fashion
+beli kaus kaki harian tiga pasang,Perawatan Diri & Fashion
+beli sepatu sneakers kets harian baru,Perawatan Diri & Fashion
+beli sepatu pantofel kulit dan sandal jepit,Perawatan Diri & Fashion
+beli tas selempang fashion dan dompet kulit,Perawatan Diri & Fashion
+beli jam tangan analog dan ikat pinggang,Perawatan Diri & Fashion
+beli kacamata hitam gaya untuk jalan,Perawatan Diri & Fashion
+bayar ongkos jahit dan permak celana jeans,Perawatan Diri & Fashion
+belanja baju dan celana di toko h&m mall,Perawatan Diri & Fashion
+beli produk skincare rutin di shopee mall,Perawatan Diri & Fashion
+beli baju kaos distro online tiktokshop,Perawatan Diri & Fashion
+beli sandal rumah dan sepatu olahraga lari,Perawatan Diri & Fashion
+beli lip tint blush on dan eyeliner kosmetik,Perawatan Diri & Fashion
+beli body scrub lulur mandi dan handbody,Perawatan Diri & Fashion
+bayar treatment peeling wajah klinik estetika,Perawatan Diri & Fashion
+beli topi baseball dan aksesoris fashion,Perawatan Diri & Fashion
+beli sweater rajut dan cardigan wanita,Perawatan Diri & Fashion
+beli setelan olahraga jersey dan celana training,Perawatan Diri & Fashion
+beli retinol dan niacinamide skincare malam,Perawatan Diri & Fashion
+beli parfum isi ulang dan body mist,Perawatan Diri & Fashion
+bayar perawatan waxing dan lash lift salon,Perawatan Diri & Fashion
+beli jaket denim dan kaos lengan panjang,Perawatan Diri & Fashion
+beli sepatu kerja loafers wanita,Perawatan Diri & Fashion
+beli jepit rambut ikat rambut dan bros hijab,Perawatan Diri & Fashion
+beli alat cukur kumis dan pisau cukur gillette,Perawatan Diri & Fashion
+beli hand cream dan pelembab bibir,Perawatan Diri & Fashion
+beli baju koko dan peci untuk lebaran,Perawatan Diri & Fashion
+beli rok panjang dan blus wanita,Perawatan Diri & Fashion
+beli rok span kerja wanita,Perawatan Diri & Fashion
+beli foundation cair dan primer makeup,Perawatan Diri & Fashion
+beli liquid foundation kosmetik,Perawatan Diri & Fashion
+cukur rambut pria pangkas,Perawatan Diri & Fashion
+beli skincare facial wash wardah,Perawatan Diri & Fashion
+beli sunscreen spf 50 wajah,Perawatan Diri & Fashion
+perawatan rambut creambath salon,Perawatan Diri & Fashion
+beli kerudung segi empat hijab,Perawatan Diri & Fashion
+beli sepatu sneakers harian,Perawatan Diri & Fashion
+beli baju kaos dan celana,Perawatan Diri & Fashion
+beli parfum badan wangi,Perawatan Diri & Fashion
+jahit permak celana panjang,Perawatan Diri & Fashion
+beli bedak tabur dan lipstik,Perawatan Diri & Fashion
+nonton,Hiburan
+bioskop,Hiburan
+xxi,Hiburan
+cgv,Hiburan
+cinepolis,Hiburan
+netflix,Hiburan
+spotify,Hiburan
+youtube premium,Hiburan
+disney+,Hiburan
+vidio,Hiburan
+viu,Hiburan
+apple music,Hiburan
+prime video,Hiburan
+crunchyroll,Hiburan
+top up game,Hiburan
+topup ml,Hiburan
+top up ff,Hiburan
+mobile legends,Hiburan
+free fire,Hiburan
+valorant,Hiburan
+genshin impact,Hiburan
+roblox,Hiburan
+pubg,Hiburan
+steam wallet,Hiburan
+steam,Hiburan
+ps5,Hiburan
+playstation,Hiburan
+rental ps,Hiburan
+warnet,Hiburan
+karaoke,Hiburan
+biliar,Hiburan
+bowling,Hiburan
+timezone,Hiburan
+futsal,Hiburan
+badminton,Hiburan
+mini soccer,Hiburan
+gym,Hiburan
+member gym,Hiburan
+pilates,Hiburan
+yoga,Hiburan
+kolam renang,Hiburan
+konser,Hiburan
+tiket konser,Hiburan
+festival musik,Hiburan
+stand up comedy,Hiburan
+bioskop xxi,Hiburan
+bioskop cgv,Hiburan
+liburan,Hiburan
+healing,Hiburan
+staycation,Hiburan
+hotel,Hiburan
+villa,Hiburan
+reddoorz,Hiburan
+oyo,Hiburan
+airbnb,Hiburan
+pantai,Hiburan
+dufan,Hiburan
+ancol,Hiburan
+waterpark,Hiburan
+kebun binatang,Hiburan
+museum,Hiburan
+tiket wisata,Hiburan
+camping,Hiburan
+nongkrong,Hiburan
+hangout,Hiburan
+komik manga,Hiburan
+webtoon,Hiburan
+novel fiksi,Hiburan
+action figure,Hiburan
+gundam,Hiburan
+lego,Hiburan
+board game,Hiburan
+alat pancing,Hiburan
+senar gitar,Hiburan
+rokok,Hiburan
+rokok surya,Hiburan
+vape,Hiburan
+liquid vape,Hiburan
+pod vape,Hiburan
 nonton film bioskop xxi akhir pekan,Hiburan
+nonton bioskop cgv tiket malam minggu,Hiburan
+beli popcorn dan minuman nonton bioskop,Hiburan
 langganan streaming netflix hiburan bulanan,Hiburan
-langganan spotify premium musik,Hiburan
-beli tiket konser musik lokal,Hiburan
+langganan spotify premium musik bulanan,Hiburan
+langganan youtube premium streaming keluarga,Hiburan
+langganan disney hotstar film bulanan,Hiburan
+langganan vidio streaming nonton bola,Hiburan
+langganan apple music dan viu drama,Hiburan
 top up voucher game mobile legends,Hiburan
+topup diamond game online mobile legends,Hiburan
+top up diamond free fire dan pubg,Hiburan
+beli skin senjata valorant points game,Hiburan
+beli voucher game steam wallet digital,Hiburan
+beli game ps5 di playstation store,Hiburan
+main rental ps dan warnet gaming teman,Hiburan
 karaoke bersama teman di mall,Hiburan
 main biliar sore bareng komunitas,Hiburan
-beli tiket masuk taman wisata alam,Hiburan
+main bowling dan timezone wahana mall,Hiburan
 sewa lapangan futsal malam minggu,Hiburan
-beli komik manga koleksi terbaru,Hiburan
-hangout nongkrong santai akhir pekan,Hiburan
-beli tiket masuk museum dan pameran,Hiburan
-sewa papan seluncur taman hiburan,Hiburan
-beli skin karakter game steam,Hiburan
-nonton pertandingan bola di stadion,Hiburan
-langganan youtube premium streaming keluarga,Hiburan
-main timezone wahana permainan mall,Hiburan
-beli tiket wahana taman bermain dufan,Hiburan
-liburan akhir pekan ke pantai,Hiburan
-sewa villa penginapan liburan keluarga,Hiburan
-beli tiket masuk kebun binatang,Hiburan
-langganan disney hotstar film bulanan,Hiburan
-main bowling malam akhir pekan,Hiburan
-beli board game kartu permainan,Hiburan
-sewa kamera liburan wisata kota,Hiburan
-nonton pertunjukan stand up comedy,Hiburan
-beli popcorn nonton film di bioskop,Hiburan
 main badminton sewa gor malam,Hiburan
-beli novel fiksi best seller gramedia,Hiburan
-langganan koin baca komik webtoon,Hiburan
-beli tiket festival musik malam,Hiburan
-sewa perahu wisata danau akhir pekan,Hiburan
-beli action figure pajangan hobi,Hiburan
-bayar tiket masuk kolam renang,Hiburan
-nongkrong main game di cafe,Hiburan
-beli tiket kereta wisata alam,Hiburan
-langganan vidio streaming nonton bola,Hiburan
-beli senar gitar akustik hobi,Hiburan
-main warnet gaming bareng teman,Hiburan
-beli tiket pertunjukan teater seni,Hiburan
-sewa sepeda wisata keliling kota,Hiburan
-beli album musik koleksi penggemar,Hiburan
-nonton konser musik jazz akhir bulan,Hiburan
-beli tiket pameran seni rupa,Hiburan
-sewa tenda camping liburan gunung,Hiburan
-beli alat pancing hobi memancing,Hiburan
-main escape room bareng sahabat,Hiburan
-langganan apple music streaming lagu,Hiburan
-beli tiket masuk wisata air terjun,Hiburan
+bayar patungan sewa lapangan mini soccer,Hiburan
+bayar iuran member gym fitness bulanan,Hiburan
+daftar kelas pilates dan yoga studio,Hiburan
+bayar tiket masuk kolam renang olahraga,Hiburan
+beli tiket konser musik lokal band indie,Hiburan
+beli tiket festival musik jazz akhir bulan,Hiburan
+nonton pertunjukan stand up comedy teater,Hiburan
+nonton pertandingan sepak bola di stadion,Hiburan
+beli tiket masuk taman wisata alam,Hiburan
+beli tiket wahana taman bermain dufan ancol,Hiburan
+beli tiket masuk kebun binatang dan museum,Hiburan
+beli tiket pameran seni rupa galeri,Hiburan
+beli tiket masuk wisata pantai dan air terjun,Hiburan
+holiday jalan jalan liburan wisata gunung,Hiburan
 liburan staycation hotel akhir minggu,Hiburan
-nonton bioskop cgv tiket malam minggu,Hiburan
-topup diamond game online mobile legends,Hiburan
-tiket masuk wisata taman hiburan keluarga,Hiburan
-langganan netflix dan spotify hiburan,Hiburan
-main futsal dan nongkrong akhir pekan,Hiburan
-beli tiket nonton konser band indie,Hiburan
-karaoke dan bermain game timezone mall,Hiburan
-holiday jalan jalan wisata alam pantai,Hiburan
-beli voucher game steam wallet digital,Hiburan
-sewa penginapan hotel liburan akhir pekan,Hiburan
+booking penginapan hotel reddoorz oyo liburan,Hiburan
+sewa villa penginapan liburan keluarga puncak,Hiburan
+sewa tenda camping liburan naik gunung,Hiburan
+sewa kamera dan perahu wisata danau,Hiburan
+hangout nongkrong santai di cafe malam,Hiburan
+main escape room bareng sahabat mall,Hiburan
+beli komik manga dan novel fiksi gramedia,Hiburan
+langganan koin baca komik webtoon,Hiburan
+beli action figure gundam pajangan hobi,Hiburan
+beli board game kartu uno dan lego,Hiburan
+beli senar gitar akustik dan pick hobi musik,Hiburan
+beli alat pancing dan umpan hobi memancing,Hiburan
+beli album musik koleksi penggemar kpop,Hiburan
+beli tanaman hias monstera untuk hobi taman,Hiburan
+beli rokok gudang garam surya di warung,Hiburan
+beli liquid vape dan cartridge pod,Hiburan
+beli rokok sampoerna mild dan korek api,Hiburan
+bayar tiket masuk waterpark kolam ombak,Hiburan
+sewa sepeda wisata keliling kota liburan,Hiburan
+beli tiket kereta wisata taman rekreasi,Hiburan
+langganan amazon prime video film,Hiburan
+langganan streaming prime video bulanan,Hiburan
+nonton bioskop xxi malam,Hiburan
+tiket bioskop cgv akhir pekan,Hiburan
+top up diamond mobile legends,Hiburan
+top up voucher game steam,Hiburan
+bayar member gym bulanan,Hiburan
+sewa lapangan futsal bareng,Hiburan
+main badminton gor malam,Hiburan
+booking hotel staycation liburan,Hiburan
+beli tiket konser musik,Hiburan
+beli rokok surya di warung,Hiburan
+beli liquid saltnic vape,Hiburan
+karaoke malam bareng teman,Hiburan
+beli komik manga gramedia,Hiburan
+ukt,Pendidikan & Kerja
+spp,Pendidikan & Kerja
+uang gedung,Pendidikan & Kerja
+uang semester,Pendidikan & Kerja
+biaya kuliah,Pendidikan & Kerja
+biaya sekolah,Pendidikan & Kerja
+praktikum,Pendidikan & Kerja
+skripsi,Pendidikan & Kerja
+wisuda,Pendidikan & Kerja
+legalisir,Pendidikan & Kerja
+kursus,Pendidikan & Kerja
+kursus online,Pendidikan & Kerja
+bootcamp,Pendidikan & Kerja
+les privat,Pendidikan & Kerja
+bimbel,Pendidikan & Kerja
+ruangguru,Pendidikan & Kerja
+dicoding,Pendidikan & Kerja
+coursera,Pendidikan & Kerja
+udemy,Pendidikan & Kerja
+toefl,Pendidikan & Kerja
+ielts,Pendidikan & Kerja
+seminar,Pendidikan & Kerja
+webinar,Pendidikan & Kerja
+workshop,Pendidikan & Kerja
+sertifikasi,Pendidikan & Kerja
+daftar lomba,Pendidikan & Kerja
+print,Pendidikan & Kerja
+print tugas,Pendidikan & Kerja
+fotokopi,Pendidikan & Kerja
+jilid,Pendidikan & Kerja
+jilid skripsi,Pendidikan & Kerja
+buku,Pendidikan & Kerja
+buku kuliah,Pendidikan & Kerja
+buku tulis,Pendidikan & Kerja
+buku pelajaran,Pendidikan & Kerja
+kertas hvs,Pendidikan & Kerja
+kertas a4,Pendidikan & Kerja
+pulpen,Pendidikan & Kerja
+pensil,Pendidikan & Kerja
+spidol,Pendidikan & Kerja
+stabilo,Pendidikan & Kerja
+binder,Pendidikan & Kerja
+map plastik,Pendidikan & Kerja
+atk,Pendidikan & Kerja
+alat tulis,Pendidikan & Kerja
+tinta printer,Pendidikan & Kerja
+kalkulator ilmiah,Pendidikan & Kerja
+papan tulis,Pendidikan & Kerja
+cetak banner,Pendidikan & Kerja
+cetak poster,Pendidikan & Kerja
+kartu nama,Pendidikan & Kerja
+chatgpt,Pendidikan & Kerja
+claude,Pendidikan & Kerja
+gemini pro,Pendidikan & Kerja
+github copilot,Pendidikan & Kerja
+canva pro,Pendidikan & Kerja
+zoom pro,Pendidikan & Kerja
+notion,Pendidikan & Kerja
+figma,Pendidikan & Kerja
+microsoft office,Pendidikan & Kerja
+adobe creative,Pendidikan & Kerja
+coworking,Pendidikan & Kerja
+ruang meeting,Pendidikan & Kerja
+laptop,Pendidikan & Kerja
+servis laptop,Pendidikan & Kerja
+mouse wireless,Pendidikan & Kerja
+keyboard mekanik,Pendidikan & Kerja
+flashdisk,Pendidikan & Kerja
+ssd eksternal,Pendidikan & Kerja
+stand laptop,Pendidikan & Kerja
+headset rapat,Pendidikan & Kerja
+webcam,Pendidikan & Kerja
+kabel hdmi,Pendidikan & Kerja
+tas laptop,Pendidikan & Kerja
+lampu belajar,Pendidikan & Kerja
 beli buku referensi pemrograman python,Pendidikan & Kerja
 fotokopi dan jilid laporan skripsi,Pendidikan & Kerja
-beli kertas hvs satu rim kantor,Pendidikan & Kerja
-daftar kursus online data science,Pendidikan & Kerja
+print tugas makalah dan jilid mika,Pendidikan & Kerja
+beli kertas hvs satu rim a4 kantor,Pendidikan & Kerja
+daftar kursus online data science dicoding,Pendidikan & Kerja
 beli pulpen buku tulis dan stabilo,Pendidikan & Kerja
 bayar ukt semester kuliah universitas,Pendidikan & Kerja
+bayar spp sekolah bulanan dan uang gedung,Pendidikan & Kerja
+bayar praktikum laboratorium kampus,Pendidikan & Kerja
 beli tinta printer hitam dan warna,Pendidikan & Kerja
-pendaftaran seminar nasional teknologi,Pendidikan & Kerja
-beli flashdisk penyimpanan data tugas,Pendidikan & Kerja
-langganan tools ai produktivitas kerja,Pendidikan & Kerja
-sewa coworking space untuk kerja tim,Pendidikan & Kerja
-beli tas ransel laptop kuliah kerja,Pendidikan & Kerja
-biaya sertifikasi keahlian profesi data,Pendidikan & Kerja
+pendaftaran seminar nasional teknologi informatika,Pendidikan & Kerja
+beli flashdisk dan ssd penyimpanan data tugas,Pendidikan & Kerja
+langganan chatgpt plus tools ai produktivitas kerja,Pendidikan & Kerja
+langganan claude pro dan github copilot coding,Pendidikan & Kerja
+langganan canva pro desain presentasi kerja,Pendidikan & Kerja
+langganan zoom pro rapat presentasi klien,Pendidikan & Kerja
+langganan microsoft office 365 mahasiswa kerja,Pendidikan & Kerja
+langganan aplikasi notion dan figma tim kerja,Pendidikan & Kerja
+sewa coworking space untuk kerja tim skripsi,Pendidikan & Kerja
+sewa ruang meeting rapat proyek klien,Pendidikan & Kerja
+beli tas ransel laptop kuliah dan kerja,Pendidikan & Kerja
+biaya sertifikasi keahlian profesi data analyst,Pendidikan & Kerja
 beli mouse wireless untuk laptop kerja,Pendidikan & Kerja
-cetak banner dan poster presentasi,Pendidikan & Kerja
-beli map plastik dan klip kertas,Pendidikan & Kerja
-biaya les bahasa inggris privat,Pendidikan & Kerja
-beli keyboard eksternal laptop kerja,Pendidikan & Kerja
-iuran organisasi himpunan mahasiswa,Pendidikan & Kerja
-lisensi software desain dan kerja,Pendidikan & Kerja
+beli keyboard eksternal mekanik laptop kerja,Pendidikan & Kerja
+cetak banner dan poster presentasi seminar,Pendidikan & Kerja
+beli map plastik klip kertas dan stapler atk,Pendidikan & Kerja
+biaya les bahasa inggris privat dan bimbel,Pendidikan & Kerja
+iuran organisasi himpunan mahasiswa kampus,Pendidikan & Kerja
+lisensi software desain adobe dan produktivitas kerja,Pendidikan & Kerja
 beli papan tulis kecil meja belajar,Pendidikan & Kerja
 cetak kartu nama keperluan usaha kerja,Pendidikan & Kerja
 beli buku teks statistik dan probabilitas,Pendidikan & Kerja
-pendaftaran lomba karya tulis ilmiah,Pendidikan & Kerja
-beli stand dudukan laptop kerja,Pendidikan & Kerja
+pendaftaran lomba karya tulis ilmiah mahasiswa,Pendidikan & Kerja
+beli stand dudukan laptop kerja ergonomis,Pendidikan & Kerja
 cetak modul praktikum laboratorium kuliah,Pendidikan & Kerja
-langganan canva pro desain presentasi,Pendidikan & Kerja
 beli kalkulator ilmiah mahasiswa teknik,Pendidikan & Kerja
-biaya pelatihan bootcamp analisis data,Pendidikan & Kerja
+biaya pelatihan bootcamp analisis data intensif,Pendidikan & Kerja
 beli spidol papan tulis dan penghapus,Pendidikan & Kerja
-biaya legalisir ijazah dan transkrip,Pendidikan & Kerja
+biaya legalisir ijazah dan transkrip nilai,Pendidikan & Kerja
 beli buku panduan akuntansi dan riset,Pendidikan & Kerja
-sewa ruang meeting rapat proyek klien,Pendidikan & Kerja
 beli headset mikrofon rapat kerja online,Pendidikan & Kerja
-langganan zoom pro rapat presentasi,Pendidikan & Kerja
-cetak proposal proyek dan laporan skripsi,Pendidikan & Kerja
-beli penggaris gunting lem alat tulis,Pendidikan & Kerja
+cetak proposal proyek dan laporan akhir rpl,Pendidikan & Kerja
+beli penggaris gunting lem alat tulis kantor,Pendidikan & Kerja
 biaya uji kompetensi keahlian kampus,Pendidikan & Kerja
 beli buku catatan agenda kuliah harian,Pendidikan & Kerja
-administrasi magang kerja lapangan mahasiswa,Pendidikan & Kerja
-beli kabel hdmi proyektor presentasi,Pendidikan & Kerja
-daftar kursus desain ui ux online,Pendidikan & Kerja
-beli jas almamater dan atribut kuliah,Pendidikan & Kerja
-cetak bahan presentasi tugas kelompok,Pendidikan & Kerja
+administrasi magang kerja lapangan kkn mahasiswa,Pendidikan & Kerja
+beli kabel hdmi proyektor presentasi rapat,Pendidikan & Kerja
+daftar kursus desain ui ux online udemy,Pendidikan & Kerja
+beli jas almamater dan atribut ospek kuliah,Pendidikan & Kerja
+cetak bahan presentasi tugas kelompok kuliah,Pendidikan & Kerja
 beli webcam kamera rapat kerja jarak jauh,Pendidikan & Kerja
-biaya ujian toefl resmi kampus,Pendidikan & Kerja
+biaya ujian toefl dan ielts resmi kampus,Pendidikan & Kerja
 beli binder dan kertas isi catatan kuliah,Pendidikan & Kerja
-langganan microsoft office mahasiswa kerja,Pendidikan & Kerja
 beli lampu meja belajar tugas malam,Pendidikan & Kerja
-biaya bimbingan penelitian tugas akhir,Pendidikan & Kerja
-beli buku catatan dan alat tulis kuliah,Pendidikan & Kerja
-print tugas makalah dan jilid mika,Pendidikan & Kerja
-pendaftaran kursus sertifikasi python data,Pendidikan & Kerja
-biaya ujian sertifikat kompetensi kerja,Pendidikan & Kerja
-cetak laporan akhir tugas kuliah rpl,Pendidikan & Kerja
-beli perlengkapan alat tulis kantor atk,Pendidikan & Kerja
-bayar spp dan praktikum laboratorium kampus,Pendidikan & Kerja
-sewa meja coworking space kerja skripsi,Pendidikan & Kerja
+biaya bimbingan penelitian tugas akhir skripsi,Pendidikan & Kerja
+bayar jasa servis laptop ganti ram dan keyboard,Pendidikan & Kerja
 beli buku modul kuliah semester baru,Pendidikan & Kerja
-langganan aplikasi produktivitas kerja tim,Pendidikan & Kerja
+bayar biaya pendaftaran wisuda sarjana kampus,Pendidikan & Kerja
+bayar biaya kursus bahasa jepang dan inggris,Pendidikan & Kerja
+beli buku latihan soal utbk dan cpns,Pendidikan & Kerja
+daftar workshop desain dan data,Pendidikan & Kerja
+biaya pelatihan workshop teknis,Pendidikan & Kerja
+bayar uang gedung sekolah baru,Pendidikan & Kerja
+bayar uang gedung masuk kuliah,Pendidikan & Kerja
+langganan microsoft office 365 kerja,Pendidikan & Kerja
+beli lisensi microsoft office resmi,Pendidikan & Kerja
+print dan fotokopi makalah kuliah,Pendidikan & Kerja
+jilid skripsi hardcover kampus,Pendidikan & Kerja
+bayar ukt kuliah semester,Pendidikan & Kerja
+daftar bimbel les privat,Pendidikan & Kerja
+langganan chatgpt plus bulanan,Pendidikan & Kerja
+langganan canva pro kerja,Pendidikan & Kerja
+beli buku teks kuliah,Pendidikan & Kerja
+beli alat tulis pulpen kertas,Pendidikan & Kerja
+servis laptop ganti keyboard,Pendidikan & Kerja
+obat,Kesehatan
+tebus resep,Kesehatan
+apotek,Kesehatan
+kimia farma,Kesehatan
+k24,Kesehatan
+apotek k24,Kesehatan
+century apotek,Kesehatan
+paracetamol,Kesehatan
+bodrex,Kesehatan
+panadol,Kesehatan
+tolak angin,Kesehatan
+antangin,Kesehatan
+obat flu,Kesehatan
+obat batuk,Kesehatan
+obat demam,Kesehatan
+obat maag,Kesehatan
+obat diare,Kesehatan
+obat alergi,Kesehatan
+antibiotik,Kesehatan
+oralit,Kesehatan
+salep kulit,Kesehatan
+minyak kayu putih,Kesehatan
+balsem,Kesehatan
+koyo,Kesehatan
+tetes mata,Kesehatan
+insto,Kesehatan
+inhaler asma,Kesehatan
+obat kumur,Kesehatan
+betadine,Kesehatan
+hansaplast,Kesehatan
+plester luka,Kesehatan
+p3k,Kesehatan
+perban,Kesehatan
+masker medis,Kesehatan
+hand sanitizer,Kesehatan
+dokter,Kesehatan
+dokter umum,Kesehatan
+dokter spesialis,Kesehatan
+dokter gigi,Kesehatan
+scaling gigi,Kesehatan
+tambal gigi,Kesehatan
+cabut gigi,Kesehatan
+behel gigi,Kesehatan
+klinik,Kesehatan
+puskesmas,Kesehatan
+rs,Kesehatan
+igd,Kesehatan
+rawat jalan,Kesehatan
+rawat inap,Kesehatan
+berobat,Kesehatan
+halodoc,Kesehatan
+alodokter,Kesehatan
+cek darah,Kesehatan
+tes lab,Kesehatan
+prodia,Kesehatan
+gula darah,Kesehatan
+kolesterol,Kesehatan
+rontgen,Kesehatan
+ekg jantung,Kesehatan
+mcu,Kesehatan
+vaksinasi,Kesehatan
+fisioterapi,Kesehatan
+psikolog,Kesehatan
+psikiater,Kesehatan
+terapi mental,Kesehatan
+usg kehamilan,Kesehatan
+bidan,Kesehatan
+vitamin,Kesehatan
+vitamin d3,Kesehatan
+multivitamin,Kesehatan
+suplemen,Kesehatan
+omega 3,Kesehatan
+madu murni,Kesehatan
+termometer,Kesehatan
+tensimeter,Kesehatan
+optik mata,Kesehatan
+kacamata,Kesehatan
+softlens,Kesehatan
+dokter hewan,Kesehatan
 tebus resep obat dokter di apotek,Kesehatan
-periksa kesehatan umum di klinik,Kesehatan
-beli vitamin c dan suplemen daya tahan,Kesehatan
-beli obat demam paracetamol sirup,Kesehatan
+periksa kesehatan umum di klinik terdekat,Kesehatan
+beli vitamin c dan suplemen daya tahan tubuh,Kesehatan
+beli obat demam paracetamol sirup di apotek,Kesehatan
 periksa gigi dan tambal di dokter gigi,Kesehatan
-beli masker medis satu kotak apotek,Kesehatan
-cek laboratorium darah lengkap pagi,Kesehatan
+beli masker medis satu kotak di apotek,Kesehatan
+cek laboratorium darah lengkap pagi di prodia,Kesehatan
 beli obat batuk dan radang tenggorokan,Kesehatan
-konsultasi dokter spesialis rumah sakit,Kesehatan
-beli plester luka alkohol antiseptik,Kesehatan
-beli obat maag dan asam lambung,Kesehatan
-beli minyak kayu putih dan balsem,Kesehatan
-periksa mata di klinik optik kesehatan,Kesehatan
-biaya perawatan rawat jalan klinik,Kesehatan
+konsultasi dokter spesialis di rumah sakit,Kesehatan
+beli plester luka hansaplast alkohol antiseptik,Kesehatan
+beli obat maag promag dan asam lambung,Kesehatan
+beli minyak kayu putih dan balsem pegal,Kesehatan
+periksa mata dan buat kacamata minus di optik,Kesehatan
+beli softlens dan cairan pembersih lensa mata,Kesehatan
+biaya perawatan rawat jalan dan igd rumah sakit,Kesehatan
 beli susu tinggi kalsium kesehatan tulang,Kesehatan
-beli termometer digital pengukur suhu,Kesehatan
-fisioterapi cedera otot punggung klinik,Kesehatan
-beli obat tetes mata iritasi ringan,Kesehatan
+beli termometer digital pengukur suhu badan,Kesehatan
+fisioterapi cedera otot punggung di klinik,Kesehatan
+beli obat tetes mata insto iritasi ringan,Kesehatan
 vaksinasi influenza tahunan di puskesmas,Kesehatan
-beli salep kulit gatal alergi apotek,Kesehatan
-cek gula darah dan kolesterol rutin,Kesehatan
+beli salep kulit gatal alergi di apotek k24,Kesehatan
+cek gula darah kolesterol dan asam urat rutin,Kesehatan
 beli obat flu dan pilek kimia farma,Kesehatan
-konsultasi psikolog kesehatan mental,Kesehatan
-beli hand sanitizer antiseptik apotek,Kesehatan
-biaya cabut gigi bungsu di klinik,Kesehatan
-beli suplemen omega tiga dan zinc,Kesehatan
-beli alat ukur tekanan darah tensimeter,Kesehatan
-periksa telinga hidung tenggorokan tht,Kesehatan
-beli oralit dan obat diare apotek,Kesehatan
-beli koyo pereda nyeri otot pegal,Kesehatan
-biaya rontgen dada rumah sakit,Kesehatan
-beli madu murni untuk imunitas tubuh,Kesehatan
-beli inhaler asma resep dokter spesialis,Kesehatan
-perawatan luka ringan di klinik dokter,Kesehatan
-beli tablet tambah darah zat besi,Kesehatan
-cek kesehatan jantung ekg klinik,Kesehatan
-beli obat alergi antihistamin apotek,Kesehatan
+konsultasi psikolog dan terapi kesehatan mental,Kesehatan
+beli hand sanitizer antiseptik di apotek,Kesehatan
+biaya cabut gigi bungsu dan scaling di klinik,Kesehatan
+bayar kontrol behel kawat gigi di dokter gigi,Kesehatan
+beli suplemen omega tiga dan zinc harian,Kesehatan
+beli alat ukur tekanan darah tensimeter digital,Kesehatan
+periksa telinga hidung tenggorokan dokter tht,Kesehatan
+beli oralit dan obat diare di apotek,Kesehatan
+beli koyo salonpas pereda nyeri otot pegal,Kesehatan
+biaya rontgen dada dan cek ekg rumah sakit,Kesehatan
+beli madu murni untuk imunitas kesehatan tubuh,Kesehatan
+beli inhaler asma resep dokter spesialis paru,Kesehatan
+perawatan luka ringan dan jahit di klinik dokter,Kesehatan
+beli tablet tambah darah zat besi dan asam folat,Kesehatan
+beli obat alergi antihistamin cetirizine apotek,Kesehatan
 beli obat kumur antiseptik kesehatan mulut,Kesehatan
-konsultasi gizi diet sehat dokter,Kesehatan
-biaya administrasi berobat puskesmas,Kesehatan
-beli perban elastis pembalut luka medis,Kesehatan
+konsultasi gizi diet sehat dokter klinis,Kesehatan
+biaya administrasi berobat di puskesmas daerah,Kesehatan
+beli perban elastis pembalut luka medis p3k,Kesehatan
 beli probiotik kesehatan pencernaan harian,Kesehatan
-periksa kehamilan rutin dokter kandungan,Kesehatan
-beli salep luka bakar ringan apotek,Kesehatan
-tes usap antigen dan pemeriksaan klinis,Kesehatan
-beli vitamin d3 suplemen kesehatan harian,Kesehatan
-biaya scaling karang gigi di klinik,Kesehatan
-beli obat tetes telinga apotek resmi,Kesehatan
-medical check up tahunan di rumah sakit,Kesehatan
-beli minuman isotonik pemulihan sakit,Kesehatan
-beli obat flu batuk di apotek kimia farma,Kesehatan
-konsultasi dokter umum klinik terdekat,Kesehatan
-beli multivitamin dan suplemen kesehatan,Kesehatan
-periksa kesehatan gigi di klinik dokter,Kesehatan
-tebus obat resep antibiotik di apotek,Kesehatan
-cek darah rutin di laboratorium klinik,Kesehatan
-beli obat sakit kepala dan pereda nyeri,Kesehatan
-berobat rawat jalan ke puskesmas daerah,Kesehatan
-beli kotak p3k plester dan antiseptik,Kesehatan
-pemeriksaan kesehatan mata dan resep dokter,Kesehatan
+periksa kehamilan rutin usg dokter kandungan,Kesehatan
+beli salep luka bakar betadine di apotek,Kesehatan
+tes usap antigen dan pemeriksaan lab klinis,Kesehatan
+beli vitamin d3 b12 suplemen kesehatan harian,Kesehatan
+beli obat tetes telinga di apotek resmi,Kesehatan
+medical check up tahunan lengkap di rumah sakit,Kesehatan
+beli tolak angin bodrex dan panadol masuk angin,Kesehatan
+konsultasi dokter online lewat aplikasi halodoc,Kesehatan
+tebus obat resep alodokter kirim apotek,Kesehatan
+bawa kucing periksa sakit ke dokter hewan vet,Kesehatan
+biaya rawat inap kamar rumah sakit umum,Kesehatan
+beli salep kulit anti jamur apotek,Kesehatan
+beli salep gatal kulit di apotek,Kesehatan
+biaya vaksinasi flu di klinik,Kesehatan
+suntik vaksinasi anak di puskesmas,Kesehatan
+beli obat oralit diare apotek,Kesehatan
+beli bubuk oralit dehidrasi apotek,Kesehatan
+beli hand sanitizer botol gel medis,Kesehatan
+beli cairan hand sanitizer apotek,Kesehatan
+beli perban luka kasa steril medis,Kesehatan
+beli kain perban elastis p3k,Kesehatan
+periksa kandungan ke klinik bidan,Kesehatan
+kontrol kehamilan rutin di bidan,Kesehatan
+beli obat flu di apotek k24,Kesehatan
+beli paracetamol dan tolak angin,Kesehatan
+konsultasi dokter umum halodoc,Kesehatan
+cek darah lengkap lab prodia,Kesehatan
+periksa mata buat kacamata optik,Kesehatan
+scaling dan tambal dokter gigi,Kesehatan
+beli vitamin c dan d3 harian,Kesehatan
+berobat rawat jalan rumah sakit,Kesehatan
+sedekah,"Sosial, Keluarga & Donasi"
+sedekah jumat,"Sosial, Keluarga & Donasi"
+infaq,"Sosial, Keluarga & Donasi"
+infak masjid,"Sosial, Keluarga & Donasi"
+kotak amal,"Sosial, Keluarga & Donasi"
+zakat,"Sosial, Keluarga & Donasi"
+zakat fitrah,"Sosial, Keluarga & Donasi"
+wakaf,"Sosial, Keluarga & Donasi"
+donasi,"Sosial, Keluarga & Donasi"
+kitabisa,"Sosial, Keluarga & Donasi"
+baznas,"Sosial, Keluarga & Donasi"
+dompet dhuafa,"Sosial, Keluarga & Donasi"
+rumah zakat,"Sosial, Keluarga & Donasi"
+sumbangan,"Sosial, Keluarga & Donasi"
+sumbangan duka,"Sosial, Keluarga & Donasi"
+takziah,"Sosial, Keluarga & Donasi"
+santunan yatim,"Sosial, Keluarga & Donasi"
+patungan qurban,"Sosial, Keluarga & Donasi"
+kondangan,"Sosial, Keluarga & Donasi"
+amplop kondangan,"Sosial, Keluarga & Donasi"
+kondangan nikahan,"Sosial, Keluarga & Donasi"
+kado ultah,"Sosial, Keluarga & Donasi"
+kado nikah,"Sosial, Keluarga & Donasi"
+kado wisuda,"Sosial, Keluarga & Donasi"
+kado lahiran,"Sosial, Keluarga & Donasi"
+hadiah teman,"Sosial, Keluarga & Donasi"
+hampers lebaran,"Sosial, Keluarga & Donasi"
+parcel lebaran,"Sosial, Keluarga & Donasi"
+buket bunga,"Sosial, Keluarga & Donasi"
+kasih orang tua,"Sosial, Keluarga & Donasi"
+kirim orang tua,"Sosial, Keluarga & Donasi"
+transfer ibu,"Sosial, Keluarga & Donasi"
+transfer mama,"Sosial, Keluarga & Donasi"
+transfer ayah,"Sosial, Keluarga & Donasi"
+transfer bapak,"Sosial, Keluarga & Donasi"
+kirim uang ortu,"Sosial, Keluarga & Donasi"
+uang bulanan ortu,"Sosial, Keluarga & Donasi"
+uang bulanan ibu,"Sosial, Keluarga & Donasi"
+nafkah keluarga,"Sosial, Keluarga & Donasi"
+uang jajan adik,"Sosial, Keluarga & Donasi"
+uang saku anak,"Sosial, Keluarga & Donasi"
+bantu saudara,"Sosial, Keluarga & Donasi"
+kirim adik,"Sosial, Keluarga & Donasi"
+arisan,"Sosial, Keluarga & Donasi"
+arisan rt,"Sosial, Keluarga & Donasi"
+arisan keluarga,"Sosial, Keluarga & Donasi"
+patungan acara,"Sosial, Keluarga & Donasi"
+patungan kado,"Sosial, Keluarga & Donasi"
+oleh oleh keluarga,"Sosial, Keluarga & Donasi"
+buah tangan,"Sosial, Keluarga & Donasi"
+jenguk orang sakit,"Sosial, Keluarga & Donasi"
+thr keponakan,"Sosial, Keluarga & Donasi"
+angpao keluarga,"Sosial, Keluarga & Donasi"
+sedekah subuh dan infak kotak amal masjid,"Sosial, Keluarga & Donasi"
+bayar zakat fitrah dan zakat mal via baznas,"Sosial, Keluarga & Donasi"
+donasi bencana alam lewat aplikasi kitabisa,"Sosial, Keluarga & Donasi"
+donasi kemanusiaan dompet dhuafa dan rumah zakat,"Sosial, Keluarga & Donasi"
+sumbangan santunan anak yatim panti asuhan,"Sosial, Keluarga & Donasi"
+sumbangan pembangunan masjid dan wakaf alquran,"Sosial, Keluarga & Donasi"
+bayar patungan hewan qurban idul adha,"Sosial, Keluarga & Donasi"
+amplop kondangan pernikahan teman kantor,"Sosial, Keluarga & Donasi"
+isi amplop sumbangan nikahan saudara,"Sosial, Keluarga & Donasi"
+sumbangan duka melayat takziah tetangga,"Sosial, Keluarga & Donasi"
+beli buah tangan menjenguk kerabat sakit,"Sosial, Keluarga & Donasi"
+beli kado ulang tahun untuk sahabat,"Sosial, Keluarga & Donasi"
+beli kado pernikahan untuk teman kuliah,"Sosial, Keluarga & Donasi"
+beli buket bunga dan kado wisuda teman,"Sosial, Keluarga & Donasi"
+beli kado perlengkapan lahiran bayi saudara,"Sosial, Keluarga & Donasi"
+beli hampers kue dan parcel lebaran keluarga,"Sosial, Keluarga & Donasi"
+kirim uang bulanan ke orang tua di kampung,"Sosial, Keluarga & Donasi"
+transfer uang nafkah bulanan buat ibu mama,"Sosial, Keluarga & Donasi"
+transfer dana bantuan untuk ayah dan bapak,"Sosial, Keluarga & Donasi"
+kasih uang jajan bulanan untuk adik sekolah,"Sosial, Keluarga & Donasi"
+kasih uang saku mingguan buat anak,"Sosial, Keluarga & Donasi"
+transfer bantuan biaya keperluan saudara kandung,"Sosial, Keluarga & Donasi"
+bayar iuran arisan bulanan rt komplek,"Sosial, Keluarga & Donasi"
+bayar setoran arisan keluarga besar bulanan,"Sosial, Keluarga & Donasi"
+patungan beli kado perpisahan rekan kerja,"Sosial, Keluarga & Donasi"
+patungan dana acara reuni dan halal bihalal,"Sosial, Keluarga & Donasi"
+beli oleh oleh khas daerah buat keluarga,"Sosial, Keluarga & Donasi"
+bagi bagi thr lebaran untuk keponakan,"Sosial, Keluarga & Donasi"
+kasih tip sukarela kurir dan petugas kebersihan,"Sosial, Keluarga & Donasi"
+donasi pakan kucing jalanan shelter hewan,"Sosial, Keluarga & Donasi"
+sumbangan kegiatan bakti sosial kampus,"Sosial, Keluarga & Donasi"
+sumbangan acara 17 agustus kampung rt,"Sosial, Keluarga & Donasi"
+kirim uang untuk kebutuhan rumah orang tua,"Sosial, Keluarga & Donasi"
+transfer uang jajan buat adik kuliah,"Sosial, Keluarga & Donasi"
+bayar patungan konsumsi acara keluarga besar,"Sosial, Keluarga & Donasi"
+beli kado hari ibu dan hari ayah,"Sosial, Keluarga & Donasi"
+sumbangan dana sosial bencana banjir,"Sosial, Keluarga & Donasi"
+infaq masjid jumat berkah rutin,"Sosial, Keluarga & Donasi"
+beli bingkisan hadiah ulang tahun pasangan,"Sosial, Keluarga & Donasi"
+transfer uang kado nikahan teman jauh,"Sosial, Keluarga & Donasi"
+donasi pendidikan anak kurang mampu,"Sosial, Keluarga & Donasi"
+kasih uang saku nenek dan kakek kampung,"Sosial, Keluarga & Donasi"
+bayar arisan teman kantor bulan ini,"Sosial, Keluarga & Donasi"
+sumbangan kematian dan duka warga komplek,"Sosial, Keluarga & Donasi"
+sedekah makan jumat berkah untuk warga,"Sosial, Keluarga & Donasi"
+bantu dana pengobatan kerabat keluarga,"Sosial, Keluarga & Donasi"
+patungan sewa bus ziarah rombongan keluarga,"Sosial, Keluarga & Donasi"
+beli parcel buah untuk tamu dan besan,"Sosial, Keluarga & Donasi"
+kirim paket hadiah lebaran buat saudara,"Sosial, Keluarga & Donasi"
+bayar iuran sosial paguyuban alumni,"Sosial, Keluarga & Donasi"
+donasi penggalangan dana sosial online,"Sosial, Keluarga & Donasi"
+kasih uang transport saudara datang berkunjung,"Sosial, Keluarga & Donasi"
+transfer hadiah ulang tahun untuk adik,"Sosial, Keluarga & Donasi"
+sumbangan pembangunan mushola lingkungan,"Sosial, Keluarga & Donasi"
+beli bunga papan ucapan selamat pernikahan,"Sosial, Keluarga & Donasi"
+bayar iuran dana duka dan sosial kantor,"Sosial, Keluarga & Donasi"
+transfer nafkah belanja dapur untuk istri,"Sosial, Keluarga & Donasi"
+kasih uang belanja mingguan ke orang tua,"Sosial, Keluarga & Donasi"
+sedekah online melalui qr code masjid,"Sosial, Keluarga & Donasi"
+bayar zakat profesi penghasilan bulanan,"Sosial, Keluarga & Donasi"
+patungan traktiran ulang tahun teman tim,"Sosial, Keluarga & Donasi"
+beli hadiah mainan untuk keponakan kecil,"Sosial, Keluarga & Donasi"
+donasi kemanusiaan palang merah pmi,"Sosial, Keluarga & Donasi"
+sumbangan kegiatan karang taruna warga,"Sosial, Keluarga & Donasi"
+kirim uang bulanan mama dan papa,"Sosial, Keluarga & Donasi"
+bagi bagi uang thr keponakan lebaran,"Sosial, Keluarga & Donasi"
+kasih amplop thr untuk keponakan,"Sosial, Keluarga & Donasi"
+kirim uang nafkah bulanan istri,"Sosial, Keluarga & Donasi"
+transfer uang belanja keluarga istri,"Sosial, Keluarga & Donasi"
+kasih uang jajan adik sekolah,"Sosial, Keluarga & Donasi"
+sedekah kotak amal masjid jumat,"Sosial, Keluarga & Donasi"
+bayar zakat fitrah baznas,"Sosial, Keluarga & Donasi"
+donasi kemanusiaan di kitabisa,"Sosial, Keluarga & Donasi"
+amplop kondangan nikah teman,"Sosial, Keluarga & Donasi"
+kirim uang bulanan orang tua,"Sosial, Keluarga & Donasi"
+transfer uang ke ibu di kampung,"Sosial, Keluarga & Donasi"
+bayar iuran arisan rt bulanan,"Sosial, Keluarga & Donasi"
+sumbangan duka takziah tetangga,"Sosial, Keluarga & Donasi"
+beli hampers lebaran untuk keluarga,"Sosial, Keluarga & Donasi"
+nabung,Tabungan & Investasi
+tabungan,Tabungan & Investasi
+setor tabungan,Tabungan & Investasi
+celengan,Tabungan & Investasi
+dana darurat,Tabungan & Investasi
+tabungan nikah,Tabungan & Investasi
+tabungan rumah,Tabungan & Investasi
+tabungan qurban,Tabungan & Investasi
+investasi,Tabungan & Investasi
+reksadana,Tabungan & Investasi
+rdpu,Tabungan & Investasi
+reksadana saham,Tabungan & Investasi
+reksadana obligasi,Tabungan & Investasi
+bibit,Tabungan & Investasi
+top up bibit,Tabungan & Investasi
+bareksa,Tabungan & Investasi
+tanamduit,Tabungan & Investasi
+saham,Tabungan & Investasi
+top up rdn,Tabungan & Investasi
+stockbit,Tabungan & Investasi
+ajaib,Tabungan & Investasi
+ipot,Tabungan & Investasi
+mirae asset,Tabungan & Investasi
+saham bbca,Tabungan & Investasi
+saham bbri,Tabungan & Investasi
+emas,Tabungan & Investasi
+emas antam,Tabungan & Investasi
+antam,Tabungan & Investasi
+logam mulia,Tabungan & Investasi
+tabungan emas,Tabungan & Investasi
+pegadaian emas,Tabungan & Investasi
+pluang,Tabungan & Investasi
+treasury emas,Tabungan & Investasi
+deposito,Tabungan & Investasi
+deposito berjangka,Tabungan & Investasi
+sbn,Tabungan & Investasi
+obligasi ori,Tabungan & Investasi
+sukuk ritel,Tabungan & Investasi
+crypto,Tabungan & Investasi
+bitcoin,Tabungan & Investasi
+btc,Tabungan & Investasi
+ethereum,Tabungan & Investasi
+indodax,Tabungan & Investasi
+pintu crypto,Tabungan & Investasi
+tokocrypto,Tabungan & Investasi
+beli dolar,Tabungan & Investasi
+nabung valas,Tabungan & Investasi
+kantong jago,Tabungan & Investasi
+seabank tabungan,Tabungan & Investasi
+setor uang tabungan rutin bulanan bank,Tabungan & Investasi
+sisihkan gaji untuk dana darurat keluarga,Tabungan & Investasi
+nabung rutin celengan target dana darurat,Tabungan & Investasi
+transfer ke rekening tabungan khusus nikah,Tabungan & Investasi
+setor tabungan berencana pendidikan anak,Tabungan & Investasi
+nabung untuk persiapan ibadah umroh dan haji,Tabungan & Investasi
+setor tabungan rencana beli rumah dp,Tabungan & Investasi
+top up reksadana pasar uang di bibit,Tabungan & Investasi
+beli reksadana pendapatan tetap di bareksa,Tabungan & Investasi
+investasi reksadana obligasi bulanan tanamduit,Tabungan & Investasi
+beli reksadana syariah aplikasi bibit rutin,Tabungan & Investasi
+top up saldo rdn saham di stockbit,Tabungan & Investasi
+beli lot saham bluechip bbca di ajaib,Tabungan & Investasi
+investasi saham dividen perbankan di ipot,Tabungan & Investasi
+beli saham jangka panjang sekuritas mirae,Tabungan & Investasi
+beli emas batangan logam mulia antam,Tabungan & Investasi
+top up tabungan emas digital pegadaian,Tabungan & Investasi
+beli emas digital di aplikasi pluang,Tabungan & Investasi
+nabung emas murni ubs dan treasury,Tabungan & Investasi
+buka penempatan deposito berjangka bank bca,Tabungan & Investasi
+tambah saldo deposito digital krom dan seabank,Tabungan & Investasi
+beli surat berharga negara sbn ori ritel,Tabungan & Investasi
+investasi sukuk tabungan negara syariah,Tabungan & Investasi
+beli aset kripto bitcoin di aplikasi pintu,Tabungan & Investasi
+top up saldo indodax beli bitcoin dan eth,Tabungan & Investasi
+investasi crypto jangka panjang di tokocrypto,Tabungan & Investasi
+nabung rutin dolar amerika tabungan valas,Tabungan & Investasi
+pindah dana ke kantong tabungan bank jago,Tabungan & Investasi
+alokasi gaji bulanan untuk portofolio investasi,Tabungan & Investasi
+dca rutin reksadana indeks saham tiap bulan,Tabungan & Investasi
+setor tabungan target beli kendaraan baru,Tabungan & Investasi
+nabung bulanan untuk dana pensiun pribadi,Tabungan & Investasi
+top up investasi reksadana campuran bibit,Tabungan & Investasi
+beli emas antam satu gram investasi aman,Tabungan & Investasi
+setor dana simpanan pokok wajib koperasi,Tabungan & Investasi
+top up akun sekuritas saham bulanan,Tabungan & Investasi
+nabung harian di rekening simpanan terpisah,Tabungan & Investasi
+beli obligasi pemerintah fr dan sbr,Tabungan & Investasi
+transfer simpanan dana cadangan usaha,Tabungan & Investasi
+investasi saham amerika di aplikasi pluang,Tabungan & Investasi
+setor tabungan qurban tahun depan rutin,Tabungan & Investasi
+tambah modal investasi reksadana pasar uang,Tabungan & Investasi
+beli logam mulia emas galeri 24 pegadaian,Tabungan & Investasi
+alokasi bonus untuk deposito tiga bulan,Tabungan & Investasi
+nabung mata uang yen dan dolar valas,Tabungan & Investasi
+setor autodebet tabungan rencana mandiri,Tabungan & Investasi
+top up investasi kripto usdt dan btc,Tabungan & Investasi
+beli dua lot saham tlkm dan bmri,Tabungan & Investasi
+simpan uang ke rekening dana darurat khusus,Tabungan & Investasi
+nabung emas mini untuk proteksi inflasi,Tabungan & Investasi
+setor dana pensiun lembaga keuangan dplk,Tabungan & Investasi
+beli reksadana pasar uang buat dana darurat,Tabungan & Investasi
+top up saldo investasi di aplikasi ajaib,Tabungan & Investasi
+beli obligasi negara sukuk ritel sr,Tabungan & Investasi
+nabung rutin tiap gajian masuk tabungan,Tabungan & Investasi
+tambah saldo celengan digital target liburan,Tabungan & Investasi
+beli emas batangan antam sertifikat resmi,Tabungan & Investasi
+top up rdn bca sekuritas untuk investasi,Tabungan & Investasi
+setor simpanan berjangka deposito bri,Tabungan & Investasi
+investasi bulanan saham dan reksadana bibit,Tabungan & Investasi
+alokasi tabungan masa depan keluarga,Tabungan & Investasi
+beli reksadana pendapatan tetap rutin,Tabungan & Investasi
+nabung di rekening tabungan emas digital,Tabungan & Investasi
+transfer tabungan darurat ke rekening terpisah,Tabungan & Investasi
+setor dana investasi portofolio jangka panjang,Tabungan & Investasi
+nabung rutin dana darurat,Tabungan & Investasi
+setor tabungan bulanan bank,Tabungan & Investasi
+top up reksadana bibit rutin,Tabungan & Investasi
+beli reksadana pasar uang bareksa,Tabungan & Investasi
+beli saham bbca di stockbit,Tabungan & Investasi
+top up rdn saham ajaib,Tabungan & Investasi
+beli emas batangan antam,Tabungan & Investasi
+nabung tabungan emas pegadaian,Tabungan & Investasi
+buka deposito berjangka bank,Tabungan & Investasi
+beli obligasi negara sbn ori,Tabungan & Investasi
+beli bitcoin crypto di pintu,Tabungan & Investasi
+top up saldo investasi indodax,Tabungan & Investasi
+nabung tabungan nikah rutin,Tabungan & Investasi
+setor tabungan haji dan umroh,Tabungan & Investasi
+beli emas digital di pluang,Tabungan & Investasi
+utang,"Utang, Cicilan & Keuangan"
+bayar utang,"Utang, Cicilan & Keuangan"
+lunasin utang,"Utang, Cicilan & Keuangan"
+cicil utang,"Utang, Cicilan & Keuangan"
+pinjam teman,"Utang, Cicilan & Keuangan"
+cicilan,"Utang, Cicilan & Keuangan"
+angsuran,"Utang, Cicilan & Keuangan"
+paylater,"Utang, Cicilan & Keuangan"
+spaylater,"Utang, Cicilan & Keuangan"
+gopaylater,"Utang, Cicilan & Keuangan"
+kredivo,"Utang, Cicilan & Keuangan"
+akulaku,"Utang, Cicilan & Keuangan"
+indodana,"Utang, Cicilan & Keuangan"
+home credit,"Utang, Cicilan & Keuangan"
+kartu kredit,"Utang, Cicilan & Keuangan"
+tagihan cc,"Utang, Cicilan & Keuangan"
+bayar cc,"Utang, Cicilan & Keuangan"
+kpr,"Utang, Cicilan & Keuangan"
+cicilan kpr,"Utang, Cicilan & Keuangan"
+cicilan motor,"Utang, Cicilan & Keuangan"
+cicilan mobil,"Utang, Cicilan & Keuangan"
+cicilan hp,"Utang, Cicilan & Keuangan"
+leasing,"Utang, Cicilan & Keuangan"
+fif group,"Utang, Cicilan & Keuangan"
+adira finance,"Utang, Cicilan & Keuangan"
+baf motor,"Utang, Cicilan & Keuangan"
+pinjol,"Utang, Cicilan & Keuangan"
+pinjaman online,"Utang, Cicilan & Keuangan"
+kta bank,"Utang, Cicilan & Keuangan"
+kur bank,"Utang, Cicilan & Keuangan"
+gadai,"Utang, Cicilan & Keuangan"
+tebus gadai,"Utang, Cicilan & Keuangan"
+pegadaian gadai,"Utang, Cicilan & Keuangan"
+denda telat,"Utang, Cicilan & Keuangan"
+bunga cicilan,"Utang, Cicilan & Keuangan"
+admin bank,"Utang, Cicilan & Keuangan"
+biaya admin,"Utang, Cicilan & Keuangan"
+biaya bifast,"Utang, Cicilan & Keuangan"
+materai,"Utang, Cicilan & Keuangan"
+biaya notaris,"Utang, Cicilan & Keuangan"
+biaya provisi,"Utang, Cicilan & Keuangan"
+bayar utang ke teman bulan lalu,"Utang, Cicilan & Keuangan"
+lunasin hutang pinjaman ke saudara,"Utang, Cicilan & Keuangan"
+cicil bayar utang warung dan teman,"Utang, Cicilan & Keuangan"
+pinjamkan uang darurat ke teman dekat,"Utang, Cicilan & Keuangan"
+bayar tagihan cicilan spaylater jatuh tempo,"Utang, Cicilan & Keuangan"
+bayar cicilan shopee paylater bulan ini,"Utang, Cicilan & Keuangan"
+bayar tagihan gopaylater jatuh tempo bulanan,"Utang, Cicilan & Keuangan"
+bayar cicilan bulanan kredivo barang elektronik,"Utang, Cicilan & Keuangan"
+bayar angsuran akulaku dan indodana bulanan,"Utang, Cicilan & Keuangan"
+bayar cicilan hp di home credit indonesia,"Utang, Cicilan & Keuangan"
+bayar tagihan kartu kredit bca mandiri,"Utang, Cicilan & Keuangan"
+pelunasan tagihan kartu kredit bulanan penuh,"Utang, Cicilan & Keuangan"
+bayar cicilan kredit perumahan kpr bank,"Utang, Cicilan & Keuangan"
+bayar angsuran kpr rumah btn bulanan,"Utang, Cicilan & Keuangan"
+bayar cicilan motor leasing fif adira bulanan,"Utang, Cicilan & Keuangan"
+bayar angsuran leasing mobil acc bulanan,"Utang, Cicilan & Keuangan"
+bayar cicilan baf sepeda motor jatuh tempo,"Utang, Cicilan & Keuangan"
+bayar tagihan pinjaman online pinjol bulanan,"Utang, Cicilan & Keuangan"
+bayar angsuran kredit tanpa agunan kta bank,"Utang, Cicilan & Keuangan"
+bayar cicilan pinjaman modal kur bri,"Utang, Cicilan & Keuangan"
+tebus barang gadai emas di pegadaian,"Utang, Cicilan & Keuangan"
+bayar perpanjangan sewa modal gadai pegadaian,"Utang, Cicilan & Keuangan"
+bayar denda keterlambatan angsuran cicilan,"Utang, Cicilan & Keuangan"
+bayar biaya admin bulanan rekening bank,"Utang, Cicilan & Keuangan"
+potongan biaya administrasi transfer antar bank,"Utang, Cicilan & Keuangan"
+bayar biaya transfer bi fast beda bank,"Utang, Cicilan & Keuangan"
+biaya admin top up saldo dompet digital,"Utang, Cicilan & Keuangan"
+biaya admin tarik tunai atm bersama,"Utang, Cicilan & Keuangan"
+beli materai sepuluh ribu dokumen perjanjian,"Utang, Cicilan & Keuangan"
+beli e-materai resmi untuk dokumen kontrak,"Utang, Cicilan & Keuangan"
+bayar biaya notaris dan legalisasi akta,"Utang, Cicilan & Keuangan"
+bayar biaya provisi dan administrasi kredit,"Utang, Cicilan & Keuangan"
+bayar cicilan pinjaman koperasi karyawan kantor,"Utang, Cicilan & Keuangan"
+bayar tagihan dana cicil dan paylater traveloka,"Utang, Cicilan & Keuangan"
+pelunasan utang patungan ke rekan kantor,"Utang, Cicilan & Keuangan"
+bayar cicilan laptop dua belas bulan tanpa bunga,"Utang, Cicilan & Keuangan"
+bayar angsuran pinjaman multiguna bank,"Utang, Cicilan & Keuangan"
+bayar tagihan minimum payment kartu kredit,"Utang, Cicilan & Keuangan"
+bayar denda penalti keterlambatan pembayaran,"Utang, Cicilan & Keuangan"
+biaya cetak kartu atm dan buku tabungan,"Utang, Cicilan & Keuangan"
+biaya materai tempel surat pernyataan resmi,"Utang, Cicilan & Keuangan"
+bayar cicilan kredit kendaraan bermotor bulanan,"Utang, Cicilan & Keuangan"
+bayar utang pinjaman ke orang tua kemarin,"Utang, Cicilan & Keuangan"
+bayar tagihan kredivo jatuh tempo tanggal lima,"Utang, Cicilan & Keuangan"
+bayar tagihan spaylater dan kartu kredit,"Utang, Cicilan & Keuangan"
+potongan biaya administrasi bulanan bank mandiri,"Utang, Cicilan & Keuangan"
+biaya layanan transfer kliring rtgs bank,"Utang, Cicilan & Keuangan"
+bayar angsuran pinjaman bank syariah bulanan,"Utang, Cicilan & Keuangan"
+bayar pelunasan sisa cicilan hp baru,"Utang, Cicilan & Keuangan"
+biaya pembuatan surat keterangan bank resmi,"Utang, Cicilan & Keuangan"
+bayar cicilan furnitur rumah bulan ketiga,"Utang, Cicilan & Keuangan"
+bayar tunggakan utang bulan sebelumnya,"Utang, Cicilan & Keuangan"
+biaya penalti pelunasan dipercepat kredit,"Utang, Cicilan & Keuangan"
+bayar biaya admin pembayaran tagihan loket,"Utang, Cicilan & Keuangan"
+bayar cicilan motor wom finance bulanan,"Utang, Cicilan & Keuangan"
+bayar tagihan paylater lazada dan blibli,"Utang, Cicilan & Keuangan"
+pelunasan pinjaman koperasi simpan pinjam,"Utang, Cicilan & Keuangan"
+bayar bunga pinjaman dan biaya administrasi,"Utang, Cicilan & Keuangan"
+biaya transfer internasional remitansi bank,"Utang, Cicilan & Keuangan"
+bayar angsuran kredit kepemilikan apartemen,"Utang, Cicilan & Keuangan"
+bayar hutang makan yang ditalangi teman,"Utang, Cicilan & Keuangan"
+bayar utang beli tiket yang dibayarin teman,"Utang, Cicilan & Keuangan"
+cicilan kartu kredit bni bulan ini,"Utang, Cicilan & Keuangan"
+biaya admin bulanan rekening tabungan bca,"Utang, Cicilan & Keuangan"
+bayar angsuran pinjaman tunai bank,"Utang, Cicilan & Keuangan"
+bayar cicilan leasing motor bulanan,"Utang, Cicilan & Keuangan"
+angsuran kredit leasing kendaraan,"Utang, Cicilan & Keuangan"
+bayar cicilan baf motor bulanan,"Utang, Cicilan & Keuangan"
+angsuran motor baf finance,"Utang, Cicilan & Keuangan"
+bayar cicilan adira finance motor,"Utang, Cicilan & Keuangan"
+angsuran kredit adira finance bulanan,"Utang, Cicilan & Keuangan"
+bayar utang teman lewat transfer,"Utang, Cicilan & Keuangan"
+bayar tagihan spaylater bulanan,"Utang, Cicilan & Keuangan"
+bayar cicilan kredivo bulan ini,"Utang, Cicilan & Keuangan"
+bayar tagihan kartu kredit bank,"Utang, Cicilan & Keuangan"
+bayar angsuran kpr rumah bulanan,"Utang, Cicilan & Keuangan"
+bayar biaya admin bulanan bank,"Utang, Cicilan & Keuangan"
+biaya transfer antar bank bifast,"Utang, Cicilan & Keuangan"
+beli materai dan e-materai dokumen,"Utang, Cicilan & Keuangan"
+bayar tagihan pinjaman online pinjol,"Utang, Cicilan & Keuangan"
+tebus gadai barang di pegadaian,"Utang, Cicilan & Keuangan"
+gaji,Pemasukan
+gajian,Pemasukan
+gaji bulanan,Pemasukan
+gaji pokok,Pemasukan
+upah harian,Pemasukan
+thr,Pemasukan
+bonus,Pemasukan
+bonus kantor,Pemasukan
+insentif lembur,Pemasukan
+tunjangan makan,Pemasukan
+reimburse,Pemasukan
+reimburse kantor,Pemasukan
+uang saku,Pemasukan
+kiriman ortu,Pemasukan
+beasiswa,Pemasukan
+kip kuliah,Pemasukan
+freelance,Pemasukan
+bayaran proyek,Pemasukan
+dp proyek,Pemasukan
+pelunasan invoice,Pemasukan
+fee klien,Pemasukan
+honor asisten,Pemasukan
+honor narasumber,Pemasukan
+ngajar les,Pemasukan
+jualan online,Pemasukan
+omzet jualan,Pemasukan
+komisi afiliasi,Pemasukan
+jual barang bekas,Pemasukan
+preloved,Pemasukan
+dividen,Pemasukan
+dividen saham,Pemasukan
+bunga bank,Pemasukan
+bunga deposito,Pemasukan
+cair reksadana,Pemasukan
+profit saham,Pemasukan
+cashback,Pemasukan
+refund,Pemasukan
+uang kembalian,Pemasukan
+pelunasan piutang,Pemasukan
+dikembalikan teman,Pemasukan
+utang dibayar,Pemasukan
+hadiah lomba,Pemasukan
+angpao,Pemasukan
+uang lebaran,Pemasukan
+pendapatan sewa,Pemasukan
+royalti buku,Pemasukan
+dana hibah,Pemasukan
+adsense,Pemasukan
+endorse,Pemasukan
 gaji bulanan karyawan kantor masuk,Pemasukan
-transfer uang saku kiriman orang tua,Pemasukan
-pembayaran proyek desain web freelance,Pemasukan
-pencairan dana beasiswa kuliah semester,Pemasukan
+gaji pokok bulanan masuk rekening,Pemasukan
+transfer gaji dan tunjangan makan kantor,Pemasukan
+pencairan gaji mingguan pekerja lapangan,Pemasukan
+terima upah harian kerja paruh waktu,Pemasukan
+tunjangan hari raya thr perusahaan masuk,Pemasukan
 bonus kinerja target penjualan kantor,Pemasukan
-hasil penjualan produk usaha mikro online,Pemasukan
-terima fee jasa olah data klien,Pemasukan
-tunjangan hari raya thr perusahaan,Pemasukan
-pembayaran jasa pembuatan aplikasi python,Pemasukan
-pendapatan komisi afiliasi marketplace,Pemasukan
-terima uang kembalian atau reimburse kantor,Pemasukan
-pembayaran honorarium asisten praktikum dosen,Pemasukan
-hasil jual barang bekas layak pakai,Pemasukan
-pendapatan sewa kamar kos bulanan,Pemasukan
-terima hadiah uang lomba juara pertama,Pemasukan
-transfer pembayaran jasa konsultasi analitik,Pemasukan
-pencairan insentif lembur kerja akhir pekan,Pemasukan
-pendapatan jasa penulisan artikel lepas,Pemasukan
-terima dividen bagi hasil tabungan koperasi,Pemasukan
-pembayaran jasa edit video klien youtube,Pemasukan
-transfer pelunasan invoice jasa desain grafis,Pemasukan
-terima uang saku perjalanan dinas kerja,Pemasukan
-hasil penjualan kue harian warung usaha,Pemasukan
-pendapatan mengajar les privat matematika,Pemasukan
-terima bantuan dana penelitian skripsi,Pemasukan
-pembayaran proyek pembuatan dashboard excel,Pemasukan
 bonus tutup tahun dari pimpinan perusahaan,Pemasukan
+pencairan insentif lembur kerja akhir pekan,Pemasukan
+terima uang tunjangan transportasi kantor,Pemasukan
+terima uang saku perjalanan dinas kerja,Pemasukan
+terima uang kembalian atau reimburse kantor,Pemasukan
+transfer uang saku kiriman orang tua,Pemasukan
+kiriman uang bulanan dari orang tua,Pemasukan
+terima kiriman dana tambahan dari keluarga,Pemasukan
+pencairan dana beasiswa kuliah semester,Pemasukan
+uang saku beasiswa kip kuliah pendidikan cair,Pemasukan
+terima bantuan dana penelitian skripsi kampus,Pemasukan
+pembayaran proyek desain web freelance,Pemasukan
+bayaran proyek freelance pengembangan web,Pemasukan
+terima fee jasa olah data klien,Pemasukan
+pembayaran jasa pembuatan aplikasi python,Pemasukan
+transfer pembayaran jasa konsultasi analitik,Pemasukan
+pembayaran proyek pembuatan dashboard excel,Pemasukan
+transfer pelunasan invoice jasa desain grafis,Pemasukan
+terima pembayaran invoice klien freelance,Pemasukan
+pembayaran termin kedua proyek klien,Pemasukan
+terima dp proyek pembuatan sistem informasi,Pemasukan
+pendapatan jasa penulisan artikel lepas,Pemasukan
+pembayaran jasa edit video klien youtube,Pemasukan
+pembayaran jasa terjemahan dokumen inggris,Pemasukan
+pembayaran proyek riset pasar lepas,Pemasukan
+pendapatan fee jasa desain dan coding,Pemasukan
+pembayaran honorarium asisten praktikum dosen,Pemasukan
+terima honor narasumber seminar mahasiswa,Pemasukan
+terima honor moderator webinar teknologi,Pemasukan
+pendapatan mengajar les privat matematika,Pemasukan
+hasil penjualan produk usaha mikro online,Pemasukan
+hasil omzet jualan online masuk saldo,Pemasukan
+pendapatan toko online shopee cair rekening,Pemasukan
+dana masuk hasil penjualan produk usaha,Pemasukan
+hasil penjualan kue harian warung usaha,Pemasukan
+hasil penjualan pulsa dan paket konter,Pemasukan
+hasil jual barang bekas preloved layak pakai,Pemasukan
+hasil jual hasil kebun dan panen rumahan,Pemasukan
+pendapatan dari penjualan template presentasi,Pemasukan
+pendapatan komisi afiliasi marketplace shopee,Pemasukan
+pembayaran komisi agen properti bulanan,Pemasukan
+pendapatan sewa kamar kos bulanan masuk,Pemasukan
+terima hadiah uang lomba juara pertama,Pemasukan
+terima dividen saham bagi hasil koperasi,Pemasukan
+terima bunga tabungan dan deposito bulanan,Pemasukan
+pencairan dana investasi reksadana masuk rekening,Pemasukan
 terima transfer hasil patungan acara teman,Pemasukan
 pendapatan jasa fotografi acara wisuda,Pemasukan
-pencairan cashback saldo dompet digital,Pemasukan
-terima honor narasumber seminar mahasiswa,Pemasukan
-pembayaran komisi agen properti bulanan,Pemasukan
-hasil penjualan pulsa dan paket konter,Pemasukan
-terima uang tunjangan transportasi kantor,Pemasukan
-pembayaran proyek riset pasar lepas,Pemasukan
-pendapatan toko online shopee cair,Pemasukan
-terima kiriman dana tambahan dari keluarga,Pemasukan
-pencairan klaim penggantian biaya medis,Pemasukan
-pembayaran jasa terjemahan dokumen inggris,Pemasukan
-pendapatan dari penjualan template presentasi,Pemasukan
-terima upah harian kerja paruh waktu,Pemasukan
-pembayaran termin kedua proyek klien,Pemasukan
-hasil jual hasil kebun dan panen rumahan,Pemasukan
-terima honor moderator webinar teknologi,Pemasukan
-pendapatan jasa servis komputer laptop,Pemasukan
+pencairan cashback saldo dompet digital gopay,Pemasukan
+terima refund pengembalian dana belanja batal,Pemasukan
+pencairan klaim penggantian biaya medis asuransi,Pemasukan
+pendapatan jasa servis komputer dan laptop,Pemasukan
 pembayaran royalti buku dan modul ajar,Pemasukan
 terima dana hibah usaha mahasiswa wirausaha,Pemasukan
-pencairan gaji mingguan pekerja lapangan,Pemasukan
-pendapatan iklan konten digital bulanan,Pemasukan
-terima pelunasan piutang dari teman,Pemasukan
-gaji pokok bulanan masuk rekening,Pemasukan
-kiriman uang bulanan dari orang tua,Pemasukan
-bayaran proyek freelance pengembangan web,Pemasukan
-uang saku beasiswa pendidikan cair,Pemasukan
-terima bonus insentif proyek selesai,Pemasukan
-hasil omzet jualan online masuk saldo,Pemasukan
-pendapatan fee jasa desain dan coding,Pemasukan
-transfer gaji dan tunjangan makan kantor,Pemasukan
-terima pembayaran invoice klien freelance,Pemasukan
-dana masuk hasil penjualan produk usaha,Pemasukan
+pendapatan iklan konten digital adsense bulanan,Pemasukan
+bayaran endorse produk konten media sosial,Pemasukan
+terima pelunasan piutang utang dibayar teman,Pemasukan
+uang utang dikembalikan teman lewat transfer,Pemasukan
+terima angpao dan hadiah uang lebaran,Pemasukan
+terima bonus insentif proyek selesai klien,Pemasukan
+terima komisi penjualan tiktok affiliate cair,Pemasukan
+dana masuk hasil penjualan emas logam mulia,Pemasukan
+terima uang pesangon dan kompensasi kerja,Pemasukan
+terima uang saku bulanan orang tua,Pemasukan
+terima kiriman uang dari orang tua,Pemasukan
+kiriman uang saku dari ibu masuk,Pemasukan
+pencairan beasiswa kip kuliah masuk,Pemasukan
+dana beasiswa kip kuliah cair rekening,Pemasukan
+terima bayaran endorse produk ig,Pemasukan
+pendapatan endorse konten tiktok masuk,Pemasukan
+utang dibayar lunas oleh teman masuk,Pemasukan
+terima pelunasan utang dari teman,Pemasukan
+uang dikembalikan teman ke rekening,Pemasukan
+terima angpao uang lebaran keluarga,Pemasukan
+terima gaji bulanan kantor masuk,Pemasukan
+pencairan bonus dan thr kantor masuk,Pemasukan
+terima dp proyek freelance desain,Pemasukan
+cair cashback dan refund belanja online,Pemasukan
+terima dividen saham dan bunga deposito,Pemasukan
+hasil omzet jualan toko online cair,Pemasukan
+cireng,Makanan & Minuman
+cimol,Makanan & Minuman
+tahu bulat,Makanan & Minuman
+tahu gejrot,Makanan & Minuman
+otak otak,Makanan & Minuman
+telur gulung,Makanan & Minuman
+sempol ayam,Makanan & Minuman
+pentol kuah,Makanan & Minuman
+kue cubit,Makanan & Minuman
+pukis,Makanan & Minuman
+pancong,Makanan & Minuman
+serabi,Makanan & Minuman
+klepon,Makanan & Minuman
+lemper,Makanan & Minuman
+risoles,Makanan & Minuman
+pastel,Makanan & Minuman
+bakwan,Makanan & Minuman
+tempe mendoan,Makanan & Minuman
+pisang coklat,Makanan & Minuman
+piscok,Makanan & Minuman
+molen,Makanan & Minuman
+onde onde,Makanan & Minuman
+donat kampung,Makanan & Minuman
+terang bulan,Makanan & Minuman
+martabak manis,Makanan & Minuman
+martabak telur,Makanan & Minuman
+kebab turki,Makanan & Minuman
+burger pinggir jalan,Makanan & Minuman
+takjil,Makanan & Minuman
+beli cilok depan kampus,Makanan & Minuman
+beli batagor sama siomay,Makanan & Minuman
+beli gorengan pinggir jalan,Makanan & Minuman
+beli terang bulan keju coklat,Makanan & Minuman
+beli kebab turki malam,Makanan & Minuman
+beli takjil buka puasa,Makanan & Minuman
+beli kolak pisang buat buka puasa,Makanan & Minuman
+beli es buah segar buat takjil,Makanan & Minuman
+beli roti o di stasiun,Makanan & Minuman
+beli roti bakar keju susu,Makanan & Minuman
+beli roti tawar sari roti,Makanan & Minuman
+beli roti boy di bandara,Makanan & Minuman
+beli kue ultah potong,Makanan & Minuman
+beli donat dunkin setengah lusin,Makanan & Minuman
+beli donat jco selusin,Makanan & Minuman
+beli croissant di bakery,Makanan & Minuman
+soto betawi,Makanan & Minuman
+soto lamongan,Makanan & Minuman
+soto kudus,Makanan & Minuman
+soto banjar,Makanan & Minuman
+coto makassar,Makanan & Minuman
+bebek madura,Makanan & Minuman
+bebek goreng,Makanan & Minuman
+bebek bakar,Makanan & Minuman
+ayam penyet,Makanan & Minuman
+ayam bakar madu,Makanan & Minuman
+ayam kremes,Makanan & Minuman
+ayam rica rica,Makanan & Minuman
+ayam taliwang,Makanan & Minuman
+sate taichan,Makanan & Minuman
+sate padang,Makanan & Minuman
+sate maranggi,Makanan & Minuman
+sate kambing,Makanan & Minuman
+gulai kambing,Makanan & Minuman
+tengkleng,Makanan & Minuman
+empal gentong,Makanan & Minuman
+nasi liwet,Makanan & Minuman
+nasi campur bali,Makanan & Minuman
+nasi bali,Makanan & Minuman
+nasi kapau,Makanan & Minuman
+nasi krawu,Makanan & Minuman
+nasi pecel madiun,Makanan & Minuman
+nasi kucing angkringan,Makanan & Minuman
+angkringan malam,Makanan & Minuman
+nasi bebek sinjay,Makanan & Minuman
+bakmi gm,Makanan & Minuman
+mie aceh,Makanan & Minuman
+mie kocok bandung,Makanan & Minuman
+mie bangka,Makanan & Minuman
+kwetiau goreng,Makanan & Minuman
+bihun goreng,Makanan & Minuman
+capcay kuah,Makanan & Minuman
+fuyunghai,Makanan & Minuman
+sapo tahu,Makanan & Minuman
+ikan bakar sambal dabu,Makanan & Minuman
+lele goreng sambal terasi,Makanan & Minuman
+cumi goreng tepung,Makanan & Minuman
+udang saus padang,Makanan & Minuman
+seafood pinggir jalan,Makanan & Minuman
+makan soto betawi siang,Makanan & Minuman
+makan bebek madura sambal hitam,Makanan & Minuman
+makan nasi padang rendang,Makanan & Minuman
+makan siang nasi campur warteg,Makanan & Minuman
+makan malam di angkringan jogja,Makanan & Minuman
+makan bakmi jawa godog,Makanan & Minuman
+makan sate taichan senayan,Makanan & Minuman
+makan nasi uduk pecel lele,Makanan & Minuman
+makan sop iga bakar,Makanan & Minuman
+richeese factory,Makanan & Minuman
+burger king,Makanan & Minuman
+wendys,Makanan & Minuman
+aw restaurant,Makanan & Minuman
+dominos pizza,Makanan & Minuman
+pepper lunch,Makanan & Minuman
+marugame udon,Makanan & Minuman
+yoshinoya,Makanan & Minuman
+shihlin,Makanan & Minuman
+gokana,Makanan & Minuman
+ichiban sushi,Makanan & Minuman
+sushi tei,Makanan & Minuman
+kimukatsu,Makanan & Minuman
+ramen ya,Makanan & Minuman
+gyukaku,Makanan & Minuman
+shaburi,Makanan & Minuman
+kintan buffet,Makanan & Minuman
+makan richeese factory level 3,Makanan & Minuman
+makan burger king paket hemat,Makanan & Minuman
+makan marugame udon,Makanan & Minuman
+makan yoshinoya beef bowl,Makanan & Minuman
+pesan pizza hut delivery,Makanan & Minuman
+pesan dominos pizza malam,Makanan & Minuman
+kopi tuku,Makanan & Minuman
+familymart kopi,Makanan & Minuman
+flash coffee,Makanan & Minuman
+kenangan coffee,Makanan & Minuman
+haus minuman,Makanan & Minuman
+esteh indonesia,Makanan & Minuman
+tehpoci,Makanan & Minuman
+teh pucuk,Makanan & Minuman
+pocari sweat,Makanan & Minuman
+le minerale,Makanan & Minuman
+galon le minerale,Makanan & Minuman
+cleopure,Makanan & Minuman
+yakult,Makanan & Minuman
+cimory yogurt,Makanan & Minuman
+es boba chatime,Makanan & Minuman
+es kopi susu tuku,Makanan & Minuman
+beli kopi tuku gula aren,Makanan & Minuman
+beli teh pucuk di warung,Makanan & Minuman
+beli galon le minerale isi ulang,Makanan & Minuman
+beli air mineral dingin di minimarket,Makanan & Minuman
+beli es cendol dawet siang,Makanan & Minuman
+beli es doger depan kantor,Makanan & Minuman
+beli es campur spesial,Makanan & Minuman
+beli jus mangga segar,Makanan & Minuman
+beli jus jambu di pinggir jalan,Makanan & Minuman
+beli susu murni nasional,Makanan & Minuman
+beli susu uht ultramilk kotak,Makanan & Minuman
+beli indomie rebus telur di warmindo,Makanan & Minuman
+pesan gofood ayam geprek bensu,Makanan & Minuman
+pesan grabfood nasi goreng gila,Makanan & Minuman
+pesan shopeefood mie gacoan,Makanan & Minuman
+makan siang kantin kantor,Makanan & Minuman
+jajan snack sore di kantin,Makanan & Minuman
+beli camilan keripik kentang,Makanan & Minuman
+beli es krim mixue sundae,Makanan & Minuman
+bp ultimate,Transportasi
+isi bensin shell super,Transportasi
+isi bensin bp ultimate,Transportasi
+isi pertamax turbo di spbu,Transportasi
+isi solar truk di pom bensin,Transportasi
+beli bensin eceran pertamini,Transportasi
+isi full tank pertalite motor,Transportasi
+isi bensin mobil 200k,Transportasi
+isi angin,Transportasi
+nitrogen ban,Transportasi
+spooring balancing,Transportasi
+tune up,Transportasi
+tambal ban motor bocor,Transportasi
+tambal ban tubeless di pinggir jalan,Transportasi
+cuci steam motor matic,Transportasi
+cuci mobil hidrolik lengkap,Transportasi
+isi angin nitrogen ban motor,Transportasi
+ganti kampas rem depan motor,Transportasi
+ganti ban luar motor michellin,Transportasi
+ganti aki motor gs astra,Transportasi
+servis rutin mobil di bengkel resmi,Transportasi
+ganti oli mesin dan oli gardan,Transportasi
+spooring balancing ban mobil,Transportasi
+beli helm kyt baru,Transportasi
+beli jas hujan motor axio,Transportasi
+beli sarung tangan motor,Transportasi
+beli rantai motor baru,Transportasi
+beli wiper mobil depan,Transportasi
+beli air radiator coolant,Transportasi
+isi freon ac mobil,Transportasi
+flazz bca,Transportasi
+brizzi bri,Transportasi
+tapcash bni,Transportasi
+isi e-toll 100k,Transportasi
+topup kartu flazz buat tol,Transportasi
+topup emoney mandiri buat tol,Transportasi
+isi saldo brizzi jalan tol,Transportasi
+bayar gerbang tol cikampek,Transportasi
+bayar parkir mall,Transportasi
+bayar parkir motor stasiun,Transportasi
+bayar parkir mobil bandara,Transportasi
+bayar parkir minimarket,Transportasi
+bayar valet parking hotel,Transportasi
+bayar langganan parkir kantor bulanan,Transportasi
+mikrolet,Transportasi
+kopaja,Transportasi
+busway,Transportasi
+kereta cepat,Transportasi
+ka jarak jauh,Transportasi
+lrt jabodebek,Transportasi
+mrt jakarta,Transportasi
+trans jogja,Transportasi
+trans semarang,Transportasi
+suroboyo bus,Transportasi
+taksi bluebird,Transportasi
+silver bird,Transportasi
+daytrans,Transportasi
+baraya travel,Transportasi
+xtrans,Transportasi
+pelni,Transportasi
+ojek pangkalan depan gang,Transportasi
+naik angkot ke pasar,Transportasi
+naik transjakarta ke kantor,Transportasi
+naik bus damri ke bandara soetta,Transportasi
+naik kereta cepat whoosh,Transportasi
+beli tiket kereta api kai jarak jauh,Transportasi
+beli tiket krl commuter line,Transportasi
+naik lrt pulang kerja,Transportasi
+naik taksi bluebird ke bandara,Transportasi
+pesan maxim bike pagi,Transportasi
+pesan indrive car ke stasiun,Transportasi
+pesan grabcar ke bandara,Transportasi
+pesan goride berangkat kuliah,Transportasi
+naik travel daytrans bandung,Transportasi
+beli tiket bus antar kota po haryanto,Transportasi
+beli tiket kapal feri merak bakauheni,Transportasi
+beli tiket pesawat garuda indonesia,Transportasi
+beli tiket pesawat lion air,Transportasi
+beli tiket pesawat citilink,Transportasi
+sewa mobil avanza harian,Transportasi
+rental motor harian di bali,Transportasi
+sewa mobil lepas kunci,Transportasi
+kirim paket jne reguler,Transportasi
+kirim paket sicepat,Transportasi
+kirim paket anteraja,Transportasi
+kirim paket paxel,Transportasi
+kirim barang pakai lalamove,Transportasi
+kirim dokumen via gosend instant,Transportasi
+kirim paket via grabexpress,Transportasi
+kirim paket pos indonesia,Transportasi
+bayar ongkir shopee express spx,Transportasi
+bayar pajak tahunan motor samsat,Transportasi
+bayar pajak stnk mobil tahunan,Transportasi
+perpanjang sim c di samsat keliling,Transportasi
+balik nama bpkb kendaraan,Transportasi
+uji kir kendaraan,Transportasi
+listrik pascabayar,Tagihan & Utilitas
+tagihan pln,Tagihan & Utilitas
+pdam air,Tagihan & Utilitas
+tagihan pdam,Tagihan & Utilitas
+pgn gas,Tagihan & Utilitas
+bayar listrik pascabayar pln bulanan,Tagihan & Utilitas
+beli token listrik 100rb di m-banking,Tagihan & Utilitas
+bayar tagihan air pdam rumah,Tagihan & Utilitas
+bayar tagihan gas pipa pgn,Tagihan & Utilitas
+bayar listrik kamar kos,Tagihan & Utilitas
+cbn fiber,Tagihan & Utilitas
+oxygen wifi,Tagihan & Utilitas
+mnc play,Tagihan & Utilitas
+xl home,Tagihan & Utilitas
+bayar wifi first media bulanan,Tagihan & Utilitas
+bayar wifi cbn fiber,Tagihan & Utilitas
+bayar internet iconnet pln,Tagihan & Utilitas
+bayar tagihan internet starlink,Tagihan & Utilitas
+bayar wifi oxygen rumah,Tagihan & Utilitas
+bayar tagihan indihome dan tv kabel,Tagihan & Utilitas
+bayar tagihan biznet home bulanan,Tagihan & Utilitas
+pulsa xl,Tagihan & Utilitas
+pulsa indosat,Tagihan & Utilitas
+pulsa tri,Tagihan & Utilitas
+pulsa axis,Tagihan & Utilitas
+pulsa smartfren,Tagihan & Utilitas
+kuota byu,Tagihan & Utilitas
+paket data telkomsel,Tagihan & Utilitas
+paket data xl,Tagihan & Utilitas
+paket data indosat im3,Tagihan & Utilitas
+isi pulsa xl 50rb,Tagihan & Utilitas
+beli paket data tri 30gb,Tagihan & Utilitas
+beli kuota internet axis bulanan,Tagihan & Utilitas
+isi pulsa smartfren unlimited,Tagihan & Utilitas
+beli paket data byu 20gb,Tagihan & Utilitas
+bayar kartu halo pascabayar,Tagihan & Utilitas
+bayar xl prioritas pascabayar,Tagihan & Utilitas
+beli paket roaming luar negeri,Tagihan & Utilitas
+bayar kontrakan,Tagihan & Utilitas
+ipl apartemen,Tagihan & Utilitas
+bayar kontrakan rumah bulanan,Tagihan & Utilitas
+bayar sewa rumah tahunan,Tagihan & Utilitas
+bayar ipl apartemen bulanan,Tagihan & Utilitas
+bayar iuran keamanan komplek,Tagihan & Utilitas
+bayar iuran kebersihan lingkungan rw,Tagihan & Utilitas
+bayar service charge apartemen,Tagihan & Utilitas
+bayar uang sewa ruko,Tagihan & Utilitas
+pbb rumah,Tagihan & Utilitas
+pajak bumi bangunan,Tagihan & Utilitas
+onedrive,Tagihan & Utilitas
+bayar iuran bpjs kesehatan mandiri,Tagihan & Utilitas
+bayar bpjs ketenagakerjaan bpu,Tagihan & Utilitas
+bayar pajak bumi bangunan pbb tahunan,Tagihan & Utilitas
+perpanjang google one 100gb bulanan,Tagihan & Utilitas
+perpanjang langganan icloud 200gb,Tagihan & Utilitas
+perpanjang penyimpanan onedrive,Tagihan & Utilitas
+bayar langganan dropbox plus,Tagihan & Utilitas
+bayar tv berlangganan mnc vision,Tagihan & Utilitas
+beras 5kg,Belanja Kebutuhan
+beras 10kg,Belanja Kebutuhan
+telur ayam,Belanja Kebutuhan
+garam dapur,Belanja Kebutuhan
+kecap manis,Belanja Kebutuhan
+saos sambal,Belanja Kebutuhan
+bawang merah,Belanja Kebutuhan
+bawang putih,Belanja Kebutuhan
+cabai rawit,Belanja Kebutuhan
+sayur bayam,Belanja Kebutuhan
+sayur kangkung,Belanja Kebutuhan
+wortel kentang,Belanja Kebutuhan
+daging ayam mentah,Belanja Kebutuhan
+daging sapi mentah,Belanja Kebutuhan
+ikan segar pasar,Belanja Kebutuhan
+tempe tahu mentah,Belanja Kebutuhan
+bumbu dapur lengkap,Belanja Kebutuhan
+santan kara,Belanja Kebutuhan
+mentega blueband,Belanja Kebutuhan
+beli beras 5kg di pasar,Belanja Kebutuhan
+beli minyak goreng bimoli 2 liter,Belanja Kebutuhan
+beli telur sekilo di warung,Belanja Kebutuhan
+beli gula pasir dan garam dapur,Belanja Kebutuhan
+beli sayur mayur segar di pasar pagi,Belanja Kebutuhan
+beli bumbu dapur bawang cabai tomat,Belanja Kebutuhan
+beli daging ayam mentah sekilo di pasar,Belanja Kebutuhan
+beli tepung terigu segitiga biru,Belanja Kebutuhan
+beli sembako bulanan di superindo,Belanja Kebutuhan
+belanja bulanan di hypermart,Belanja Kebutuhan
+belanja kebutuhan dapur di pasar tradisional,Belanja Kebutuhan
+belanja mingguan sayur dan buah segar,Belanja Kebutuhan
+beli buah apel jeruk pisang di pasar,Belanja Kebutuhan
+deterjen rinso,Belanja Kebutuhan
+deterjen daia,Belanja Kebutuhan
+deterjen attack,Belanja Kebutuhan
+pewangi molto,Belanja Kebutuhan
+pewangi downy,Belanja Kebutuhan
+mama lemon,Belanja Kebutuhan
+wipol,Belanja Kebutuhan
+soklin lantai,Belanja Kebutuhan
+hit obat nyamuk,Belanja Kebutuhan
+tisu paseo,Belanja Kebutuhan
+tisu wajah,Belanja Kebutuhan
+sapu ijuk,Belanja Kebutuhan
+pel lantai,Belanja Kebutuhan
+gayung mandi,Belanja Kebutuhan
+sikat wc,Belanja Kebutuhan
+karbol wangi,Belanja Kebutuhan
+kamper kapur barus,Belanja Kebutuhan
+plastik sampah,Belanja Kebutuhan
+beli deterjen rinso cair,Belanja Kebutuhan
+beli pewangi pakaian molto,Belanja Kebutuhan
+beli sunlight cuci piring,Belanja Kebutuhan
+beli pembersih lantai wipol,Belanja Kebutuhan
+beli sapu dan pel lantai,Belanja Kebutuhan
+beli tisu paseo di alfamidi,Belanja Kebutuhan
+beli obat nyamuk semprot baygon,Belanja Kebutuhan
+beli spons cuci piring dan sikat,Belanja Kebutuhan
+beli kantong plastik sampah hitam,Belanja Kebutuhan
+bayar laundry satuan cuci selimut,Belanja Kebutuhan
+selimut tidur,Belanja Kebutuhan
+bantal guling,Belanja Kebutuhan
+gorden jendela,Belanja Kebutuhan
+keset kaki,Belanja Kebutuhan
+hanger baju,Belanja Kebutuhan
+jemuran lipat,Belanja Kebutuhan
+rak sepatu,Belanja Kebutuhan
+kotak penyimpanan,Belanja Kebutuhan
+lampu led philips,Belanja Kebutuhan
+baterai alkaline,Belanja Kebutuhan
+kabel roll,Belanja Kebutuhan
+gembok pintu,Belanja Kebutuhan
+dispenser galon,Belanja Kebutuhan
+rice cooker,Belanja Kebutuhan
+kipas angin,Belanja Kebutuhan
+setrika listrik,Belanja Kebutuhan
+blender dapur,Belanja Kebutuhan
+panci teflon,Belanja Kebutuhan
+wajan penggorengan,Belanja Kebutuhan
+piring gelas sendok,Belanja Kebutuhan
+botol minum tumbler,Belanja Kebutuhan
+beli lampu led philips 12 watt,Belanja Kebutuhan
+beli galon dispenser baru,Belanja Kebutuhan
+beli kipas angin cosmos kamar,Belanja Kebutuhan
+beli setrika listrik philips,Belanja Kebutuhan
+beli rice cooker miyako,Belanja Kebutuhan
+beli kabel charger type c,Belanja Kebutuhan
+beli kepala charger fast charging,Belanja Kebutuhan
+beli powerbank anker,Belanja Kebutuhan
+beli baterai remot tv,Belanja Kebutuhan
+beli gas elpiji 12kg bright gas,Belanja Kebutuhan
+tukar tabung gas 3kg warung,Belanja Kebutuhan
+servis mesin cuci rusak,Belanja Kebutuhan
+servis kulkas tidak dingin,Belanja Kebutuhan
+panggil tukang pipa bocor,Belanja Kebutuhan
+susu formula bayi,Belanja Kebutuhan
+tisu basah bayi,Belanja Kebutuhan
+bedak bayi,Belanja Kebutuhan
+sabun mandi bayi,Belanja Kebutuhan
+beli susu formula sgm anak,Belanja Kebutuhan
+beli popok bayi mamy poko,Belanja Kebutuhan
+beli tisu basah dan minyak telon,Belanja Kebutuhan
+beli pakan kucing bolt 1kg,Belanja Kebutuhan
+beli pasir kucing wangi gumpal,Belanja Kebutuhan
+beli makanan kucing whiskas,Belanja Kebutuhan
+beli pakan anjing pedigree,Belanja Kebutuhan
+grooming mandi kucing di petshop,Belanja Kebutuhan
+beli sabun mandi lifebuoy dan shampo,Belanja Kebutuhan
+beli pasta gigi pepsodent dan sikat gigi,Belanja Kebutuhan
+clay mask,Perawatan Diri & Fashion
+exfoliating toner,Perawatan Diri & Fashion
+eye cream,Perawatan Diri & Fashion
+liptint,Perawatan Diri & Fashion
+lip cream,Perawatan Diri & Fashion
+bedak tabur,Perawatan Diri & Fashion
+concealer,Perawatan Diri & Fashion
+setting spray,Perawatan Diri & Fashion
+beli serum niacinamide skintific,Perawatan Diri & Fashion
+beli sunscreen azarine spf 50,Perawatan Diri & Fashion
+beli facial wash kahf,Perawatan Diri & Fashion
+beli moisturizer wardah,Perawatan Diri & Fashion
+beli toner somethinc,Perawatan Diri & Fashion
+beli skincare avoskin,Perawatan Diri & Fashion
+beli lipstik maybelline matte,Perawatan Diri & Fashion
+beli cushion make over,Perawatan Diri & Fashion
+beli micellar water garnier,Perawatan Diri & Fashion
+beli sheet mask mediheal,Perawatan Diri & Fashion
+beli kapas wajah dan cotton bud,Perawatan Diri & Fashion
+body mist,Perawatan Diri & Fashion
+deodoran,Perawatan Diri & Fashion
+handbody,Perawatan Diri & Fashion
+body scrub,Perawatan Diri & Fashion
+lulur mandi,Perawatan Diri & Fashion
+gel rambut,Perawatan Diri & Fashion
+hair vitamin,Perawatan Diri & Fashion
+hair dryer,Perawatan Diri & Fashion
+catokan rambut,Perawatan Diri & Fashion
+hair spa,Perawatan Diri & Fashion
+smoothing,Perawatan Diri & Fashion
+coloring rambut,Perawatan Diri & Fashion
+manicure pedicure,Perawatan Diri & Fashion
+nail art,Perawatan Diri & Fashion
+eyelash extension,Perawatan Diri & Fashion
+waxing,Perawatan Diri & Fashion
+facial klinik kecantikan,Perawatan Diri & Fashion
+peeling wajah,Perawatan Diri & Fashion
+laser wajah,Perawatan Diri & Fashion
+beli parfum lokal hmns,Perawatan Diri & Fashion
+beli parfum eau de parfum,Perawatan Diri & Fashion
+beli deodoran rexona,Perawatan Diri & Fashion
+beli body lotion vaseline,Perawatan Diri & Fashion
+beli pomade rambut barbershop,Perawatan Diri & Fashion
+potong rambut di pangkas rambut,Perawatan Diri & Fashion
+cukur kumis dan jenggot di barber,Perawatan Diri & Fashion
+facial klinik kecantikan erha,Perawatan Diri & Fashion
+treatment wajah di zap,Perawatan Diri & Fashion
+manicure pedicure di salon,Perawatan Diri & Fashion
+creambath dan blow di salon,Perawatan Diri & Fashion
+cat rambut di salon,Perawatan Diri & Fashion
+kaos polos,Perawatan Diri & Fashion
+kemeja kerja,Perawatan Diri & Fashion
+kemeja flanel,Perawatan Diri & Fashion
+celana chino,Perawatan Diri & Fashion
+celana bahan,Perawatan Diri & Fashion
+celana pendek,Perawatan Diri & Fashion
+rok panjang,Perawatan Diri & Fashion
+dress pesta,Perawatan Diri & Fashion
+jaket denim,Perawatan Diri & Fashion
+jaket windbreaker,Perawatan Diri & Fashion
+cardigan,Perawatan Diri & Fashion
+blazer,Perawatan Diri & Fashion
+baju koko,Perawatan Diri & Fashion
+sarung wadimor,Perawatan Diri & Fashion
+hijab segiempat,Perawatan Diri & Fashion
+dalaman kaos,Perawatan Diri & Fashion
+piyama tidur,Perawatan Diri & Fashion
+sepatu sneakers,Perawatan Diri & Fashion
+sepatu pantofel,Perawatan Diri & Fashion
+sepatu lari,Perawatan Diri & Fashion
+sepatu futsal fashion,Perawatan Diri & Fashion
+sandal gunung,Perawatan Diri & Fashion
+sandal jepit,Perawatan Diri & Fashion
+tas ransel,Perawatan Diri & Fashion
+tote bag,Perawatan Diri & Fashion
+topi baseball,Perawatan Diri & Fashion
+kacamata hitam gaya,Perawatan Diri & Fashion
+anting kalung gelang,Perawatan Diri & Fashion
+beli kaos polos uniqlo,Perawatan Diri & Fashion
+beli celana jeans levis,Perawatan Diri & Fashion
+beli kemeja kerja di hnm,Perawatan Diri & Fashion
+beli baju batik buat kondangan,Perawatan Diri & Fashion
+beli jaket hoodie di shopee,Perawatan Diri & Fashion
+beli gamis dan pashmina,Perawatan Diri & Fashion
+beli sepatu sneakers nike,Perawatan Diri & Fashion
+beli sepatu lari adidas,Perawatan Diri & Fashion
+beli sepatu converse original,Perawatan Diri & Fashion
+beli sandal eiger baru,Perawatan Diri & Fashion
+beli tas ransel bodypack,Perawatan Diri & Fashion
+beli dompet kulit pria,Perawatan Diri & Fashion
+beli jam tangan casio original,Perawatan Diri & Fashion
+beli ikat pinggang kulit,Perawatan Diri & Fashion
+jahit baju ke tukang jahit,Perawatan Diri & Fashion
+permak potong celana jeans,Perawatan Diri & Fashion
+cuci sepatu di shoes care,Perawatan Diri & Fashion
+reparasi sol sepatu,Perawatan Diri & Fashion
+disney hotstar,Hiburan
+vidio premier,Hiburan
+viu premium,Hiburan
+wetv vip,Hiburan
+iqiyi,Hiburan
+hbo go,Hiburan
+amazon prime video,Hiburan
+twitch sub,Hiburan
+langganan spotify family bulanan,Hiburan
+langganan netflix bulanan,Hiburan
+langganan youtube premium,Hiburan
+langganan vidio buat nonton bola,Hiburan
+langganan disney hotstar bulanan,Hiburan
+langganan apple music,Hiburan
+tiket festival musik,Hiburan
+tiket standup comedy,Hiburan
+tiket pameran seni,Hiburan
+tiket museum,Hiburan
+tiket kebun binatang,Hiburan
+tiket dufan ancol,Hiburan
+tiket taman safari,Hiburan
+tiket waterboom,Hiburan
+tiket masuk pantai,Hiburan
+tiket masuk curug,Hiburan
+tiket wahana permainan,Hiburan
+funworld,Hiburan
+beli tiket bioskop cgv premiere,Hiburan
+nonton film di cinepolis,Hiburan
+beli tiket dufan ancol weekend,Hiburan
+main game arcade di timezone,Hiburan
+beli tiket masuk ancol,Hiburan
+basket,Hiburan
+tenis lapangan,Hiburan
+padel,Hiburan
+renang,Hiburan
+zumba,Hiburan
+sewa lapangan futsal bareng teman,Hiburan
+sewa lapangan badminton malam,Hiburan
+beli shuttlecock badminton,Hiburan
+main biliar bareng temen,Hiburan
+main bowling di mall,Hiburan
+karaoke di inul vizta,Hiburan
+karaoke happy puppy bareng teman,Hiburan
+bayar tiket masuk kolam renang,Hiburan
+bayar kelas pilates,Hiburan
+bayar kelas yoga mingguan,Hiburan
+sewa lapangan padel,Hiburan
+sewa lapangan tenis,Hiburan
+topup mobile legends,Hiburan
+topup free fire,Hiburan
+topup valorant,Hiburan
+topup pubg,Hiburan
+topup genshin impact,Hiburan
+topup robux roblox,Hiburan
+topup honkai star rail,Hiburan
+topup codm,Hiburan
+beli game steam,Hiburan
+beli game nintendo switch,Hiburan
+beli kaset ps5,Hiburan
+langganan ps plus,Hiburan
+langganan xbox game pass,Hiburan
+rental ps5 bareng teman,Hiburan
+main warnet billing,Hiburan
+topup genshin impact welkin moon,Hiburan
+beli voucher steam wallet,Hiburan
+beli game baru di steam sale,Hiburan
+staycation hotel,Hiburan
+booking hotel traveloka,Hiburan
+booking villa puncak,Hiburan
+glamping bandung,Hiburan
+beli rokok sampoerna mild,Hiburan
+beli rokok gudang garam,Hiburan
+beli rokok djarum super,Hiburan
+beli cartridge pod vape,Hiburan
+beli coil vape,Hiburan
+beli buku novel gramedia,Hiburan
+beli mainan lego,Hiburan
+beli model kit gundam,Hiburan
+beli action figure koleksi,Hiburan
+beli alat pancing ikan,Hiburan
+beli umpan pancing,Hiburan
+beli gitar akustik yamaha,Hiburan
+beli tanaman hias monstera,Hiburan
+beli peralatan camping tenda,Hiburan
+sewa tenda naik gunung,Hiburan
+bayar open trip liburan,Hiburan
+ukt kuliah,Pendidikan & Kerja
+spp sekolah,Pendidikan & Kerja
+uang pangkal,Pendidikan & Kerja
+uang praktikum,Pendidikan & Kerja
+uang kas kelas,Pendidikan & Kerja
+iuran organisasi kampus,Pendidikan & Kerja
+biaya wisuda,Pendidikan & Kerja
+biaya yudisium,Pendidikan & Kerja
+biaya legalisir ijazah,Pendidikan & Kerja
+biaya pendaftaran kuliah,Pendidikan & Kerja
+uang buku sekolah anak,Pendidikan & Kerja
+bayar uang kas kelas bulanan,Pendidikan & Kerja
+bayar daftar wisuda kampus,Pendidikan & Kerja
+bayar spp anak sekolah,Pendidikan & Kerja
+bayar biaya praktikum laboratorium,Pendidikan & Kerja
+bayar denda buku perpustakaan,Pendidikan & Kerja
+kursus bahasa inggris,Pendidikan & Kerja
+les privat matematika,Pendidikan & Kerja
+bimbel utbk,Pendidikan & Kerja
+bimbel cpns,Pendidikan & Kerja
+bootcamp data science,Pendidikan & Kerja
+kursus udemy,Pendidikan & Kerja
+kursus coursera,Pendidikan & Kerja
+kelas dicoding,Pendidikan & Kerja
+langganan ruangguru,Pendidikan & Kerja
+langganan zenius,Pendidikan & Kerja
+tes toefl,Pendidikan & Kerja
+tes ielts,Pendidikan & Kerja
+ujian sertifikasi,Pendidikan & Kerja
+tiket seminar nasional,Pendidikan & Kerja
+tiket webinar teknologi,Pendidikan & Kerja
+biaya workshop desain,Pendidikan & Kerja
+bayar kursus bahasa inggris bulanan,Pendidikan & Kerja
+beli kursus udemy python,Pendidikan & Kerja
+beli kelas online dicoding,Pendidikan & Kerja
+bayar tes toefl itp resmi,Pendidikan & Kerja
+bayar ujian sertifikasi cloud aws,Pendidikan & Kerja
+daftar seminar dan workshop,Pendidikan & Kerja
+print dokumen,Pendidikan & Kerja
+laminating dokumen,Pendidikan & Kerja
+scan dokumen,Pendidikan & Kerja
+penghapus,Pendidikan & Kerja
+penggaris,Pendidikan & Kerja
+buku catatan,Pendidikan & Kerja
+kertas hvs a4,Pendidikan & Kerja
+map snelhecter,Pendidikan & Kerja
+spidol papan tulis,Pendidikan & Kerja
+stapler isi,Pendidikan & Kerja
+klip kertas,Pendidikan & Kerja
+lakban bening,Pendidikan & Kerja
+gunting kantor,Pendidikan & Kerja
+tinta printer epson,Pendidikan & Kerja
+cartridge printer canon,Pendidikan & Kerja
+buku referensi kuliah,Pendidikan & Kerja
+beli pulpen dan map buat kuliah,Pendidikan & Kerja
+beli kertas hvs a4 satu rim,Pendidikan & Kerja
+print dan jilid laporan tugas akhir,Pendidikan & Kerja
+fotokopi modul praktikum kampus,Pendidikan & Kerja
+beli buku panduan data science,Pendidikan & Kerja
+beli binder dan kertas loose leaf,Pendidikan & Kerja
+domain website,Pendidikan & Kerja
+hosting server,Pendidikan & Kerja
+sewa vps,Pendidikan & Kerja
+chatgpt plus,Pendidikan & Kerja
+claude pro,Pendidikan & Kerja
+cursor pro,Pendidikan & Kerja
+notion plus,Pendidikan & Kerja
+figma pro,Pendidikan & Kerja
+adobe creative cloud,Pendidikan & Kerja
+microsoft 365,Pendidikan & Kerja
+google workspace,Pendidikan & Kerja
+slack pro,Pendidikan & Kerja
+coworking space,Pendidikan & Kerja
+upgrade ram laptop,Pendidikan & Kerja
+ganti ssd laptop,Pendidikan & Kerja
+mouse logitech,Pendidikan & Kerja
+keyboard mechanical,Pendidikan & Kerja
+webcam rapat,Pendidikan & Kerja
+harddisk eksternal,Pendidikan & Kerja
+beli domain dan hosting website,Pendidikan & Kerja
+perpanjang domain com tahunan,Pendidikan & Kerja
+sewa server vps digitalocean,Pendidikan & Kerja
+langganan canva pro bulanan,Pendidikan & Kerja
+langganan figma profesional,Pendidikan & Kerja
+langganan microsoft 365 kantor,Pendidikan & Kerja
+langganan zoom pro rapat,Pendidikan & Kerja
+langganan claude pro,Pendidikan & Kerja
+beli mouse logitech buat kerja,Pendidikan & Kerja
+beli keyboard wireless kantor,Pendidikan & Kerja
+sewa coworking space harian,Pendidikan & Kerja
+upgrade ssd dan ram laptop,Pendidikan & Kerja
+servis kipas laptop panas,Pendidikan & Kerja
+beli flashdisk sandisk 64gb,Pendidikan & Kerja
+apotek kimia farma,Kesehatan
+apotek century,Kesehatan
+apotek guardian,Kesehatan
+sanmol,Kesehatan
+paramex,Kesehatan
+oskadon,Kesehatan
+decogen,Kesehatan
+promag,Kesehatan
+mylanta,Kesehatan
+polysilane,Kesehatan
+diapet,Kesehatan
+entrostop,Kesehatan
+norit,Kesehatan
+obh combi,Kesehatan
+komix,Kesehatan
+woods obat batuk,Kesehatan
+vicks formula,Kesehatan
+perban kasa,Kesehatan
+alkohol antiseptik,Kesehatan
+minyak angin,Kesehatan
+freshcare,Kesehatan
+safe care,Kesehatan
+koyo cabe,Kesehatan
+salonpas,Kesehatan
+counterpain,Kesehatan
+voltaren gel,Kesehatan
+insto tetes mata,Kesehatan
+rohto mata,Kesehatan
+cendo lyteers,Kesehatan
+enervon c,Kesehatan
+imboost,Kesehatan
+blackmores,Kesehatan
+redoxon,Kesehatan
+neurobion,Kesehatan
+sangobion,Kesehatan
+beli paracetamol sanmol di apotek,Kesehatan
+beli obat maag promag,Kesehatan
+beli obat batuk obh combi,Kesehatan
+beli minyak kayu putih cap lang,Kesehatan
+beli salep luka betadine,Kesehatan
+beli plester hansaplast,Kesehatan
+beli obat masuk angin antangin,Kesehatan
+beli obat tetes mata insto,Kesehatan
+beli vitamin d3 dan zinc,Kesehatan
+beli suplemen imboost force,Kesehatan
+beli masker medis sensi satu box,Kesehatan
+beli termometer digital badan,Kesehatan
+beli tensimeter digital omron,Kesehatan
+beli testpack kehamilan,Kesehatan
+tebus obat resep dokter di kimia farma,Kesehatan
+beli antibiotik resep dokter,Kesehatan
+periksa dokter umum,Kesehatan
+periksa dokter spesialis,Kesehatan
+berobat ke puskesmas,Kesehatan
+berobat ke klinik,Kesehatan
+bayar rumah sakit rawat jalan,Kesehatan
+bayar rumah sakit rawat inap,Kesehatan
+masuk igd rumah sakit,Kesehatan
+konsultasi halodoc,Kesehatan
+konsultasi alodokter,Kesehatan
+konsultasi psikolog,Kesehatan
+terapi psikiater,Kesehatan
+tes darah lab prodia,Kesehatan
+cek kolesterol dan asam urat,Kesehatan
+cek gula darah di apotek,Kesehatan
+tes urine laboratorium,Kesehatan
+foto rontgen dada,Kesehatan
+pemeriksaan usg kandungan,Kesehatan
+cek ekg jantung,Kesehatan
+medical checkup tahunan,Kesehatan
+vaksin influenza di klinik,Kesehatan
+imunisasi anak di puskesmas,Kesehatan
+scalling karang gigi dokter,Kesehatan
+cabut gigi di klinik gigi,Kesehatan
+tambal gigi berlubang,Kesehatan
+kontrol behel gigi bulanan,Kesehatan
+beli kacamata baca di optik,Kesehatan
+ganti lensa kacamata minus,Kesehatan
+beli cairan pembersih softlens,Kesehatan
+fisioterapi di rumah sakit,Kesehatan
+pijat refleksi kesehatan,Kesehatan
+terapi bekam kesehatan,Kesehatan
+akupunktur medis,Kesehatan
+bawa kucing ke dokter hewan vet,Kesehatan
+vaksin kucing di klinik dokter hewan,Kesehatan
+sedekah subuh,"Sosial, Keluarga & Donasi"
+wakaf quran,"Sosial, Keluarga & Donasi"
+wakaf sumur,"Sosial, Keluarga & Donasi"
+donasi kitabisa,"Sosial, Keluarga & Donasi"
+donasi baznas,"Sosial, Keluarga & Donasi"
+donasi dompet dhuafa,"Sosial, Keluarga & Donasi"
+donasi rumah zakat,"Sosial, Keluarga & Donasi"
+donasi bencana alam,"Sosial, Keluarga & Donasi"
+donasi palestina,"Sosial, Keluarga & Donasi"
+santunan anak yatim,"Sosial, Keluarga & Donasi"
+sumbangan panti asuhan,"Sosial, Keluarga & Donasi"
+sumbangan pembangunan masjid,"Sosial, Keluarga & Donasi"
+patungan iuran kurban sapi,"Sosial, Keluarga & Donasi"
+beli kambing kurban idul adha,"Sosial, Keluarga & Donasi"
+biaya aqiqah anak,"Sosial, Keluarga & Donasi"
+zakat fitrah ramadhan,"Sosial, Keluarga & Donasi"
+bayar zakat mal tahunan,"Sosial, Keluarga & Donasi"
+sumbangan duka cita tetangga,"Sosial, Keluarga & Donasi"
+amplop takziah melayat,"Sosial, Keluarga & Donasi"
+sumbangan baksos kampus,"Sosial, Keluarga & Donasi"
+donasi penggalangan dana medis,"Sosial, Keluarga & Donasi"
+uang bulanan mama,"Sosial, Keluarga & Donasi"
+uang bulanan bapak,"Sosial, Keluarga & Donasi"
+bantu biaya sekolah adik,"Sosial, Keluarga & Donasi"
+belikan obat buat ibu,"Sosial, Keluarga & Donasi"
+kasih uang nenek kakek,"Sosial, Keluarga & Donasi"
+kirim uang ke kampung buat keluarga,"Sosial, Keluarga & Donasi"
+kasih uang jajan adik minggu ini,"Sosial, Keluarga & Donasi"
+transfer bulanan buat orang tua,"Sosial, Keluarga & Donasi"
+traktir keluarga makan bersama,"Sosial, Keluarga & Donasi"
+traktir orang tua,"Sosial, Keluarga & Donasi"
+kado nikahan,"Sosial, Keluarga & Donasi"
+kado lahiran bayi,"Sosial, Keluarga & Donasi"
+parsel lebaran,"Sosial, Keluarga & Donasi"
+hampers natal,"Sosial, Keluarga & Donasi"
+hampers idul fitri,"Sosial, Keluarga & Donasi"
+bunga papan ucapan,"Sosial, Keluarga & Donasi"
+buket bunga wisuda,"Sosial, Keluarga & Donasi"
+patungan kado teman kantor,"Sosial, Keluarga & Donasi"
+patungan kado nikahan,"Sosial, Keluarga & Donasi"
+bayar arisan keluarga,"Sosial, Keluarga & Donasi"
+bayar arisan rt,"Sosial, Keluarga & Donasi"
+bayar arisan kantor,"Sosial, Keluarga & Donasi"
+iuran reuni sekolah,"Sosial, Keluarga & Donasi"
+patungan acara syukuran,"Sosial, Keluarga & Donasi"
+beli parsel lebaran buat saudara,"Sosial, Keluarga & Donasi"
+beli bunga papan ucapan duka,"Sosial, Keluarga & Donasi"
+kasih angpao keponakan lebaran,"Sosial, Keluarga & Donasi"
+kasih tip satpam komplek,"Sosial, Keluarga & Donasi"
+kasih thr asisten rumah tangga,"Sosial, Keluarga & Donasi"
+nabung dana darurat,Tabungan & Investasi
+nabung bulanan,Tabungan & Investasi
+tabungan pendidikan anak,Tabungan & Investasi
+tabungan liburan,Tabungan & Investasi
+setor tabungan haji,Tabungan & Investasi
+sisihkan dana menikah bulanan,Tabungan & Investasi
+setor celengan rutin,Tabungan & Investasi
+buka deposito berjangka,Tabungan & Investasi
+deposito berjangka bca,Tabungan & Investasi
+deposito bank jago,Tabungan & Investasi
+deposito seabank,Tabungan & Investasi
+deposito krom bank,Tabungan & Investasi
+pindah dana ke kantong tabungan,Tabungan & Investasi
+setor iuran dplk pensiun,Tabungan & Investasi
+nabung dana pensiun bulanan,Tabungan & Investasi
+reksadana pasar uang,Tabungan & Investasi
+reksadana pendapatan tetap,Tabungan & Investasi
+reksadana indeks,Tabungan & Investasi
+topup bareksa,Tabungan & Investasi
+beli reksadana tanamduit,Tabungan & Investasi
+beli obligasi negara sbn,Tabungan & Investasi
+beli sbn ori ritel,Tabungan & Investasi
+beli sukuk ritel sr,Tabungan & Investasi
+beli obligasi sbr,Tabungan & Investasi
+beli sukuk tabungan st,Tabungan & Investasi
+investasi reksadana rutin bulanan,Tabungan & Investasi
+topup bibit reksadana syariah,Tabungan & Investasi
+topup rekening dana nasabah rdn,Tabungan & Investasi
+beli saham bmri,Tabungan & Investasi
+beli saham tlkm,Tabungan & Investasi
+beli saham asii,Tabungan & Investasi
+beli saham icbp,Tabungan & Investasi
+beli saham tlkm di ajaib,Tabungan & Investasi
+beli saham bluechip di stockbit,Tabungan & Investasi
+topup saldo ipot saham,Tabungan & Investasi
+topup mirae asset sekuritas,Tabungan & Investasi
+beli saham amerika di gotrade,Tabungan & Investasi
+beli etf s&p 500 di pluang,Tabungan & Investasi
+beli logam mulia ubs,Tabungan & Investasi
+nabung emas pegadaian,Tabungan & Investasi
+beli emas galeri 24,Tabungan & Investasi
+nabung emas di pluang,Tabungan & Investasi
+nabung emas di treasury,Tabungan & Investasi
+nabung emas di tokopedia emas,Tabungan & Investasi
+beli emas batangan 1 gram,Tabungan & Investasi
+beli bitcoin di pintu,Tabungan & Investasi
+beli ethereum di tokocrypto,Tabungan & Investasi
+beli usdt di indodax,Tabungan & Investasi
+nabung rutin dca bitcoin,Tabungan & Investasi
+beli solana crypto,Tabungan & Investasi
+beli valas dolar amerika usd,Tabungan & Investasi
+beli mata uang asing yen,Tabungan & Investasi
+bayar spaylater,"Utang, Cicilan & Keuangan"
+bayar gopaylater,"Utang, Cicilan & Keuangan"
+bayar kredivo,"Utang, Cicilan & Keuangan"
+bayar akulaku,"Utang, Cicilan & Keuangan"
+bayar indodana,"Utang, Cicilan & Keuangan"
+bayar atome,"Utang, Cicilan & Keuangan"
+bayar home credit,"Utang, Cicilan & Keuangan"
+bayar pinjol akulaku,"Utang, Cicilan & Keuangan"
+lunasin tagihan spaylater,"Utang, Cicilan & Keuangan"
+bayar cicilan kredivo hp,"Utang, Cicilan & Keuangan"
+bayar cicilan home credit elektronik,"Utang, Cicilan & Keuangan"
+bayar tagihan lazpaylater,"Utang, Cicilan & Keuangan"
+bayar cicilan motor adira,"Utang, Cicilan & Keuangan"
+bayar cicilan fif motor,"Utang, Cicilan & Keuangan"
+bayar cicilan baf motor,"Utang, Cicilan & Keuangan"
+bayar cicilan mobil acc,"Utang, Cicilan & Keuangan"
+bayar cicilan mobil taf,"Utang, Cicilan & Keuangan"
+bayar cicilan wom finance,"Utang, Cicilan & Keuangan"
+bayar cicilan kpr rumah,"Utang, Cicilan & Keuangan"
+bayar cicilan kta bank,"Utang, Cicilan & Keuangan"
+bayar angsuran kur bri,"Utang, Cicilan & Keuangan"
+bayar tagihan kartu kredit bca,"Utang, Cicilan & Keuangan"
+bayar tagihan kartu kredit bni,"Utang, Cicilan & Keuangan"
+bayar tagihan kartu kredit mandiri,"Utang, Cicilan & Keuangan"
+bayar cicilan koperasi kantor,"Utang, Cicilan & Keuangan"
+bayar pinjaman bank bulanan,"Utang, Cicilan & Keuangan"
+tebus barang gadai pegadaian,"Utang, Cicilan & Keuangan"
+bayar utang ke teman,"Utang, Cicilan & Keuangan"
+bayar hutang warung,"Utang, Cicilan & Keuangan"
+lunasin utang keluarga,"Utang, Cicilan & Keuangan"
+biaya admin bank bulanan,"Utang, Cicilan & Keuangan"
+biaya transfer antar bank,"Utang, Cicilan & Keuangan"
+biaya transfer bi fast,"Utang, Cicilan & Keuangan"
+biaya tarik tunai atm bersama,"Utang, Cicilan & Keuangan"
+biaya topup ewallet dana,"Utang, Cicilan & Keuangan"
+biaya topup ovo gopay,"Utang, Cicilan & Keuangan"
+biaya materai tempel,"Utang, Cicilan & Keuangan"
+beli ematerai dokumen,"Utang, Cicilan & Keuangan"
+biaya notaris perjanjian,"Utang, Cicilan & Keuangan"
+biaya denda telat bayar,"Utang, Cicilan & Keuangan"
+denda telat bayar tagihan,"Utang, Cicilan & Keuangan"
+bunga keterlambatan cicilan,"Utang, Cicilan & Keuangan"
+biaya iuran tahunan kartu kredit,"Utang, Cicilan & Keuangan"
+biaya cetak kartu debit baru,"Utang, Cicilan & Keuangan"
+bayar pajak penghasilan pph,"Utang, Cicilan & Keuangan"
+bayar pajak tahunan spt pph,"Utang, Cicilan & Keuangan"
+bayar asuransi jiwa prudential,"Utang, Cicilan & Keuangan"
+bayar premi asuransi allianz,"Utang, Cicilan & Keuangan"
+bayar asuransi manulife,"Utang, Cicilan & Keuangan"
+bayar premi asuransi axa mandiri,"Utang, Cicilan & Keuangan"
+bayar asuransi kendaraan mobil,"Utang, Cicilan & Keuangan"
+gajian kantor,Pemasukan
+terima gaji pokok,Pemasukan
+terima thr lebaran kantor,Pemasukan
+bonus tahunan perusahaan,Pemasukan
+bonus komisi penjualan,Pemasukan
+uang lembur proyek,Pemasukan
+tunjangan makan dan transport,Pemasukan
+insentif target bulanan,Pemasukan
+upah kerja harian,Pemasukan
+honor mengajar dosen tamu,Pemasukan
+honor pembicara seminar,Pemasukan
+gaji freelance desain,Pemasukan
+pembayaran proyek web freelance,Pemasukan
+fee jasa pembuatan aplikasi,Pemasukan
+fee jasa edit video,Pemasukan
+hasil jualan online shopee,Pemasukan
+hasil jualan tokopedia,Pemasukan
+omzet toko harian,Pemasukan
+pendapatan warung hari ini,Pemasukan
+jual barang bekas olx,Pemasukan
+jual hp bekas laku,Pemasukan
+jual laptop lama,Pemasukan
+komisi affiliate tiktok shop,Pemasukan
+komisi affiliate shopee,Pemasukan
+pendapatan adsense youtube,Pemasukan
+royalti buku masuk,Pemasukan
+dividen saham masuk,Pemasukan
+dividen saham bbca cair,Pemasukan
+kupon obligasi sbn cair,Pemasukan
+bunga deposito cair,Pemasukan
+bunga tabungan bulanan,Pemasukan
+profit jual saham,Pemasukan
+cuan jual emas,Pemasukan
+dapat beasiswa kuliah,Pemasukan
+pencairan beasiswa kip kuliah,Pemasukan
+beasiswa lpdp cair,Pemasukan
+terima uang saku dari ayah,Pemasukan
+angpao lebaran masuk,Pemasukan
+cashback gopay,Pemasukan
+cashback ovo transaksi,Pemasukan
+cashback kartu kredit,Pemasukan
+refund pembatalan pesanan shopee,Pemasukan
+refund tiket kereta batal,Pemasukan
+reimburse biaya perjalanan dinas,Pemasukan
+reimburse klaim berobat kantor,Pemasukan
+klaim asuransi kesehatan cair,Pemasukan
+hadiah menang lomba,Pemasukan
+terima uang sewa kosan,Pemasukan
+terima tip pelanggan,Pemasukan
+pengembalian utang dari teman,Pemasukan

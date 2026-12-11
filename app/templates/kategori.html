@@ -1,123 +1,78 @@
 {% extends "base.html" %}
-{% block title %}Kelola Kategori Personal — KeuanganPrediktif{% endblock %}
+{% block title %}Kelola Kategori — KeuanganPrediktif{% endblock %}
 
 {% block content %}
-<div class="topbar-context">
-  <div>
-    <h3 class="fw-bold mb-1" data-hero-words>Kelola Kategori Personal</h3>
-    <p class="text-secondary small mb-0" data-hero-words>
-      Kategori bawaan sistem terkunci untuk konsistensi model NLP; tambahkan kategori personal sesuai kebutuhan Anda.
-    </p>
-  </div>
-</div>
-
 <div class="row g-4">
-  <!-- Daftar Kategori (Kiri) -->
-  <div class="col-12 col-lg-7 d-flex flex-column gap-4">
-    <section class="glass-card p-4" data-hero-card>
-      <h6 class="fw-bold mb-3">Kategori Bawaan Sistem</h6>
-      <div class="d-flex flex-column gap-2">
-        {% for k in kategori_bawaan %}
-        <div class="glass-card-soft px-3 py-2 d-flex align-items-center justify-content-between">
-          <div>
-            <span class="fw-semibold small">{{ k.nama_kategori }}</span>
-            <span class="badge bg-light text-secondary border ms-2 text-capitalize">{{ k.jenis_default }}</span>
-          </div>
-          <span class="badge bg-light text-muted border"><i class="bi bi-lock-fill me-1"></i>Terkunci</span>
-        </div>
-        {% endfor %}
-      </div>
-    </section>
+  <div class="col-lg-4">
+    <div class="glass-card p-4">
+      <h5 class="fw-bold mb-1">Tambah Kategori Personal</h5>
+      <p class="small text-secondary mb-3">Buat kategori khusus sesuai kebiasaan pengeluaran atau pemasukan Anda.</p>
 
-    <section class="glass-card p-4" data-scroll-reveal>
-      <h6 class="fw-bold mb-3">Kategori Custom Anda</h6>
-      {% if kategori_kustom %}
-      <div class="d-flex flex-column gap-2">
-        {% for k in kategori_kustom %}
-        {% set jumlah_pakai = pemakaian_counts.get(k.id_kategori, 0) %}
-        <div class="glass-card-soft px-3 py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <div>
-            <span class="fw-semibold small">{{ k.nama_kategori }}</span>
-            <span class="badge bg-light text-secondary border ms-2 text-capitalize">{{ k.jenis_default }}</span>
-            {% if jumlah_pakai > 0 %}
-              <span class="text-muted ms-2" style="font-size:0.75rem;">({{ jumlah_pakai }} transaksi aktif)</span>
-            {% endif %}
-          </div>
-          <div class="d-flex gap-2">
-            <button type="button" class="btn btn-glass btn-sm py-0 px-2"
-                    data-bs-toggle="modal" data-bs-target="#editKat-{{ k.id_kategori }}">
-              Edit
-            </button>
-            <form method="POST" action="{{ url_for('auth_kategori.hapus_kategori', id_kategori=k.id_kategori) }}"
-                  onsubmit="return confirm('Hapus kategori {{ k.nama_kategori }}?');">
-              <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2"
-                      {% if jumlah_pakai > 0 %}title="Kategori sedang dipakai transaksi aktif"{% endif %}>
-                Hapus
-              </button>
-            </form>
-          </div>
+      <form method="POST" action="{{ url_for('auth_kategori.kategori') }}">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Nama Kategori</label>
+          <input type="text" name="nama_kategori" class="form-control glass-input" placeholder="Contoh: Skincare / Tabungan Liburan" required>
         </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Jenis Default</label>
+          <select name="jenis_default" class="form-select glass-input" required>
+            <option value="pengeluaran">Pengeluaran</option>
+            <option value="pemasukan">Pemasukan</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 fw-semibold">
+          <i class="bi bi-tag-fill me-1"></i> Tambah Kategori
+        </button>
+      </form>
+    </div>
+  </div>
 
-        <!-- Modal Edit Kategori -->
-        <div class="modal fade" id="editKat-{{ k.id_kategori }}" tabindex="-1">
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content glass-card border-0 p-2">
-              <form method="POST" action="{{ url_for('auth_kategori.ubah_kategori', id_kategori=k.id_kategori) }}">
-                <div class="modal-header border-0">
-                  <h6 class="modal-title fw-bold">Ubah Kategori Personal</h6>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                  <div class="mb-3">
-                    <label class="form-label small fw-semibold">Nama Kategori</label>
-                    <input type="text" class="form-control" name="nama_kategori" value="{{ k.nama_kategori }}" required />
-                  </div>
-                  <div class="mb-2">
-                    <label class="form-label small fw-semibold">Jenis Arus Kas</label>
-                    <select class="form-select" name="jenis_default" required>
-                      <option value="pengeluaran" {% if k.jenis_default == 'pengeluaran' %}selected{% endif %}>Pengeluaran</option>
-                      <option value="pemasukan" {% if k.jenis_default == 'pemasukan' %}selected{% endif %}>Pemasukan</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="modal-footer border-0">
-                  <button type="button" class="btn btn-glass btn-sm" data-bs-dismiss="modal">Batal</button>
-                  <button type="submit" class="btn btn-ink btn-sm">Simpan</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
+  <div class="col-lg-8 d-flex flex-column gap-4">
+    <div class="glass-card p-4">
+      <h5 class="fw-bold mb-3">Kategori Personal Anda</h5>
+      {% if kategori_personal %}
+      <div class="table-responsive">
+        <table class="table table-borderless align-middle mb-0 table-glass">
+          <thead>
+            <tr class="small text-secondary border-bottom">
+              <th>Nama Kategori</th>
+              <th>Jenis</th>
+              <th class="text-end">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for kat in kategori_personal %}
+            <tr class="border-bottom">
+              <td class="fw-semibold small">{{ kat.nama_kategori }}</td>
+              <td><span class="cat-pill-glass">{{ kat.jenis_default|capitalize }}</span></td>
+              <td class="text-end">
+                <form method="POST" action="{{ url_for('auth_kategori.hapus_kategori', id_kategori=kat.id_kategori) }}" class="d-inline">
+                  <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Hapus kategori ini?')">
+                    Hapus
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
       {% else %}
-        <p class="text-muted small mb-0">Belum ada kategori personal. Tambahkan melalui form di sebelah kanan.</p>
+      <p class="small text-secondary mb-0">Anda belum menambahkan kategori personal. Gunakan formulir di samping untuk membuatnya.</p>
       {% endif %}
-    </section>
-  </div>
+    </div>
 
-  <!-- Form Tambah Kategori (Kanan) -->
-  <div class="col-12 col-lg-5">
-    <div class="glass-card glass-card-interactive p-4" data-hero-card>
-      <h5 class="fw-bold mb-3">Tambah Kategori Personal</h5>
-      <form method="POST" action="{{ url_for('auth_kategori.kelola_kategori') }}">
-        <div class="mb-3">
-          <label for="nama_kategori" class="form-label small fw-semibold">Nama Kategori</label>
-          <input type="text" class="form-control" id="nama_kategori" name="nama_kategori" required placeholder="Misal: Tabungan Darurat / Jajan Kopi" />
-        </div>
-        <div class="mb-4">
-          <label class="form-label small fw-semibold d-block">Jenis Kategori</label>
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="jenis_default" id="jenisKeluar" value="pengeluaran" checked />
-            <label class="form-check-label small" for="jenisKeluar">Pengeluaran</label>
-          </div>
-          <div class="form-check form-check-inline">
-            <input class="form-check-input" type="radio" name="jenis_default" id="jenisMasuk" value="pemasukan" />
-            <label class="form-check-label small" for="jenisMasuk">Pemasukan</label>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-ink w-100 py-2">Simpan Kategori</button>
-      </form>
+    <div class="glass-card p-4">
+      <h5 class="fw-bold mb-3">Kategori Bawaan Sistem (Terhubung NLP)</h5>
+      <div class="d-flex flex-wrap gap-2">
+        {% for kat in kategori_bawaan %}
+        <span class="glass-pill">
+          <i class="bi bi-lock-fill text-secondary me-1"></i>
+          {{ kat.nama_kategori }}
+          <span class="text-secondary small">({{ kat.jenis_default }})</span>
+        </span>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </div>

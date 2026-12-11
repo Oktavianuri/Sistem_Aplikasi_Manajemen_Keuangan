@@ -1,7 +1,8 @@
-"""Data Science Service Layer (NLP Auto-Kategorisasi, Deteksi Anomali, Forecasting)."""
+"""Data Science Service Layer (NLP Auto-Kategorisasi, Deteksi Anomali, Forecasting) — Versi Perbaikan."""
 
 import calendar
 from datetime import date, datetime
+from functools import wraps
 from pathlib import Path
 from typing import Any
 
@@ -9,22 +10,49 @@ import joblib
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from sklearn.pipeline import FeatureUnion
 
 from app.services.text_utils import bersihkan_teks
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_MODEL_PATH = ROOT_DIR / "ml_models" / "nlp_pipeline.joblib"
 
+KATEGORI_PEMASUKAN = {"Pemasukan"}
+LOW_CONFIDENCE_THRESHOLD = 0.45
+
+
+class _ClassOrInstanceMethod:
+    """Descriptor agar method bisa dipanggil baik via kelas (AnalitikService.fn) maupun instance (svc.fn)."""
+
+    def __init__(self, func):
+        self.func = func
+
+    def __get__(self, instance, owner):
+        target = instance if instance is not None else owner._get_default_instance()
+
+        @wraps(self.func)
+        def wrapper(*args, **kwargs):
+            return self.func(target, *args, **kwargs)
+
+        return wrapper
+
 
 class AnalitikService:
-    """Layanan analitik stateless yang terhubung langsung ke backend Flask."""
+    """Layanan analitik yang mendukung pemanggilan kelas (dashboard.py) maupun instance (test/service)."""
 
     MIN_TRANSAKSI_ANOMALI = 5
     MIN_HARI_FORECASTING = 3
+    _default_instance: "AnalitikService | None" = None
 
     def __init__(self, model_path: str | Path | None = None) -> None:
         self.model_path = Path(model_path) if model_path else DEFAULT_MODEL_PATH
         self.model_nlp = self._load_model()
+
+    @classmethod
+    def _get_default_instance(cls) -> "AnalitikService":
+        if cls._default_instance is None:
+            cls._default_instance = cls()
+        return cls._default_instance
 
     def _load_model(self):
         if self.model_path.exists():
@@ -60,6 +88,7 @@ class AnalitikService:
                 hasil.append((teks, str(kat)))
         return hasil
 
+    @_ClassOrInstanceMethod
     def prediksiKategoriNLP(
         self,
         deskripsi: str,
@@ -76,9 +105,11 @@ class AnalitikService:
                 "kategori": kategori_default,
                 "confidence": 0.0,
                 "sumber": "fallback",
+                "is_low_confidence": True,
+                "top_k": [],
             }
 
-        # [NOTE: Penyesuaian Note Dosen - Lapis 1: Adaptasi pola kategori dari histori terkonfirmasi milik user.]
+        # Lapis 1: Adaptasi pola kategori dari histori terkonfirmasi milik user (exact + TF-IDF word/char cosine)
         if riwayat_user:
             pasangan = self._ekstrak_item_riwayat_nlp(riwayat_user, jenis_transaksi)
             if pasangan:
@@ -92,21 +123,47 @@ class AnalitikService:
                         "kategori": kat_terpilih,
                         "confidence": 0.99,
                         "sumber": "personal_user",
+                        "is_low_confidence": False,
+                        "top_k": [{"kategori": kat_terpilih, "confidence": 0.99}],
                     }
 
                 if len(pasangan) >= 3:
                     korpus = [t for t, _ in pasangan]
                     labels = [k for _, k in pasangan]
-                    vec = TfidfVectorizer(ngram_range=(1, 2))
+                    vec = FeatureUnion(
+                        [
+                            ("word", TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)),
+                            (
+                                "char",
+                                TfidfVectorizer(
+                                    analyzer="char_wb",
+                                    ngram_range=(3, 5),
+                                    sublinear_tf=True,
+                                ),
+                            ),
+                        ]
+                    )
                     mat = vec.fit_transform(korpus + [teks_bersih])
                     sims = cosine_similarity(mat[-1], mat[:-1]).flatten()
-                    idx_terbaik = int(np.argmax(sims))
-                    skor_terbaik = float(sims[idx_terbaik])
-                    if skor_terbaik >= 0.70:
+                    kandidat_cocok = [
+                        (labels[i], float(sims[i]))
+                        for i in range(len(sims))
+                        if float(sims[i]) >= 0.70
+                    ]
+                    if kandidat_cocok:
+                        skor_per_kat: dict[str, float] = {}
+                        max_per_kat: dict[str, float] = {}
+                        for lbl, sc in kandidat_cocok:
+                            skor_per_kat[lbl] = skor_per_kat.get(lbl, 0.0) + sc
+                            max_per_kat[lbl] = max(max_per_kat.get(lbl, 0.0), sc)
+                        kat_terpilih = max(skor_per_kat, key=skor_per_kat.get)
+                        conf = round(min(0.99, max_per_kat[kat_terpilih]), 2)
                         return {
-                            "kategori": labels[idx_terbaik],
-                            "confidence": round(min(0.99, skor_terbaik), 2),
+                            "kategori": kat_terpilih,
+                            "confidence": conf,
                             "sumber": "personal_user",
+                            "is_low_confidence": False,
+                            "top_k": [{"kategori": kat_terpilih, "confidence": conf}],
                         }
 
         # Lapis 2: Model global .joblib yang dimuat di memori
@@ -118,22 +175,47 @@ class AnalitikService:
                 "kategori": kategori_default,
                 "confidence": 0.0,
                 "sumber": "fallback",
+                "is_low_confidence": True,
+                "top_k": [],
             }
 
         probs = self.model_nlp.predict_proba([teks_bersih])[0]
         classes = list(self.model_nlp.classes_)
+        kandidat = list(zip(classes, [float(p) for p in probs]))
 
-        kandidat = list(zip(classes, probs))
         if jenis_transaksi == "pemasukan":
-            return {"kategori": "Pemasukan", "confidence": 0.95, "sumber": "global_model"}
-        if jenis_transaksi == "pengeluaran":
-            kandidat = [(c, p) for c, p in kandidat if c != "Pemasukan"]
+            kandidat_masuk = [(c, p) for c, p in kandidat if c in KATEGORI_PEMASUKAN]
+            if len(kandidat_masuk) <= 1:
+                return {
+                    "kategori": "Pemasukan",
+                    "confidence": 0.95,
+                    "sumber": "global_model",
+                    "is_low_confidence": False,
+                    "top_k": [{"kategori": "Pemasukan", "confidence": 0.95}],
+                }
+            kandidat = kandidat_masuk
+        elif jenis_transaksi == "pengeluaran":
+            kandidat = [(c, p) for c, p in kandidat if c not in KATEGORI_PEMASUKAN]
 
-        label_terbaik, prob_terbaik = max(kandidat, key=lambda x: x[1])
+        # Renormalisasi probabilitas pada himpunan kelas yang valid agar skor confidence terkalibrasi jujur
+        total_prob = sum(p for _, p in kandidat)
+        if total_prob > 0:
+            kandidat = [(c, p / total_prob) for c, p in kandidat]
+
+        kandidat.sort(key=lambda x: x[1], reverse=True)
+        label_terbaik, prob_terbaik = kandidat[0]
+        conf_akhir = round(float(prob_terbaik), 2)
+        top_k = [
+            {"kategori": str(c), "confidence": round(float(p), 2)}
+            for c, p in kandidat[:3]
+        ]
+
         return {
             "kategori": str(label_terbaik),
-            "confidence": round(float(prob_terbaik), 2),
+            "confidence": conf_akhir,
             "sumber": "global_model",
+            "is_low_confidence": bool(conf_akhir < LOW_CONFIDENCE_THRESHOLD),
+            "top_k": top_k,
         }
 
     # ------------------------------------------------------------------
@@ -175,6 +257,7 @@ class AnalitikService:
 
         return semua_pengeluaran, kategori_pengeluaran
 
+    @_ClassOrInstanceMethod
     def evaluasi_anomali_detail(
         self,
         riwayat: list[Any],
@@ -187,7 +270,6 @@ class AnalitikService:
             riwayat, kategori_konteks
         )
 
-        # [NOTE: Penyesuaian Note Dosen - Segmentasi anomali per user + per kategori hasil NLP.]
         if len(kategori_pengeluaran) >= self.MIN_TRANSAKSI_ANOMALI:
             sampel = np.array(kategori_pengeluaran, dtype=float)
             basis = f"per_user_kategori:{kategori_konteks}"
@@ -212,7 +294,6 @@ class AnalitikService:
         iqr = q3 - q1
 
         batas_iqr = q3 + 1.5 * iqr
-        # Guard agar data seragam (IQR=0) tidak menandai fluktuasi kecil sebagai anomali
         batas_wajar = max(batas_iqr, median * 1.5) if iqr > 0 else median * 1.5
 
         mad = float(np.median(np.abs(sampel - median)))
@@ -248,6 +329,7 @@ class AnalitikService:
             "alasan": alasan,
         }
 
+    @_ClassOrInstanceMethod
     def deteksiAnomali(
         self,
         riwayat: list[Any],
@@ -287,6 +369,7 @@ class AnalitikService:
                 parsed.append((tgl, jenis, nominal))
         return parsed
 
+    @_ClassOrInstanceMethod
     def hitungPrediksiSaldo(
         self, riwayat: list[Any], tanggal_referensi: date | None = None
     ) -> dict[str, Any]:
@@ -295,7 +378,6 @@ class AnalitikService:
         transaksi_valid = self._parse_transaksi_for_forecast(riwayat)
 
         if transaksi_valid:
-            # Gunakan bulan dari data yang diteruskan bila berbeda dengan today (untuk filter periode)
             sample_date = transaksi_valid[0][0]
             tahun_periode, bulan_periode = sample_date.year, sample_date.month
         else:
@@ -330,26 +412,29 @@ class AnalitikService:
         saldo_aktual = total_pemasukan - total_pengeluaran
         jumlah_hari_aktif = len(hari_unik)
 
-        # Deret saldo kumulatif harian sampai hari berjalan (hari tanpa transaksi diisi 0)
         saldo_kumulatif: list[float] = []
         running = 0.0
         for d in range(1, hari_berjalan + 1):
             running += float(pemasukan_harian[d] - pengeluaran_harian[d])
             saldo_kumulatif.append(round(running, 2))
 
-        labels = [f"Tgl {d}" for d in range(1, total_hari_bulan + 1)]
+        singkatan_bulan = date(tahun_periode, bulan_periode, 1).strftime("%b")
+        labels = [f"{d} {singkatan_bulan}" for d in range(1, total_hari_bulan + 1)]
 
-        # Cek batas minimum cold-start (< 3 hari transaksi aktif)
         if jumlah_hari_aktif < self.MIN_HARI_FORECASTING:
             aktual_chart = saldo_kumulatif + [None] * (total_hari_bulan - hari_berjalan)
+            kosong_chart = [None] * total_hari_bulan
             return {
                 "is_cold_start": True,
                 "jumlah_hari_aktif": jumlah_hari_aktif,
                 "total_pemasukan": round(total_pemasukan, 2),
                 "total_pengeluaran": round(total_pengeluaran, 2),
                 "saldo_aktual": round(saldo_aktual, 2),
+                "prediksi_saldo_akhir": round(saldo_aktual, 2),
                 "proyeksi_saldo_akhir": None,
+                "burn_rate": 0.0,
                 "burn_rate_harian": 0.0,
+                "saran_belanja_harian": 0.0,
                 "batas_belanja_harian": 0.0,
                 "status_risiko": "Belum Cukup Data",
                 "estimasi_hari_habis": None,
@@ -357,16 +442,18 @@ class AnalitikService:
                     f"Baru tercatat {jumlah_hari_aktif} hari transaksi aktif "
                     f"(minimal {self.MIN_HARI_FORECASTING} hari untuk proyeksi saldo)."
                 ),
+                "chart_labels": labels,
+                "chart_aktual": aktual_chart,
+                "chart_prediksi": kosong_chart,
                 "chart_data": {
                     "labels": labels,
                     "aktual": aktual_chart,
-                    "proyeksi": [None] * total_hari_bulan,
-                    "hemat": [None] * total_hari_bulan,
+                    "proyeksi": kosong_chart,
+                    "hemat": kosong_chart,
                     "hari_berjalan": hari_berjalan,
                 },
             }
 
-        # Hitung laju pengeluaran harian (kombinasi rata-rata berjalan & bobot 7 hari terakhir + regresi linear)
         avg_burn_rate = total_pengeluaran / max(hari_berjalan, 1)
         recent_window = pengeluaran_harian[max(1, hari_berjalan - 6) : hari_berjalan + 1]
         recent_burn_rate = float(np.mean(recent_window))
@@ -386,7 +473,6 @@ class AnalitikService:
         sisa_hari = max(0, total_hari_bulan - hari_berjalan)
         proyeksi_saldo_akhir = round(saldo_aktual - (burn_rate_efektif * sisa_hari), 2)
 
-        # Hitung perkiraan tanggal saldo habis bila negatif/menuju nol sebelum akhir bulan
         estimasi_hari_habis = None
         if saldo_aktual <= 0:
             estimasi_hari_habis = hari_berjalan
@@ -397,7 +483,6 @@ class AnalitikService:
                     total_hari_bulan, int(np.ceil(hari_berjalan + hari_tahan))
                 )
 
-        # Klasifikasi status risiko mengacu pada Tabel 2.5 & Tabel 3.1
         if (
             proyeksi_saldo_akhir < 0
             or saldo_aktual <= 0
@@ -436,7 +521,6 @@ class AnalitikService:
             else round(max(0.0, saldo_aktual), 2)
         )
 
-        # Bangun data grafik Chart.js (historis solid + proyeksi & skenario hemat putus-putus)
         aktual_chart = saldo_kumulatif + [None] * sisa_hari
         proyeksi_chart: list[float | None] = [None] * total_hari_bulan
         hemat_chart: list[float | None] = [None] * total_hari_bulan
@@ -459,12 +543,18 @@ class AnalitikService:
             "total_pemasukan": round(total_pemasukan, 2),
             "total_pengeluaran": round(total_pengeluaran, 2),
             "saldo_aktual": round(saldo_aktual, 2),
+            "prediksi_saldo_akhir": proyeksi_saldo_akhir,
             "proyeksi_saldo_akhir": proyeksi_saldo_akhir,
+            "burn_rate": burn_rate_efektif,
             "burn_rate_harian": burn_rate_efektif,
+            "saran_belanja_harian": batas_belanja_harian,
             "batas_belanja_harian": batas_belanja_harian,
             "status_risiko": status_risiko,
             "estimasi_hari_habis": estimasi_hari_habis,
             "pesan_status": pesan_status,
+            "chart_labels": labels,
+            "chart_aktual": aktual_chart,
+            "chart_prediksi": proyeksi_chart,
             "chart_data": {
                 "labels": labels,
                 "aktual": aktual_chart,

@@ -1,109 +1,126 @@
 {% extends "base.html" %}
-{% block title %}Arsip Laporan Bulanan — KeuanganPrediktif{% endblock %}
+{% block title %}Laporan Bulanan — KeuanganPrediktif{% endblock %}
 
 {% block content %}
-<div class="topbar-context">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
   <div>
-    <h3 class="fw-bold mb-1" data-hero-words>Arsip Laporan Bulanan</h3>
-    <p class="text-secondary small mb-0" data-hero-words>
-      Rekapitulasi performa keuangan bulanan otomatis (APScheduler) beserta ekspor dokumen CSV &amp; PDF.
-    </p>
+    <h4 class="fw-bold m-0">Arsip &amp; Rekap Laporan Bulanan</h4>
+    <p class="small text-secondary mb-0">Periode aktif: <strong>{{ periode_aktif }}</strong></p>
   </div>
-
   <div class="d-flex flex-wrap align-items-center gap-2">
-    <form method="GET" action="{{ url_for('tiket_laporan.laporan') }}" class="d-flex align-items-center gap-2">
-      <select name="periode" class="form-select form-select-sm" onchange="this.form.submit()">
-        {% for p in daftar_periode %}
-          <option value="{{ p }}" {% if p == periode_aktif %}selected{% endif %}>{{ p }}</option>
-        {% endfor %}
-      </select>
+    <form method="GET" action="{{ url_for('tiket_laporan.laporan') }}" class="d-flex gap-2">
+      <input type="month" name="periode" value="{{ periode_aktif }}" class="form-control form-control-sm glass-input">
+      <button type="submit" class="btn btn-primary btn-sm rounded-pill px-3 fw-semibold">Tampilkan</button>
     </form>
-    <form method="POST" action="{{ url_for('tiket_laporan.trigger_rekap_manual') }}">
-      <input type="hidden" name="periode" value="{{ periode_aktif }}" />
-      <button type="submit" class="btn btn-glass btn-sm">
-        <i class="bi bi-arrow-clockwise me-1"></i>Perbarui Rekap
+    <form method="POST" action="{{ url_for('tiket_laporan.buat_rekap') }}">
+      <input type="hidden" name="periode" value="{{ periode_aktif }}">
+      <button type="submit" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold">
+        <i class="bi bi-archive me-1"></i> Simpan Arsip
       </button>
     </form>
-    <a href="{{ url_for('tiket_laporan.ekspor_pdf', periode=periode_aktif) }}" class="btn btn-outline-danger btn-sm">
-      <i class="bi bi-file-earmark-pdf me-1"></i>Ekspor PDF
+    <a href="{{ url_for('tiket_laporan.export_csv', periode=periode_aktif) }}" class="btn btn-outline-success btn-sm rounded-pill px-3 fw-semibold">
+      <i class="bi bi-filetype-csv me-1"></i> Unduh CSV
     </a>
-    <a href="{{ url_for('tiket_laporan.ekspor_csv', periode=periode_aktif) }}" class="btn btn-outline-success btn-sm">
-      <i class="bi bi-file-earmark-spreadsheet me-1"></i>Ekspor CSV
-    </a>
+    <button type="button" onclick="window.print()" class="btn btn-outline-dark btn-sm rounded-pill px-3 fw-semibold">
+      <i class="bi bi-printer me-1"></i> Cetak PDF
+    </button>
   </div>
 </div>
 
-<!-- 4 Kartu Summary Laporan Bulanan -->
 <div class="row g-3 mb-4">
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3" data-hero-card>
-      <div class="kpi-label">Total Pemasukan</div>
-      <div class="kpi-value">{{ arsip.total_pemasukan|rupiah }}</div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="glass-card p-3 h-100">
+      <div class="small text-secondary mb-1">Total Pemasukan</div>
+      <div class="fs-5 fw-bold text-success">Rp {{ "{:,.0f}".format(total_pemasukan).replace(",", ".") }}</div>
     </div>
   </div>
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3" data-hero-card>
-      <div class="kpi-label">Total Pengeluaran</div>
-      <div class="kpi-value">{{ arsip.total_pengeluaran|rupiah }}</div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="glass-card p-3 h-100">
+      <div class="small text-secondary mb-1">Total Pengeluaran</div>
+      <div class="fs-5 fw-bold text-danger">Rp {{ "{:,.0f}".format(total_pengeluaran).replace(",", ".") }}</div>
     </div>
   </div>
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3" data-hero-card>
-      <div class="kpi-label">Saldo Akhir</div>
-      <div class="kpi-value">{{ arsip.saldo_akhir|rupiah }}</div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="glass-card p-3 h-100">
+      <div class="small text-secondary mb-1">Saldo Akhir Periode</div>
+      <div class="fs-5 fw-bold">Rp {{ "{:,.0f}".format(saldo_akhir).replace(",", ".") }}</div>
     </div>
   </div>
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3" data-hero-card>
-      <div class="kpi-label">Transaksi Anomali</div>
-      <div class="kpi-value">{{ arsip.jumlah_anomali }} Transaksi</div>
-      <div class="text-muted small mt-1">Dicetak: {{ arsip.tanggal_cetak.strftime('%d %b %Y') }}</div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="glass-card p-3 h-100">
+      <div class="small text-secondary mb-1">Jumlah Anomali</div>
+      <div class="fs-5 fw-bold">{{ jumlah_anomali }} transaksi</div>
     </div>
   </div>
 </div>
 
-<!-- Rincian Transaksi Periode Terpilih -->
-<section class="glass-card p-4" data-scroll-reveal>
-  <h5 class="fw-bold mb-3">Rincian Transaksi Periode {{ periode_aktif }}</h5>
-  {% if transaksi_list %}
-    <div class="table-responsive">
-      <table class="table table-glass small mb-0">
-        <thead>
-          <tr class="text-muted">
-            <th>Tanggal</th>
-            <th>Jenis</th>
-            <th>Kategori</th>
-            <th>Deskripsi</th>
-            <th class="text-end">Nominal</th>
-            <th class="text-center">Anomali</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for t in transaksi_list %}
-          <tr>
-            <td class="text-nowrap">{{ t.tanggal.strftime('%d %b %Y') }}</td>
-            <td class="text-capitalize">{{ t.jenis_transaksi }}</td>
-            <td>{{ t.kategori.nama_kategori if t.kategori else '-' }}</td>
-            <td>{{ t.deskripsi }}</td>
-            <td class="text-end text-nowrap fw-semibold">{{ t.nominal|rupiah }}</td>
-            <td class="text-center">
-              {% if t.is_anomali %}
-                <span class="pill-status pill-kritis py-0 px-2" style="font-size:0.72rem;">Anomali</span>
-              {% else %}
-                <span class="text-muted">Normal</span>
-              {% endif %}
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="glass-card p-4">
+      <h6 class="fw-bold mb-3">Rincian Transaksi Periode {{ periode_aktif }}</h6>
+      <div class="table-responsive">
+        <table class="table table-borderless align-middle mb-0 table-glass">
+          <thead>
+            <tr class="small text-secondary border-bottom">
+              <th>Tanggal</th>
+              <th>Deskripsi</th>
+              <th>Kategori</th>
+              <th class="text-end">Nominal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for t in trx_periode %}
+            <tr class="border-bottom">
+              <td class="small">{{ t.tanggal.strftime('%d %b') }}</td>
+              <td class="small fw-semibold">{{ t.deskripsi }}</td>
+              <td><span class="cat-pill-glass">{{ t.kategori.nama_kategori if t.kategori else 'Umum' }}</span></td>
+              <td class="text-end small fw-bold {% if t.jenis_transaksi == 'pemasukan' %}text-success{% endif %}">
+                {% if t.jenis_transaksi == 'pemasukan' %}+{% else %}-{% endif %}Rp {{ "{:,.0f}".format(t.nominal).replace(",", ".") }}
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="4" class="text-center small text-secondary py-3">Tidak ada transaksi pada periode ini.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
-  {% else %}
-    <div class="glass-card-soft p-4 text-center">
-      <p class="text-muted small mb-0">
-        Tidak ada transaksi tercatat pada periode {{ periode_aktif }} (Rekap tersimpan dengan nilai nihil).
-      </p>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="glass-card p-4">
+      <h6 class="fw-bold mb-3">Riwayat Arsip Tersimpan</h6>
+      <div class="table-responsive">
+        <table class="table table-borderless align-middle mb-0 table-glass">
+          <thead>
+            <tr class="small text-secondary border-bottom">
+              <th>Periode</th>
+              <th class="text-end">Saldo Akhir</th>
+              <th class="text-center">Anomali</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for arsip in arsip_list %}
+            <tr class="border-bottom">
+              <td class="small fw-semibold">
+                <a href="{{ url_for('tiket_laporan.laporan', periode=arsip.periode_bulan) }}" class="text-decoration-none">
+                  {{ arsip.periode_bulan }}
+                </a>
+              </td>
+              <td class="text-end small fw-bold">Rp {{ "{:,.0f}".format(arsip.saldo_akhir).replace(",", ".") }}</td>
+              <td class="text-center small">{{ arsip.jumlah_anomali }}</td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="3" class="text-center small text-secondary py-3">Belum ada arsip tersimpan. Klik "Simpan Arsip".</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
-  {% endif %}
-</section>
+  </div>
+</div>
 {% endblock %}

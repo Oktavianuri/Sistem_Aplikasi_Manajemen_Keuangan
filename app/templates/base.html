@@ -1,152 +1,87 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}KeuanganPrediktif{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-  {% if current_user.is_authenticated %}
-  <div class="app-shell">
-    <!-- Sidebar Desktop Tunggal (Anti-Navigasi Ganda) -->
-    <aside class="app-sidebar">
-      <a href="{{ url_for('auth_kategori.index') }}" class="brand-mark">
-        <span class="brand-dot">KP</span>
-        <span>KeuanganPrediktif</span>
-      </a>
+<body class="p-2 p-md-3">
+  {% set jml_tiket = jumlah_tiket_baru|default(0) %}
+  <div class="container-xxl px-0">
+    <div class="app-glass-shell d-flex flex-column">
+      <nav class="glass-navbar d-flex align-items-center justify-content-between">
+        <a href="{{ url_for('auth_kategori.index') }}" class="brand-title">
+          <strong>Keuangan</strong><span class="fw-normal">Prediktif</span>
+        </a>
 
-      <nav class="nav-rail">
-        {% if current_user.tipe_pengguna == 'user' %}
-        <a href="{{ url_for('dashboard.index') }}" class="nav-rail-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}">
-          <i class="bi bi-grid-1x2"></i> <span>Dashboard</span>
-        </a>
-        <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="nav-rail-link {% if request.endpoint and request.endpoint.startswith('transaksi.') %}active{% endif %}">
-          <i class="bi bi-arrow-left-right"></i> <span>Transaksi</span>
-        </a>
-        <a href="{{ url_for('auth_kategori.kelola_kategori') }}" class="nav-rail-link {% if request.endpoint in ('auth_kategori.kelola_kategori', 'auth_kategori.ubah_kategori', 'auth_kategori.hapus_kategori') %}active{% endif %}">
-          <i class="bi bi-tags"></i> <span>Kategori</span>
-        </a>
-        <a href="{{ url_for('tiket_laporan.laporan') }}" class="nav-rail-link {% if request.endpoint and request.endpoint.startswith('tiket_laporan.laporan') or request.endpoint in ('tiket_laporan.ekspor_csv', 'tiket_laporan.ekspor_pdf') %}active{% endif %}">
-          <i class="bi bi-file-earmark-bar-graph"></i> <span>Laporan</span>
-        </a>
-        <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link {% if request.endpoint == 'tiket_laporan.keluhan' %}active{% endif %}">
-          <i class="bi bi-chat-square-text"></i> <span>Keluhan</span>
-        </a>
-        {% elif current_user.tipe_pengguna == 'cs' %}
-        <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link active">
-          <i class="bi bi-headset"></i> <span>Antrean Keluhan CS</span>
-        </a>
-        {% elif current_user.tipe_pengguna == 'admin' %}
-        <a href="{{ url_for('auth_kategori.admin_pengguna') }}" class="nav-rail-link {% if request.endpoint == 'auth_kategori.admin_pengguna' %}active{% endif %}">
-          <i class="bi bi-shield-lock"></i> <span>Panel Admin</span>
-        </a>
-        <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link {% if request.endpoint == 'tiket_laporan.keluhan' %}active{% endif %}">
-          <i class="bi bi-headset"></i> <span>Pantau Keluhan</span>
-        </a>
+        {% if current_user.is_authenticated %}
+        <div class="d-none d-lg-flex align-items-center gap-4">
+          <a href="/dashboard" class="top-nav-link {% if request.path.startswith('/dashboard') %}active{% endif %}">Dashboard</a>
+          <a href="/transaksi" class="top-nav-link {% if request.path.startswith('/transaksi') %}active{% endif %}">Transaksi</a>
+          <a href="/kategori" class="top-nav-link {% if request.path.startswith('/kategori') %}active{% endif %}">Kategori</a>
+          <a href="/laporan" class="top-nav-link {% if request.path.startswith('/laporan') %}active{% endif %}">Laporan</a>
+          <a href="/keluhan" class="top-nav-link {% if request.path.startswith('/keluhan') %}active{% endif %}">
+            Keluhan
+            {% if jml_tiket > 0 %}
+              <span class="badge text-bg-danger rounded-pill ms-1">{{ jml_tiket }}</span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-circle" title="{{ current_user.nama_lengkap }}">
+            {{ current_user.nama_lengkap[0]|upper if current_user.nama_lengkap else 'U' }}
+          </div>
+          <a href="{{ '/keluhan' if current_user.tipe_pengguna in ('admin', 'cs') else '#panel-anomali' }}" class="text-dark fs-5 text-decoration-none position-relative" title="Notifikasi">
+            <i class="bi bi-bell"></i>
+            {% if jml_tiket > 0 %}
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
+                {{ jml_tiket }}
+              </span>
+            {% endif %}
+          </a>
+        </div>
+        {% else %}
+        <span class="glass-pill small"><i class="bi bi-shield-lock me-1 text-primary"></i> Analitik Keuangan Pribadi</span>
         {% endif %}
       </nav>
 
-      <div class="sidebar-footer">
-        <div class="d-flex align-items-center gap-2 mb-3 px-2">
-          <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center fw-bold text-dark" style="width:36px;height:36px;">
-            {{ current_user.nama_lengkap[:1]|upper }}
+      <div class="d-flex flex-grow-1">
+        {% if current_user.is_authenticated %}
+        <aside class="glass-sidebar">
+          <a href="/dashboard" class="sidebar-icon-btn {% if request.path.startswith('/dashboard') %}active{% endif %}" title="Dashboard"><i class="bi bi-grid-1x2-fill"></i></a>
+          <a href="/transaksi" class="sidebar-icon-btn {% if request.path.startswith('/transaksi') %}active{% endif %}" title="Transaksi"><i class="bi bi-receipt"></i></a>
+          <a href="/kategori" class="sidebar-icon-btn {% if request.path.startswith('/kategori') %}active{% endif %}" title="Kategori"><i class="bi bi-tags"></i></a>
+          <a href="/laporan" class="sidebar-icon-btn {% if request.path.startswith('/laporan') %}active{% endif %}" title="Laporan"><i class="bi bi-file-earmark-bar-graph"></i></a>
+          <a href="/keluhan" class="sidebar-icon-btn {% if request.path.startswith('/keluhan') %}active{% endif %}" title="Keluhan"><i class="bi bi-chat-dots"></i></a>
+          <div class="mt-auto">
+            <a href="/logout" class="sidebar-icon-btn mb-0" title="Keluar"><i class="bi bi-box-arrow-right"></i></a>
           </div>
-          <div class="overflow-hidden">
-            <div class="fw-semibold text-truncate small">{{ current_user.nama_lengkap }}</div>
-            <div class="text-muted" style="font-size: 0.75rem;">{{ current_user.role_class_name }}</div>
-          </div>
-        </div>
-        <a href="{{ url_for('auth_kategori.logout') }}" class="btn btn-glass btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
-          <i class="bi bi-box-arrow-left"></i> <span>Keluar</span>
-        </a>
-      </div>
-    </aside>
+        </aside>
+        {% endif %}
 
-    <!-- Drawer Mobile (NFR-03 Responsif) -->
-    <div class="offcanvas offcanvas-start" tabindex="-1" id="mobileNavDrawer">
-      <div class="offcanvas-header border-bottom">
-        <h6 class="offcanvas-title fw-bold">KeuanganPrediktif</h6>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-      </div>
-      <div class="offcanvas-body d-flex flex-column">
-        <nav class="nav-rail">
-          {% if current_user.tipe_pengguna == 'user' %}
-          <a href="{{ url_for('dashboard.index') }}" class="nav-rail-link {% if request.endpoint == 'dashboard.index' %}active{% endif %}"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-          <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="nav-rail-link"><i class="bi bi-arrow-left-right"></i> Transaksi</a>
-          <a href="{{ url_for('auth_kategori.kelola_kategori') }}" class="nav-rail-link"><i class="bi bi-tags"></i> Kategori</a>
-          <a href="{{ url_for('tiket_laporan.laporan') }}" class="nav-rail-link"><i class="bi bi-file-earmark-bar-graph"></i> Laporan</a>
-          <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link"><i class="bi bi-chat-square-text"></i> Keluhan</a>
-          {% elif current_user.tipe_pengguna == 'cs' %}
-          <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link active"><i class="bi bi-headset"></i> Antrean Keluhan CS</a>
-          {% elif current_user.tipe_pengguna == 'admin' %}
-          <a href="{{ url_for('auth_kategori.admin_pengguna') }}" class="nav-rail-link"><i class="bi bi-shield-lock"></i> Panel Admin</a>
-          <a href="{{ url_for('tiket_laporan.keluhan') }}" class="nav-rail-link"><i class="bi bi-headset"></i> Pantau Keluhan</a>
-          {% endif %}
-        </nav>
-        <div class="mt-auto pt-3 border-top">
-          <a href="{{ url_for('auth_kategori.logout') }}" class="btn btn-glass w-100">Keluar ({{ current_user.username }})</a>
-        </div>
+        <main class="flex-grow-1 p-3 p-md-4 {% if not current_user.is_authenticated %}d-flex flex-column justify-content-center{% endif %}">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="mx-auto w-100 mb-3 {% if not current_user.is_authenticated %}flash-auth-box{% endif %}">
+                {% for category, message in messages %}
+                  <div class="alert alert-{{ category }} alert-dismissible fade show rounded-4 border-0 shadow-sm py-2 px-3 small" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+        </main>
       </div>
     </div>
-
-    <main class="app-main">
-      <!-- Header Mobile Ringkas -->
-      <div class="d-flex d-lg-none align-items-center justify-content-between mb-3 pb-2 border-bottom">
-        <button class="btn btn-glass btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavDrawer">
-          <i class="bi bi-list fs-5"></i>
-        </button>
-        <span class="fw-bold">KeuanganPrediktif</span>
-        <span class="badge bg-light text-dark border">{{ current_user.username }}</span>
-      </div>
-
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <div class="mb-3">
-            {% for category, msg in messages %}
-              <div class="alert alert-{{ category }} glass-card border-0 py-2 px-3 mb-2 d-flex align-items-center justify-content-between" role="alert">
-                <span class="small fw-medium">{{ msg }}</span>
-                <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert"></button>
-              </div>
-            {% endfor %}
-          </div>
-        {% endif %}
-      {% endwith %}
-
-      {% block content %}{% endblock %}
-    </main>
   </div>
-  {% else %}
-    <main class="container py-4">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          <div class="row justify-content-center mb-3">
-            <div class="col-md-6">
-              {% for category, msg in messages %}
-                <div class="alert alert-{{ category }} glass-card border-0 py-2 px-3 mb-2" role="alert">
-                  <span class="small fw-medium">{{ msg }}</span>
-                </div>
-              {% endfor %}
-            </div>
-          </div>
-        {% endif %}
-      {% endwith %}
-      {% block auth_content %}{% endblock %}
-    </main>
-  {% endif %}
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-  <script type="module" src="{{ url_for('static', filename='js/motion_dashboard.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

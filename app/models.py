@@ -1,23 +1,21 @@
-"""Model basis data relasional (5 tabel fisik sesuai ERD Tahap 4)."""
+"""Model basis data relasional (5 tabel fisik sesuai ERD Tahap 4) — Kompatibel dengan 12 Kategori NLP."""
 
 from datetime import date, datetime
 import uuid
 
 from flask_login import UserMixin
-from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import CheckConstraint, UniqueConstraint
 from werkzeug.security import check_password_hash, generate_password_hash
 
-db = SQLAlchemy()
+from app import db
 
-# [NOTE: Menyeragamkan nilai tipe_pengguna menjadi 'user'/'cs'/'admin' sesuai Dokumen 1 & 3,
-# sekaligus menyediakan pemetaan label OOP dari Class Diagram Tabel 4.1.]
 ROLE_LABELS = {
     "user": "PenggunaUmum",
     "cs": "CustomerService",
     "admin": "SystemAdministrator",
 }
 
+# 8 kategori bawaan asli dipertahankan verbatim (backward compatible) + 4 kategori harian baru
 DEFAULT_SYSTEM_CATEGORIES = [
     ("Makanan & Minuman", "pengeluaran"),
     ("Transportasi", "pengeluaran"),
@@ -27,7 +25,16 @@ DEFAULT_SYSTEM_CATEGORIES = [
     ("Pendidikan & Kerja", "pengeluaran"),
     ("Kesehatan", "pengeluaran"),
     ("Pemasukan", "pemasukan"),
+    # Tambahan kategori harian hasil perbaikan NLP:
+    ("Perawatan Diri & Fashion", "pengeluaran"),
+    ("Sosial, Keluarga & Donasi", "pengeluaran"),
+    ("Tabungan & Investasi", "pengeluaran"),
+    ("Utang, Cicilan & Keuangan", "pengeluaran"),
 ]
+
+
+def generate_uuid() -> str:
+    return str(uuid.uuid4())
 
 
 class Pengguna(UserMixin, db.Model):
@@ -35,9 +42,7 @@ class Pengguna(UserMixin, db.Model):
 
     __tablename__ = "pengguna"
 
-    id_pengguna = db.Column(
-        db.String(36), primary_key=True, default=lambda: str(uuid.uuid4())
-    )
+    id_pengguna = db.Column(db.String(36), primary_key=True, default=generate_uuid)
     username = db.Column(db.String(50), unique=True, nullable=False)
     email = db.Column(db.String(100), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
@@ -45,27 +50,25 @@ class Pengguna(UserMixin, db.Model):
     pekerjaan = db.Column(db.String(60), nullable=True)
     tipe_pengguna = db.Column(db.String(20), nullable=False, default="user")
     level_akses = db.Column(db.String(30), nullable=True)
-    # [NOTE: Penambahan flag is_aktif untuk mendukung fitur FR-09 SysAdmin menonaktifkan akun tanpa menghapus data.]
-    is_aktif = db.Column(db.Boolean, nullable=False, default=True)
     tanggal_daftar = db.Column(db.Date, nullable=False, default=date.today)
 
     transaksi_list = db.relationship(
         "Transaksi",
-        backref="pemilik",
+        backref="pengguna",
         lazy=True,
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
     kategori_kustom = db.relationship(
         "Kategori",
-        backref="pembuat",
+        backref="pemilik",
         lazy=True,
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
     laporan_list = db.relationship(
         "LaporanBulanan",
-        backref="pemilik_laporan",
+        backref="pengguna",
         lazy=True,
         cascade="all, delete-orphan",
         passive_deletes=True,
@@ -90,10 +93,6 @@ class Pengguna(UserMixin, db.Model):
         return self.id_pengguna
 
     @property
-    def is_active(self) -> bool:
-        return bool(self.is_aktif)
-
-    @property
     def role_class_name(self) -> str:
         return ROLE_LABELS.get(self.tipe_pengguna, "PenggunaUmum")
 
@@ -109,18 +108,16 @@ class Kategori(db.Model):
 
     __tablename__ = "kategori"
 
-    id_kategori = db.Column(
-        db.String(36), primary_key=True, default=lambda: str(uuid.uuid4())
-    )
+    id_kategori = db.Column(db.String(36), primary_key=True, default=generate_uuid)
+    nama_kategori = db.Column(db.String(60), nullable=False)
+    jenis_default = db.Column(db.String(15), nullable=False)
     id_pengguna = db.Column(
         db.String(36),
         db.ForeignKey("pengguna.id_pengguna", ondelete="CASCADE"),
         nullable=True,
     )
-    nama_kategori = db.Column(db.String(60), nullable=False)
-    jenis_default = db.Column(db.String(15), nullable=False)
 
-    transaksi_items = db.relationship(
+    transaksi_list = db.relationship(
         "Transaksi",
         backref="kategori",
         lazy=True,
@@ -140,9 +137,7 @@ class Transaksi(db.Model):
         CheckConstraint("nominal > 0", name="ck_transaksi_nominal_positif"),
     )
 
-    id_transaksi = db.Column(
-        db.String(36), primary_key=True, default=lambda: str(uuid.uuid4())
-    )
+    id_transaksi = db.Column(db.String(36), primary_key=True, default=generate_uuid)
     id_pengguna = db.Column(
         db.String(36),
         db.ForeignKey("pengguna.id_pengguna", ondelete="CASCADE"),
@@ -195,9 +190,7 @@ class LaporanBulanan(db.Model):
         ),
     )
 
-    id_laporan = db.Column(
-        db.String(36), primary_key=True, default=lambda: str(uuid.uuid4())
-    )
+    id_laporan = db.Column(db.String(36), primary_key=True, default=generate_uuid)
     id_pengguna = db.Column(
         db.String(36),
         db.ForeignKey("pengguna.id_pengguna", ondelete="CASCADE"),
@@ -212,43 +205,17 @@ class LaporanBulanan(db.Model):
 
 
 def ensure_default_seed() -> None:
-    """Mengisi 8 kategori bawaan sistem & akun demo awal jika belum tersedia."""
-    if Kategori.query.filter_by(id_pengguna=None).count() == 0:
-        for nama, jenis in DEFAULT_SYSTEM_CATEGORIES:
+    """Mengisi 12 kategori bawaan sistem secara idempoten (aman untuk DB lama & baru)."""
+    existing_bawaan = {
+        k.nama_kategori.strip().lower()
+        for k in Kategori.query.filter_by(id_pengguna=None).all()
+    }
+    ada_tambahan = False
+    for nama, jenis in DEFAULT_SYSTEM_CATEGORIES:
+        if nama.strip().lower() not in existing_bawaan:
             db.session.add(
                 Kategori(id_pengguna=None, nama_kategori=nama, jenis_default=jenis)
             )
-        db.session.commit()
-
-    if Pengguna.query.count() == 0:
-        demo_user = Pengguna(
-            username="daffa_user",
-            email="daffa@keuangan.local",
-            nama_lengkap="Daffa Oktavianuri R.",
-            pekerjaan="Mahasiswa Sains Data",
-            tipe_pengguna="user",
-            is_aktif=True,
-        )
-        demo_user.set_password("password123")
-
-        demo_cs = Pengguna(
-            username="cs_bantuan",
-            email="cs@keuangan.local",
-            nama_lengkap="Petugas Customer Service",
-            tipe_pengguna="cs",
-            is_aktif=True,
-        )
-        demo_cs.set_password("password123")
-
-        demo_admin = Pengguna(
-            username="admin_sistem",
-            email="admin@keuangan.local",
-            nama_lengkap="System Administrator",
-            tipe_pengguna="admin",
-            level_akses="SUPER_ADMIN",
-            is_aktif=True,
-        )
-        demo_admin.set_password("password123")
-
-        db.session.add_all([demo_user, demo_cs, demo_admin])
+            ada_tambahan = True
+    if ada_tambahan:
         db.session.commit()

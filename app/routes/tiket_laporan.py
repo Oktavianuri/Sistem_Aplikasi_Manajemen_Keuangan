@@ -1,442 +1,224 @@
-"""Blueprint Ticketing Keluhan (User/CS) dan Rekapitulasi Laporan Bulanan Otomatis (Daffa)."""
-
 import csv
 import io
 from datetime import date, datetime
-from pathlib import Path
-import uuid
-
-from flask import (
-    Blueprint,
-    Response,
-    current_app,
-    flash,
-    redirect,
-    render_template,
-    request,
-    send_file,
-    url_for,
-)
-from flask_login import current_user, login_required
-from fpdf import FPDF
-from fpdf.enums import XPos, YPos
-from werkzeug.utils import secure_filename
-
-from app.models import LaporanBulanan, Pengguna, TiketKeluhan, Transaksi, db
-from app.routes.auth_kategori import role_required
+from flask import Blueprint, render_template, request, redirect, url_for, flash, Response
+from flask_login import login_required, current_user
+from app import db
+from app.models import Pengguna, Transaksi, TiketKeluhan, LaporanBulanan
 
 tiket_laporan_bp = Blueprint("tiket_laporan", __name__)
 
-ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
+
+def _buat_nomor_tiket():
+    prefix = f"TKT-{datetime.now().strftime('%Y%m')}-"
+    jumlah = TiketKeluhan.query.filter(TiketKeluhan.no_tiket.like(f"{prefix}%")).count()
+    return f"{prefix}{jumlah + 1:03d}"
 
 
-def _allowed_file(filename: str) -> bool:
-    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
-
-
-def generate_rekap_bulanan(
-    app_instance=None, periode_bulan: str | None = None, id_pengguna: str | None = None
-) -> list[LaporanBulanan]:
-    """Fungsi Aktor Waktu (Scheduler) untuk merekap pemasukan, pengeluaran, saldo akhir, dan anomali per akun."""
-    target_periode = periode_bulan or date.today().strftime("%Y-%m")
-
-    def _run_rekap() -> list[LaporanBulanan]:
-        if id_pengguna:
-            users = Pengguna.query.filter_by(id_pengguna=id_pengguna).all()
-        else:
-            users = Pengguna.query.filter_by(tipe_pengguna="user").all()
-
-        hasil: list[LaporanBulanan] = []
-        for user in users:
-            trx_list = [
-                t
-                for t in Transaksi.query.filter_by(id_pengguna=user.id_pengguna).all()
-                if t.tanggal.strftime("%Y-%m") == target_periode
-            ]
-            total_masuk = sum(
-                t.nominal for t in trx_list if t.jenis_transaksi == "pemasukan"
-            )
-            total_keluar = sum(
-                t.nominal for t in trx_list if t.jenis_transaksi == "pengeluaran"
-            )
-            saldo_akhir = total_masuk - total_keluar
-            jumlah_anomali = sum(1 for t in trx_list if t.is_anomali)
-
-            laporan = LaporanBulanan.query.filter_by(
-                id_pengguna=user.id_pengguna, periode_bulan=target_periode
-            ).first()
-            if laporan is None:
-                laporan = LaporanBulanan(
-                    id_pengguna=user.id_pengguna,
-                    periode_bulan=target_periode,
-                )
-                db.session.add(laporan)
-
-            laporan.total_pemasukan = round(total_masuk, 2)
-            laporan.total_pengeluaran = round(total_keluar, 2)
-            laporan.saldo_akhir = round(saldo_akhir, 2)
-            laporan.jumlah_anomali = int(jumlah_anomali)
-            laporan.tanggal_cetak = date.today()
-            hasil.append(laporan)
-
-        db.session.commit()
-        return hasil
-
-    if app_instance is not None:
-        with app_instance.app_context():
-            return _run_rekap()
-    return _run_rekap()
-
-
-# ------------------------------------------------------------------
-# LAYANAN KELUHAN / TICKETING (FR-07 & FR-08)
-# ------------------------------------------------------------------
-@tiket_laporan_bp.route("/keluhan", methods=["GET"])
+@tiket_laporan_bp.route("/keluhan", methods=["GET", "POST"])
 @login_required
 def keluhan():
-    if current_user.tipe_pengguna in ("cs", "admin"):
-        status_filter = request.args.get("status", "").strip()
-        query = TiketKeluhan.query
-        if status_filter in ("Menunggu Respons", "Diproses", "Selesai"):
-            query = query.filter_by(status=status_filter)
-        daftar_tiket = query.order_by(TiketKeluhan.tanggal_dibuat.desc()).all()
-        return render_template(
-            "keluhan_admin.html",
-            mode="cs",
-            daftar_tiket=daftar_tiket,
-            status_filter=status_filter,
-            daftar_pengguna=[],
-            kategori_bawaan=[],
+    if request.method == "POST":
+        kategori_kendala = request.form.get("kategori_kendala", "").strip()
+        deskripsi_masalah = request.form.get("deskripsi_masalah", "").strip()
+
+        if not kategori_kendala or not deskripsi_masalah:
+            flash("Pilih kategori kendala dan tuliskan detail masalah Anda.", "warning")
+            return redirect(url_for("tiket_laporan.keluhan"))
+
+        tiket = TiketKeluhan(
+            no_tiket=_buat_nomor_tiket(),
+            id_pembuat=current_user.id_pengguna,
+            kategori_kendala=kategori_kendala,
+            deskripsi_masalah=deskripsi_masalah,
+            status="Menunggu Respons",
+        )
+        db.session.add(tiket)
+        db.session.commit()
+        flash(f"Tiket keluhan {tiket.no_tiket} berhasil dikirim ke tim CS.", "success")
+        return redirect(url_for("tiket_laporan.keluhan"))
+
+    is_staf = current_user.tipe_pengguna in ("admin", "cs")
+    if is_staf:
+        tiket_list = TiketKeluhan.query.order_by(TiketKeluhan.tanggal_dibuat.desc()).all()
+    else:
+        tiket_list = (
+            TiketKeluhan.query.filter_by(id_pembuat=current_user.id_pengguna)
+            .order_by(TiketKeluhan.tanggal_dibuat.desc())
+            .all()
         )
 
-    daftar_tiket = (
-        TiketKeluhan.query.filter_by(id_pembuat=current_user.id_pengguna)
-        .order_by(TiketKeluhan.tanggal_dibuat.desc())
-        .all()
-    )
+    pengguna_list = Pengguna.query.order_by(Pengguna.tanggal_daftar.desc()).all()
+    user_map = {u.id_pengguna: u.nama_lengkap for u in pengguna_list}
+
     return render_template(
         "keluhan_admin.html",
-        mode="user",
-        daftar_tiket=daftar_tiket,
-        status_filter="",
-        daftar_pengguna=[],
-        kategori_bawaan=[],
+        active_tab="keluhan",
+        tiket_list=tiket_list,
+        pengguna_list=pengguna_list if current_user.tipe_pengguna == "admin" else [],
+        user_map=user_map,
     )
 
 
-@tiket_laporan_bp.route("/keluhan/buat", methods=["POST"])
-@role_required("user")
-def buat_keluhan():
-    kategori_kendala = request.form.get("kategori_kendala", "").strip()
-    deskripsi_masalah = request.form.get("deskripsi_masalah", "").strip()
+@tiket_laporan_bp.route("/keluhan/balas/<no_tiket>", methods=["POST"])
+@login_required
+def balas_keluhan(no_tiket):
+    if current_user.tipe_pengguna not in ("admin", "cs"):
+        flash("Hanya CS atau Admin yang dapat membalas tiket.", "danger")
+        return redirect(url_for("tiket_laporan.keluhan"))
 
-    if not kategori_kendala or not deskripsi_masalah:
-        flash("Kategori kendala dan deskripsi masalah wajib diisi.", "danger")
-        return redirect(url_for("tiket_laporan.keluhan")), 400
-
-    file_lampiran_path = None
-    file_obj = request.files.get("file_lampiran")
-    if file_obj and file_obj.filename:
-        if not _allowed_file(file_obj.filename):
-            flash("Format lampiran hanya mendukung PNG, JPG, JPEG, atau WEBP.", "danger")
-            return redirect(url_for("tiket_laporan.keluhan")), 400
-        nama_aman = secure_filename(file_obj.filename)
-        nama_unik = f"{uuid.uuid4().hex[:8]}_{nama_aman}"
-        upload_dir = Path(current_app.config["UPLOAD_FOLDER"])
-        upload_dir.mkdir(parents=True, exist_ok=True)
-        file_obj.save(upload_dir / nama_unik)
-        file_lampiran_path = f"uploads/{nama_unik}"
-
-    no_tiket = f"TKT-{datetime.now().strftime('%Y%m%d')}-{uuid.uuid4().hex[:4].upper()}"
-    tiket = TiketKeluhan(
-        no_tiket=no_tiket,
-        id_pembuat=current_user.id_pengguna,
-        kategori_kendala=kategori_kendala,
-        deskripsi_masalah=deskripsi_masalah,
-        status="Menunggu Respons",
-        file_lampiran=file_lampiran_path,
-    )
-    db.session.add(tiket)
-    db.session.commit()
-
-    flash(f"Tiket keluhan {no_tiket} berhasil dikirim.", "success")
-    return redirect(url_for("tiket_laporan.keluhan"))
-
-
-@tiket_laporan_bp.route("/cs/tiket/<no_tiket>", methods=["POST"])
-@role_required("cs", "admin")
-def respons_tiket(no_tiket: str):
     tiket = db.session.get(TiketKeluhan, no_tiket)
     if not tiket:
-        flash("Tiket keluhan tidak ditemukan.", "danger")
-        return redirect(url_for("tiket_laporan.keluhan")), 404
+        flash("Tiket keluhan tidak ditemukan.", "warning")
+        return redirect(url_for("tiket_laporan.keluhan"))
 
-    balasan_cs = request.form.get("balasan_cs", "").strip()
-    status_baru = request.form.get("status", "").strip()
-    if status_baru not in ("Menunggu Respons", "Diproses", "Selesai"):
-        flash("Status tiket tidak valid.", "danger")
-        return redirect(url_for("tiket_laporan.keluhan")), 400
+    balasan = request.form.get("balasan_cs", "").strip()
+    status_baru = request.form.get("status", "Diproses").strip()
 
-    if balasan_cs:
-        tiket.balasan_cs = balasan_cs
-    tiket.status = status_baru
+    if balasan:
+        tiket.balasan_cs = balasan
+    if status_baru in ("Menunggu Respons", "Diproses", "Selesai"):
+        tiket.status = status_baru
     tiket.id_penangan = current_user.id_pengguna
-    db.session.commit()
 
-    flash(f"Tiket {no_tiket} diperbarui menjadi '{status_baru}'.", "success")
+    db.session.commit()
+    flash(f"Tiket {no_tiket} berhasil diperbarui ({tiket.status}).", "success")
     return redirect(url_for("tiket_laporan.keluhan"))
 
 
-# ------------------------------------------------------------------
-# ARSIP & EKSPOR LAPORAN BULANAN (FR-10)
-# ------------------------------------------------------------------
+def generate_rekap_bulanan(id_pengguna=None, periode=None):
+    """Merekap transaksi bulanan ke tabel LaporanBulanan (manual atau APScheduler)."""
+    periode_target = periode or datetime.now().strftime("%Y-%m")
+    tahun, bulan = map(int, periode_target.split("-"))
+
+    if id_pengguna:
+        daftar_user = [db.session.get(Pengguna, id_pengguna)]
+        daftar_user = [u for u in daftar_user if u]
+    else:
+        daftar_user = Pengguna.query.all()
+
+    for user in daftar_user:
+        trx_list = [
+            t
+            for t in Transaksi.query.filter_by(id_pengguna=user.id_pengguna).all()
+            if t.tanggal.year == tahun and t.tanggal.month == bulan
+        ]
+        pemasukan = sum(t.nominal for t in trx_list if t.jenis_transaksi == "pemasukan")
+        pengeluaran = sum(t.nominal for t in trx_list if t.jenis_transaksi == "pengeluaran")
+        saldo_akhir = pemasukan - pengeluaran
+        jumlah_anomali = sum(1 for t in trx_list if t.jenis_transaksi == "pengeluaran" and t.is_anomali)
+
+        laporan = LaporanBulanan.query.filter_by(
+            id_pengguna=user.id_pengguna, periode_bulan=periode_target
+        ).first()
+
+        if laporan:
+            laporan.total_pemasukan = pemasukan
+            laporan.total_pengeluaran = pengeluaran
+            laporan.saldo_akhir = saldo_akhir
+            laporan.jumlah_anomali = jumlah_anomali
+            laporan.tanggal_cetak = date.today()
+        else:
+            laporan = LaporanBulanan(
+                id_pengguna=user.id_pengguna,
+                periode_bulan=periode_target,
+                total_pemasukan=pemasukan,
+                total_pengeluaran=pengeluaran,
+                saldo_akhir=saldo_akhir,
+                jumlah_anomali=jumlah_anomali,
+                tanggal_cetak=date.today(),
+            )
+            db.session.add(laporan)
+
+    db.session.commit()
+
+
 @tiket_laporan_bp.route("/laporan", methods=["GET"])
-@role_required("user")
+@login_required
 def laporan():
-    semua_trx = Transaksi.query.filter_by(id_pengguna=current_user.id_pengguna).all()
-    semua_arsip = (
+    periode_aktif = request.args.get("periode", datetime.now().strftime("%Y-%m")).strip()
+
+    try:
+        tahun, bulan = map(int, periode_aktif.split("-"))
+    except ValueError:
+        sekarang = datetime.now()
+        tahun, bulan = sekarang.year, sekarang.month
+        periode_aktif = sekarang.strftime("%Y-%m")
+
+    trx_periode = [
+        t
+        for t in Transaksi.query.filter_by(id_pengguna=current_user.id_pengguna)
+        .order_by(Transaksi.tanggal.asc())
+        .all()
+        if t.tanggal.year == tahun and t.tanggal.month == bulan
+    ]
+
+    total_pemasukan = sum(t.nominal for t in trx_periode if t.jenis_transaksi == "pemasukan")
+    total_pengeluaran = sum(t.nominal for t in trx_periode if t.jenis_transaksi == "pengeluaran")
+    saldo_akhir = total_pemasukan - total_pengeluaran
+    jumlah_anomali = sum(1 for t in trx_periode if t.jenis_transaksi == "pengeluaran" and t.is_anomali)
+
+    arsip_list = (
         LaporanBulanan.query.filter_by(id_pengguna=current_user.id_pengguna)
         .order_by(LaporanBulanan.periode_bulan.desc())
         .all()
     )
 
-    daftar_periode = sorted(
-        {t.tanggal.strftime("%Y-%m") for t in semua_trx}
-        | {a.periode_bulan for a in semua_arsip}
-        | {date.today().strftime("%Y-%m")},
-        reverse=True,
-    )
-
-    periode_aktif = request.args.get("periode", "").strip() or daftar_periode[0]
-    arsip_aktif = LaporanBulanan.query.filter_by(
-        id_pengguna=current_user.id_pengguna, periode_bulan=periode_aktif
-    ).first()
-
-    if arsip_aktif is None:
-        arsip_aktif = generate_rekap_bulanan(
-            periode_bulan=periode_aktif, id_pengguna=current_user.id_pengguna
-        )[0]
-
-    trx_periode = [
-        t
-        for t in sorted(semua_trx, key=lambda x: x.tanggal, reverse=True)
-        if t.tanggal.strftime("%Y-%m") == periode_aktif
-    ]
-
     return render_template(
         "laporan.html",
         periode_aktif=periode_aktif,
-        daftar_periode=daftar_periode,
-        arsip=arsip_aktif,
-        transaksi_list=trx_periode,
+        trx_periode=trx_periode,
+        total_pemasukan=total_pemasukan,
+        total_pengeluaran=total_pengeluaran,
+        saldo_akhir=saldo_akhir,
+        jumlah_anomali=jumlah_anomali,
+        arsip_list=arsip_list,
     )
 
 
 @tiket_laporan_bp.route("/laporan/generate", methods=["POST"])
-@role_required("user")
-def trigger_rekap_manual():
-    periode = request.form.get("periode", "").strip() or date.today().strftime("%Y-%m")
-    generate_rekap_bulanan(
-        periode_bulan=periode, id_pengguna=current_user.id_pengguna
-    )
-    flash(f"Rekapitulasi laporan periode {periode} berhasil diperbarui.", "success")
+@login_required
+def buat_rekap():
+    periode = request.form.get("periode", datetime.now().strftime("%Y-%m")).strip()
+    generate_rekap_bulanan(id_pengguna=current_user.id_pengguna, periode=periode)
+    flash(f"Arsip laporan periode {periode} berhasil dibuat/diperbarui.", "success")
     return redirect(url_for("tiket_laporan.laporan", periode=periode))
 
 
-@tiket_laporan_bp.route("/laporan/ekspor/csv", methods=["GET"])
-@role_required("user")
-def ekspor_csv():
-    periode = request.args.get("periode", "").strip() or date.today().strftime("%Y-%m")
-    arsip = LaporanBulanan.query.filter_by(
-        id_pengguna=current_user.id_pengguna, periode_bulan=periode
-    ).first()
-    if arsip is None:
-        arsip = generate_rekap_bulanan(
-            periode_bulan=periode, id_pengguna=current_user.id_pengguna
-        )[0]
+@tiket_laporan_bp.route("/laporan/export-csv", methods=["GET"])
+@login_required
+def export_csv():
+    periode = request.args.get("periode", datetime.now().strftime("%Y-%m")).strip()
+    try:
+        tahun, bulan = map(int, periode.split("-"))
+    except ValueError:
+        sekarang = datetime.now()
+        tahun, bulan = sekarang.year, sekarang.month
+        periode = sekarang.strftime("%Y-%m")
 
     trx_list = [
         t
         for t in Transaksi.query.filter_by(id_pengguna=current_user.id_pengguna)
         .order_by(Transaksi.tanggal.asc())
         .all()
-        if t.tanggal.strftime("%Y-%m") == periode
+        if t.tanggal.year == tahun and t.tanggal.month == bulan
     ]
 
     output = io.StringIO()
-    output.write("\ufeff")
     writer = csv.writer(output)
-    writer.writerow(["LAPORAN KEUANGAN BULANAN - KEUANGANPREDIKTIF"])
-    writer.writerow(["Pemilik Akun", current_user.nama_lengkap])
-    writer.writerow(["Periode", periode])
-    writer.writerow(["Total Pemasukan", arsip.total_pemasukan])
-    writer.writerow(["Total Pengeluaran", arsip.total_pengeluaran])
-    writer.writerow(["Saldo Akhir", arsip.saldo_akhir])
-    writer.writerow(["Jumlah Transaksi Anomali", arsip.jumlah_anomali])
-    writer.writerow([])
-    writer.writerow(
-        [
-            "Tanggal",
-            "Jenis Transaksi",
-            "Kategori",
-            "Deskripsi",
-            "Nominal (IDR)",
-            "Prediksi NLP",
-            "Status Anomali",
-        ]
-    )
+    writer.writerow(["Tanggal", "Deskripsi", "Jenis", "Kategori", "Nominal", "Anomali"])
     for t in trx_list:
-        writer.writerow(
-            [
-                t.tanggal.isoformat(),
-                t.jenis_transaksi,
-                t.kategori.nama_kategori if t.kategori else "-",
-                t.deskripsi,
-                t.nominal,
-                t.kategori_prediksi or "-",
-                "Anomali" if t.is_anomali else "Normal",
-            ]
-        )
+        writer.writerow([
+            t.tanggal.strftime("%Y-%m-%d"),
+            t.deskripsi,
+            t.jenis_transaksi,
+            t.kategori.nama_kategori if t.kategori else (t.kategori_prediksi or "Umum"),
+            int(t.nominal),
+            "Ya" if t.is_anomali else "Tidak",
+        ])
 
     return Response(
         output.getvalue(),
-        mimetype="text/csv; charset=utf-8",
-        headers={
-            "Content-Disposition": f"attachment; filename=laporan_keuangan_{periode}.csv"
-        },
-    )
-
-
-@tiket_laporan_bp.route("/laporan/ekspor/pdf", methods=["GET"])
-@role_required("user")
-def ekspor_pdf():
-    periode = request.args.get("periode", "").strip() or date.today().strftime("%Y-%m")
-    arsip = LaporanBulanan.query.filter_by(
-        id_pengguna=current_user.id_pengguna, periode_bulan=periode
-    ).first()
-    if arsip is None:
-        arsip = generate_rekap_bulanan(
-            periode_bulan=periode, id_pengguna=current_user.id_pengguna
-        )[0]
-
-    trx_list = [
-        t
-        for t in Transaksi.query.filter_by(id_pengguna=current_user.id_pengguna)
-        .order_by(Transaksi.tanggal.asc())
-        .all()
-        if t.tanggal.strftime("%Y-%m") == periode
-    ]
-
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
-    pdf.set_font("Helvetica", "B", 15)
-    pdf.cell(
-        0,
-        10,
-        "Laporan Keuangan Bulanan - KeuanganPrediktif",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-
-    pdf.set_font("Helvetica", "", 10)
-    pdf.cell(
-        0,
-        6,
-        f"Pemilik Akun   : {current_user.nama_lengkap}",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.cell(
-        0,
-        6,
-        f"Periode Bulan  : {periode}",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.cell(
-        0,
-        6,
-        f"Tanggal Cetak  : {arsip.tanggal_cetak.isoformat()}",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.ln(4)
-
-    pdf.set_font("Helvetica", "B", 11)
-    pdf.cell(0, 7, "Ringkasan Arus Kas", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-    pdf.set_font("Helvetica", "", 10)
-    pdf.cell(
-        0,
-        6,
-        f"Total Pemasukan  : Rp {arsip.total_pemasukan:,.0f}".replace(",", "."),
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.cell(
-        0,
-        6,
-        f"Total Pengeluaran: Rp {arsip.total_pengeluaran:,.0f}".replace(",", "."),
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.cell(
-        0,
-        6,
-        f"Saldo Akhir      : Rp {arsip.saldo_akhir:,.0f}".replace(",", "."),
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.cell(
-        0,
-        6,
-        f"Transaksi Anomali: {arsip.jumlah_anomali} transaksi",
-        new_x=XPos.LMARGIN,
-        new_y=YPos.NEXT,
-    )
-    pdf.ln(5)
-
-    pdf.set_font("Helvetica", "B", 10)
-    pdf.cell(26, 7, "Tanggal", border=1)
-    pdf.cell(26, 7, "Jenis", border=1)
-    pdf.cell(40, 7, "Kategori", border=1)
-    pdf.cell(52, 7, "Deskripsi", border=1)
-    pdf.cell(28, 7, "Nominal", border=1)
-    pdf.cell(18, 7, "Anomali", border=1, new_x=XPos.LMARGIN, new_y=YPos.NEXT)
-
-    pdf.set_font("Helvetica", "", 9)
-    if not trx_list:
-        pdf.cell(
-            190,
-            8,
-            "Tidak ada transaksi tercatat pada periode ini (Nihil).",
-            border=1,
-            new_x=XPos.LMARGIN,
-            new_y=YPos.NEXT,
-        )
-    else:
-        for t in trx_list:
-            kat_nama = (t.kategori.nama_kategori if t.kategori else "-")[:19]
-            desk = (t.deskripsi or "")[:25]
-            nom_txt = f"Rp {t.nominal:,.0f}".replace(",", ".")
-            pdf.cell(26, 7, t.tanggal.isoformat(), border=1)
-            pdf.cell(26, 7, t.jenis_transaksi.capitalize(), border=1)
-            pdf.cell(40, 7, kat_nama, border=1)
-            pdf.cell(52, 7, desk, border=1)
-            pdf.cell(28, 7, nom_txt, border=1)
-            pdf.cell(
-                18,
-                7,
-                "Ya" if t.is_anomali else "Tidak",
-                border=1,
-                new_x=XPos.LMARGIN,
-                new_y=YPos.NEXT,
-            )
-
-    pdf_bytes = bytes(pdf.output())
-    return send_file(
-        io.BytesIO(pdf_bytes),
-        mimetype="application/pdf",
-        as_attachment=True,
-        download_name=f"laporan_keuangan_{periode}.pdf",
+        mimetype="text/csv",
+        headers={"Content-Disposition": f"attachment; filename=laporan_{periode}.csv"},
     )

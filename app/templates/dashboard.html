@@ -1,371 +1,263 @@
 {% extends "base.html" %}
-{% block title %}Dashboard Prediksi &amp; Risiko — KeuanganPrediktif{% endblock %}
+{% block title %}Dashboard — KeuanganPrediktif{% endblock %}
 
 {% block content %}
-<!-- Top Header Konteks -->
-<div class="topbar-context">
-  <div>
-    <h3 class="fw-bold mb-1" data-hero-words>Halo, {{ nama_depan }}!</h3>
-    <p class="text-secondary small mb-0" data-hero-words>
-      Ringkasan arus kas, proyeksi saldo akhir bulan, dan pengawasan anomali pengeluaran Anda.
-    </p>
-  </div>
-
-  <div class="d-flex align-items-center gap-2">
-    <div class="dropdown">
-      <button class="btn btn-glass btn-sm dropdown-toggle d-inline-flex align-items-center gap-2 px-3 py-2"
-              type="button" id="periodeDropdownBtn" data-bs-toggle="dropdown" aria-expanded="false">
-        <i class="bi bi-calendar3 text-secondary"></i>
-        <span>Periode {{ periode_aktif }}</span>
-      </button>
-      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-glass" aria-labelledby="periodeDropdownBtn">
-        {% for p in daftar_periode %}
-          <li>
-            <a class="dropdown-item d-flex align-items-center justify-content-between gap-3 {% if p == periode_aktif %}active{% endif %}"
-               href="{{ url_for('dashboard.index', periode=p) }}">
-              <span>Periode {{ p }}</span>
-              {% if p == periode_aktif %}<i class="bi bi-check2"></i>{% endif %}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-    <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="btn btn-ink btn-sm d-inline-flex align-items-center gap-1 px-3 py-2">
-      <i class="bi bi-plus-lg"></i> <span>Catat</span>
-    </a>
-  </div>
-</div>
-
-<!-- Row 1: 4 Kartu KPI & Status Risiko -->
-<div class="row g-3 mb-4">
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3 h-100" data-hero-card>
-      <div class="d-flex align-items-center justify-content-between">
-        <span class="kpi-label">Total Pemasukan</span>
-        {% if delta_pemasukan_pct is not none %}
-          <span class="pill-status {% if delta_pemasukan_pct >= 0 %}pill-aman{% else %}pill-waspada{% endif %} py-0 px-2" style="font-size:0.72rem;">
-            {{ '+' if delta_pemasukan_pct >= 0 else '' }}{{ delta_pemasukan_pct }}%
-          </span>
-        {% endif %}
-      </div>
-      <div class="kpi-value">{{ prediksi.total_pemasukan|rupiah }}</div>
-      <div class="text-muted small mt-1">Periode {{ periode_aktif }}</div>
-    </div>
-  </div>
-
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3 h-100" data-hero-card>
-      <div class="kpi-label">Total Pengeluaran</div>
-      <div class="kpi-value">{{ prediksi.total_pengeluaran|rupiah }}</div>
-      <div class="text-muted small mt-1">
-        Burn rate: <strong>{{ prediksi.burn_rate_harian|rupiah }}/hari</strong>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive p-3 h-100" data-hero-card>
-      <div class="kpi-label">Saldo Aktual</div>
-      <div class="kpi-value">{{ prediksi.saldo_aktual|rupiah }}</div>
-      <div class="text-muted small mt-1">
-        Est. Akhir Bulan:
-        <strong>
-          {% if prediksi.proyeksi_saldo_akhir is not none %}
-            {{ prediksi.proyeksi_saldo_akhir|rupiah }}
-          {% else %}
-            Belum Tersedia
-          {% endif %}
-        </strong>
-      </div>
-    </div>
-  </div>
-
-  {% set status_cls = 'status-card-cold' %}
-  {% set pill_cls = 'pill-cold' %}
-  {% if prediksi.status_risiko == 'Aman' %}
-    {% set status_cls = 'status-card-aman' %}
-    {% set pill_cls = 'pill-aman' %}
-  {% elif prediksi.status_risiko == 'Waspada' %}
-    {% set status_cls = 'status-card-waspada' %}
-    {% set pill_cls = 'pill-waspada' %}
-  {% elif prediksi.status_risiko == 'Kritis' %}
-    {% set status_cls = 'status-card-kritis' %}
-    {% set pill_cls = 'pill-kritis' %}
-  {% endif %}
-
-  <div class="col-12 col-sm-6 col-xl-3">
-    <div class="glass-card glass-card-interactive {{ status_cls }} p-3 h-100" data-hero-card>
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-        <span class="kpi-label">Status Risiko</span>
-        <span class="pill-status {{ pill_cls }}">{{ prediksi.status_risiko }}</span>
-      </div>
-      <div class="small text-dark fw-medium lh-sm">{{ prediksi.pesan_status }}</div>
-    </div>
-  </div>
-</div>
-
-<!-- Row 2: Grid Utama 2 Kolom (Tanpa Overlap) -->
 <div class="row g-4">
-  <!-- Kolom Kiri (65%) -->
-  <div class="col-12 col-lg-8 d-flex flex-column gap-4">
-    <!-- Grafik Proyeksi Sisa Saldo -->
-    <section class="glass-card glass-card-interactive p-4" data-scroll-reveal>
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-        <div>
-          <h5 class="fw-bold mb-0" data-word-reveal>Proyeksi Sisa Saldo</h5>
-          <div class="text-muted small">
-            {% if prediksi.is_cold_start %}
-              Menunggu minimal 3 hari transaksi aktif ({{ prediksi.jumlah_hari_aktif }}/3 hari tercatat)
-            {% else %}
-              Estimasi Akhir Bulan: <strong>{{ prediksi.proyeksi_saldo_akhir|rupiah }}</strong> &bull;
-              Batas Harian Aman: <strong>{{ prediksi.batas_belanja_harian|rupiah }}/hari</strong>
-            {% endif %}
-          </div>
+  <div class="col-xl-8">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h3 class="fw-bold m-0">Halo, {{ current_user.nama_lengkap.split()[0] if current_user.nama_lengkap else 'Hida' }}!</h3>
+      <div class="d-flex align-items-center gap-2">
+        <div class="glass-pill d-inline-flex align-items-center gap-2 py-1 px-2">
+          <a href="{{ url_for('dashboard.dashboard', bulan=prev_bulan) }}" class="text-dark text-decoration-none px-1" title="Bulan Sebelumnya"><i class="bi bi-chevron-left"></i></a>
+          <span><i class="bi bi-calendar3 me-1"></i> {{ label_bulan }}</span>
+          <a href="{{ url_for('dashboard.dashboard', bulan=next_bulan) }}" class="text-dark text-decoration-none px-1" title="Bulan Berikutnya"><i class="bi bi-chevron-right"></i></a>
         </div>
-        <div class="form-check form-switch">
-          <input class="form-check-input" type="checkbox" role="switch" id="toggleDetailAnalitik" checked />
-          <label class="form-check-label small fw-medium" for="toggleDetailAnalitik">Detail Analitik</label>
+        {% if not is_bulan_ini %}
+        <a href="{{ url_for('dashboard.dashboard') }}" class="glass-pill py-1 px-2 small text-decoration-none text-primary fw-semibold">Bulan Ini</a>
+        {% endif %}
+        <a href="/transaksi" class="btn btn-dark btn-sm rounded-pill px-3 py-2 fw-semibold">+ Catat</a>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="glass-card p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small text-secondary">Total Pemasukan</span>
+            <span class="income-trend-badge">+2.60%</span>
+          </div>
+          <div class="fs-5 fw-bold">Rp {{ "{:,.0f}".format(pemasukan or 0).replace(",", ".") }}</div>
         </div>
       </div>
 
-      {% if prediksi.is_cold_start %}
-        <div class="glass-card-soft p-4 text-center my-2">
-          <i class="bi bi-hourglass-split fs-2 text-secondary d-block mb-2"></i>
-          <h6 class="fw-bold mb-1">Belum Cukup Data (Cold-Start)</h6>
-          <p class="text-secondary small mb-3">
-            Sistem membutuhkan minimal 3 hari transaksi aktif pada periode ini agar proyeksi saldo tidak bias.
-          </p>
-          <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="btn btn-ink btn-sm">Tambah Transaksi Sekarang</a>
+      <div class="col-sm-6 col-lg-3">
+        <div class="glass-card p-3 h-100">
+          <div class="small text-secondary mb-2">Total Pengeluaran</div>
+          <div class="fs-5 fw-bold">Rp {{ "{:,.0f}".format(pengeluaran or 0).replace(",", ".") }}</div>
         </div>
-      {% else %}
-        <div class="chart-box">
-          <canvas id="saldoProjectionChart"></canvas>
-        </div>
-        <div id="detailAnalitikStrip" class="row g-2 mt-3 pt-3 border-top text-center">
-          <div class="col-4">
-            <div class="text-muted" style="font-size:0.75rem;">Hari Aktif</div>
-            <div class="fw-bold small">{{ prediksi.jumlah_hari_aktif }} hari</div>
-          </div>
-          <div class="col-4">
-            <div class="text-muted" style="font-size:0.75rem;">Burn Rate Harian</div>
-            <div class="fw-bold small">{{ prediksi.burn_rate_harian|rupiah }}</div>
-          </div>
-          <div class="col-4">
-            <div class="text-muted" style="font-size:0.75rem;">Proyeksi Akhir</div>
-            <div class="fw-bold small">{{ prediksi.proyeksi_saldo_akhir|rupiah }}</div>
-          </div>
-        </div>
-      {% endif %}
-    </section>
-
-    <!-- Transaksi Terbaru -->
-    <section class="glass-card p-4" data-scroll-reveal>
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <div>
-          <h5 class="fw-bold mb-0" data-word-reveal>Transaksi Terbaru</h5>
-          <p class="text-muted small mb-0">5 catatan arus kas terakhir pada periode {{ periode_aktif }}</p>
-        </div>
-        <a href="{{ url_for('transaksi.daftar_transaksi') }}" class="btn btn-glass btn-sm">Lihat Semua</a>
       </div>
 
-      {% if transaksi_terbaru %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="glass-card p-3 h-100">
+          <div class="small text-secondary mb-2">Saldo Aktual</div>
+          <div class="fs-5 fw-bold">Rp {{ "{:,.0f}".format(saldo_aktual or 0).replace(",", ".") }}</div>
+        </div>
+      </div>
+
+      {% set status_key = (status_risiko or 'Belum Cukup Data')|lower %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="glass-card p-3 h-100 {% if status_key == 'aman' %}risk-card-aman{% elif status_key == 'waspada' %}risk-card-waspada{% elif status_key == 'kritis' %}risk-card-kritis{% else %}risk-card-cold{% endif %}">
+          <div class="risk-pill-inner mb-2">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span>Status: {{ (status_risiko or 'Belum Cukup Data')|upper }}</span>
+          </div>
+          <div class="risk-note">
+            Saran: Maks. Rp {{ "{:,.0f}".format(saran_belanja or 0).replace(",", ".") }}/hari
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="fw-bold m-0">Proyeksi Sisa Saldo</h5>
+        <div class="d-flex align-items-center gap-3">
+          <div class="glass-pill py-1 px-2 small d-inline-flex align-items-center gap-2">
+            <a href="{{ url_for('dashboard.dashboard', bulan=prev_bulan) }}" class="text-dark text-decoration-none px-1" title="Bulan Sebelumnya"><i class="bi bi-chevron-left"></i></a>
+            <span>{{ 'Bulan Ini' if is_bulan_ini else label_bulan }}</span>
+            <a href="{{ url_for('dashboard.dashboard', bulan=next_bulan) }}" class="text-dark text-decoration-none px-1" title="Bulan Berikutnya"><i class="bi bi-chevron-right"></i></a>
+          </div>
+          <div class="form-check form-switch m-0 d-flex align-items-center gap-2">
+            <label class="form-check-label small fw-semibold" for="toggleDetailAnalitik">Detail Analitik</label>
+            <input class="form-check-input m-0" type="checkbox" role="switch" id="toggleDetailAnalitik">
+          </div>
+        </div>
+      </div>
+
+      <div id="panelDetailAnalitik" class="row g-2 mb-3 d-none">
+        <div class="col-sm-4">
+          <div class="glass-pill d-flex justify-content-between">
+            <span class="text-secondary">Burn Rate Harian</span>
+            <strong>Rp {{ "{:,.0f}".format(burn_rate or 0).replace(",", ".") }}</strong>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="glass-pill d-flex justify-content-between">
+            <span class="text-secondary">Estimasi Akhir Bulan</span>
+            <strong>Rp {{ "{:,.0f}".format(prediksi_saldo or 0).replace(",", ".") }}</strong>
+          </div>
+        </div>
+        <div class="col-sm-4">
+          <div class="glass-pill d-flex justify-content-between">
+            <span class="text-secondary">Batas Aman / Hari</span>
+            <strong>Rp {{ "{:,.0f}".format(saran_belanja or 0).replace(",", ".") }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="proyeksiSaldoChart" data-chart="{{ chart_payload }}"></canvas>
+      </div>
+    </div>
+
+    <div class="glass-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold m-0">Transaksi Terakhir</h6>
+        <a href="/transaksi" class="small fw-semibold text-decoration-none">Lihat Semua &rarr;</a>
+      </div>
       <div class="table-responsive">
-        <table class="table table-glass mb-0 small">
+        <table class="table table-borderless align-middle mb-0 table-glass">
           <thead>
-            <tr class="text-muted">
+            <tr class="small text-secondary">
               <th>Tanggal</th>
               <th>Deskripsi</th>
               <th>Kategori</th>
               <th class="text-end">Nominal</th>
-              <th class="text-center">Status</th>
             </tr>
           </thead>
           <tbody>
-            {% for t in transaksi_terbaru %}
+            {% for t in transaksi_terakhir %}
             <tr>
-              <td class="text-nowrap">{{ t.tanggal.strftime('%d %b %Y') }}</td>
-              <td class="fw-medium">{{ t.deskripsi }}</td>
-              <td>
-                <span class="badge bg-light text-dark border rounded-pill fw-normal">
-                  {{ t.kategori.nama_kategori if t.kategori else '-' }}
-                </span>
-              </td>
-              <td class="text-end text-nowrap fw-semibold {% if t.jenis_transaksi == 'pemasukan' %}text-success{% else %}text-dark{% endif %}">
-                {{ '+' if t.jenis_transaksi == 'pemasukan' else '-' }}{{ t.nominal|rupiah }}
-              </td>
-              <td class="text-center">
-                {% if t.is_anomali %}
-                  <span class="pill-status pill-kritis py-0 px-2" style="font-size:0.72rem;">Anomali</span>
-                {% else %}
-                  <span class="text-muted">Normal</span>
-                {% endif %}
+              <td class="small">{{ t.tanggal.strftime('%d %b') }}</td>
+              <td class="fw-semibold small">{{ t.deskripsi }}</td>
+              <td><span class="cat-pill-glass">{{ t.kategori.nama_kategori if t.kategori else (t.kategori_prediksi or 'Umum') }}</span></td>
+              <td class="text-end fw-bold small {% if t.jenis_transaksi == 'pemasukan' %}text-success{% endif %}">
+                {% if t.jenis_transaksi == 'pemasukan' %}+{% else %}-{% endif %}Rp {{ "{:,.0f}".format(t.nominal).replace(",", ".") }}
               </td>
             </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-secondary small py-3">Belum ada transaksi bulan ini.</td></tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-      {% else %}
-        <p class="text-muted small mb-0">Belum ada transaksi tercatat untuk periode ini.</p>
-      {% endif %}
-    </section>
+    </div>
   </div>
 
-  <!-- Kolom Kanan (35%) -->
-  <div class="col-12 col-lg-4 d-flex flex-column gap-4">
-    <!-- Deteksi Anomali (Overspending) -->
-    <section class="glass-card glass-card-interactive p-4" data-scroll-reveal>
-      <div class="d-flex align-items-center justify-content-between mb-3">
-        <h5 class="fw-bold mb-0" data-word-reveal>Deteksi Anomali</h5>
-        <span class="pill-status {% if anomali_list %}pill-kritis{% else %}pill-aman{% endif %}">
-          {{ anomali_list|length }} Temuan
-        </span>
-      </div>
-
-      {% if anomali_list %}
-        <div class="d-flex flex-column gap-3">
-          {% for item in anomali_list %}
-          <div class="anomaly-item">
-            <div class="d-flex align-items-center justify-content-between mb-1">
-              <span class="fw-bold text-danger small">
-                <i class="bi bi-exclamation-triangle-fill me-1"></i> Transaksi Tidak Wajar!
-              </span>
-              <span class="badge bg-light text-dark border">{{ item.kategori }}</span>
+  <div class="col-xl-4 d-flex flex-column gap-4">
+    <div id="panel-anomali" class="glass-card p-4">
+      <h5 class="fw-bold mb-3">Deteksi Anomali (Overspending)</h5>
+      {% for item in anomali_list %}
+        <div class="{% if item.tingkat == 'danger' %}anomaly-item-danger{% else %}anomaly-item-warning{% endif %} mb-2">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <div class="d-flex align-items-center gap-2">
+              <span class="anomaly-dot {% if item.tingkat == 'danger' %}bg-danger{% else %}bg-warning{% endif %}">!</span>
+              <strong class="small">Transaksi Tidak Wajar!</strong>
             </div>
-            <div class="fw-semibold small mb-1">
-              {{ item.transaksi.deskripsi }} &mdash; {{ item.transaksi.nominal|rupiah }}
-            </div>
-            <p class="text-secondary mb-0" style="font-size:0.78rem;">
-              {{ item.alasan }}
-            </p>
+            <span class="small text-secondary">{{ item.tanggal }}</span>
           </div>
-          {% endfor %}
+          <div class="small fw-semibold">{{ item.deskripsi }} — Rp {{ "{:,.0f}".format(item.nominal).replace(",", ".") }}</div>
+          <div class="text-secondary mt-1 anomaly-note">
+            Warning: Nominal melebihi batas wajar (IQR) pada kategori {{ item.kategori }}.
+          </div>
         </div>
       {% else %}
-        <div class="glass-card-soft p-3 text-center">
-          <i class="bi bi-check-circle text-success fs-4 d-block mb-1"></i>
-          <div class="small fw-semibold">Pengeluaran Stabil</div>
-          <div class="text-muted" style="font-size:0.78rem;">
-            Belum ada lonjakan transaksi di luar kebiasaan kategori Anda pada periode ini.
-          </div>
-        </div>
-      {% endif %}
-    </section>
+        <div class="small text-secondary">Belum ada pengeluaran ekstrem terdeteksi.</div>
+      {% endfor %}
+    </div>
 
-    <!-- [NOTE: Pengganti panel statis NLP -> Sorotan Kategori Pengeluaran (mendukung Tabel 2.5 & catatan dosen)] -->
-    <section class="glass-card glass-card-interactive p-4" data-scroll-reveal>
-      <h5 class="fw-bold mb-1" data-word-reveal>Sorotan Kategori Pengeluaran</h5>
-      <p class="text-muted small mb-3">Distribusi pos belanja terbesar periode {{ periode_aktif }}</p>
-
-      {% if sorotan_kategori %}
-        <div class="d-flex flex-column gap-3">
-          {% for kat in sorotan_kategori %}
-          <div>
-            <div class="d-flex justify-content-between align-items-baseline gap-2 small mb-1">
-              <span class="fw-semibold">{{ kat.nama }}</span>
-              <span class="text-secondary text-nowrap">{{ kat.total|rupiah }} ({{ kat.persen }}%)</span>
-            </div>
-            <div class="progress-glass">
-              <div class="progress-glass-bar" style="width: {{ kat.persen }}%;"></div>
-            </div>
-          </div>
-          {% endfor %}
+    <div class="glass-card p-4 flex-grow-1">
+      <h5 class="fw-bold mb-3">Auto-Kategorisasi NLP</h5>
+      {% for log in nlp_logs %}
+        <div class="nlp-log-item mb-2">
+          <span>{{ log.deskripsi }} &rarr; <strong>{{ log.kategori }}</strong></span>
+          <span class="nlp-conf-badge">{{ log.confidence }}%</span>
         </div>
       {% else %}
-        <p class="text-muted small mb-0">Belum ada data pengeluaran untuk dirangkum.</p>
-      {% endif %}
-    </section>
+        <div class="small text-secondary">Log prediksi NLP akan tampil otomatis di sini.</div>
+      {% endfor %}
+    </div>
   </div>
 </div>
 {% endblock %}
 
 {% block scripts %}
-{% if not prediksi.is_cold_start %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-  (function initDashboardChart() {
-    const canvas = document.getElementById("saldoProjectionChart");
-    const chartData = {{ prediksi.chart_data|tojson }};
-    if (!canvas || typeof window.Chart === "undefined") return;
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("toggleDetailAnalitik");
+    const panel = document.getElementById("panelDetailAnalitik");
+    if (toggle && panel) {
+      toggle.addEventListener("change", () => panel.classList.toggle("d-none", !toggle.checked));
+    }
+
+    const canvas = document.getElementById("proyeksiSaldoChart");
+    if (!canvas) return;
+
+    const chartData = JSON.parse(canvas.dataset.chart || "{}");
+    const labels = chartData.labels || [];
+    const dataAktual = chartData.aktual || [];
+    const dataPrediksi = chartData.prediksi || [];
+    const batasIdx = Number(chartData.batas ?? -1);
+
+    const verticalMarkerPlugin = {
+      id: "verticalMarker",
+      afterDatasetsDraw(chart) {
+        if (batasIdx < 0) return;
+        const meta = chart.getDatasetMeta(0);
+        const point = meta.data[batasIdx];
+        if (!point) return;
+        const { ctx, chartArea: { top, bottom } } = chart;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(point.x, top);
+        ctx.lineTo(point.x, bottom);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
 
     const ctx = canvas.getContext("2d");
-    const gradientFill = ctx.createLinearGradient(0, 0, 0, 290);
-    gradientFill.addColorStop(0, "rgba(15, 23, 42, 0.14)");
-    gradientFill.addColorStop(1, "rgba(15, 23, 42, 0.00)");
+    const gradientFill = ctx.createLinearGradient(0, 0, canvas.width || 600, 0);
+    gradientFill.addColorStop(0, "rgba(110, 231, 183, 0.45)");
+    gradientFill.addColorStop(1, "rgba(147, 197, 253, 0.45)");
 
-    const chart = new window.Chart(ctx, {
+    new Chart(ctx, {
       type: "line",
       data: {
-        labels: chartData.labels,
+        labels: labels,
         datasets: [
           {
             label: "Saldo Aktual",
-            data: chartData.aktual,
-            borderColor: "#0f172a",
+            data: dataAktual,
+            borderColor: "#3b82f6",
+            borderWidth: 2.5,
             backgroundColor: gradientFill,
             fill: true,
-            tension: 0.36,
-            borderWidth: 2.4,
-            pointRadius: 2.5,
-            pointHoverRadius: 5,
+            tension: 0.42,
+            pointRadius: 2,
+            spanGaps: true
           },
           {
-            label: "Proyeksi Tren Saat Ini",
-            data: chartData.proyeksi,
-            borderColor: "#d97706",
-            borderDash: [6, 5],
-            fill: false,
-            tension: 0.25,
+            label: "Proyeksi Akhir Bulan",
+            data: dataPrediksi,
+            borderColor: "#475569",
             borderWidth: 2,
-            pointRadius: 0,
-          },
-          {
-            label: "Skenario Hemat (-20%)",
-            data: chartData.hemat,
-            borderColor: "#059669",
-            borderDash: [4, 4],
+            borderDash: [6, 6],
             fill: false,
-            tension: 0.25,
-            borderWidth: 1.8,
+            tension: 0.35,
             pointRadius: 0,
-          },
-        ],
+            spanGaps: true
+          }
+        ]
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        interaction: { mode: "index", intersect: false },
-        plugins: {
-          legend: {
-            position: "bottom",
-            labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } },
-          },
-        },
+        plugins: { legend: { position: "bottom" } },
         scales: {
-          x: {
-            grid: { display: false },
-            ticks: { maxTicksLimit: 8, font: { size: 11 } },
-          },
           y: {
-            grid: { color: "rgba(15, 23, 42, 0.05)" },
             ticks: {
-              font: { size: 11 },
-              callback: (val) => "Rp " + Number(val).toLocaleString("id-ID"),
-            },
-          },
-        },
+              callback: (val) => "IDR " + Number(val).toLocaleString("id-ID")
+            }
+          }
+        }
       },
+      plugins: [verticalMarkerPlugin]
     });
-
-    const toggleEl = document.getElementById("toggleDetailAnalitik");
-    const detailStrip = document.getElementById("detailAnalitikStrip");
-    if (toggleEl && detailStrip) {
-      toggleEl.addEventListener("change", () => {
-        detailStrip.style.display = toggleEl.checked ? "" : "none";
-        chart.data.datasets[2].hidden = !toggleEl.checked;
-        chart.update();
-      });
-    }
-  })();
+  });
 </script>
-{% endif %}
 {% endblock %}
