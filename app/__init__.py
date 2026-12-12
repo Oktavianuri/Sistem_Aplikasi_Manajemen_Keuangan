@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, current_user
+from sqlalchemy.exc import IntegrityError
 from werkzeug.security import generate_password_hash
 
 db = SQLAlchemy()
@@ -89,7 +90,10 @@ def _seed_demo_if_empty(models) -> None:
             status="Menunggu Respons",
         )
     )
-    db.session.commit()
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
 
 
 def create_app(test_config=None):
@@ -97,7 +101,7 @@ def create_app(test_config=None):
     base_path = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     is_vercel = bool(os.environ.get("VERCEL"))
 
-    database_uri = os.environ.get("DATABASE_URL")
+    database_uri = os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL")
     if database_uri:
         if database_uri.startswith("postgres://"):
             database_uri = database_uri.replace("postgres://", "postgresql://", 1)
@@ -110,6 +114,11 @@ def create_app(test_config=None):
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key-kelompok5")
     app.config["SQLALCHEMY_DATABASE_URI"] = database_uri
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    if database_uri.startswith("postgresql://"):
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+            "pool_pre_ping": True,
+            "pool_recycle": 300,
+        }
 
     if test_config:
         app.config.update(test_config)
